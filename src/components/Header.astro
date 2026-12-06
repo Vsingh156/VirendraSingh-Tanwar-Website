@@ -5,16 +5,16 @@ const path = Astro.url.pathname;
 <header class="site-header">
   <div class="wrap bar">
     <a href="/" class="logo" aria-label={`${SITE.name}, home`}>
-      <span class="mark" aria-hidden="true">V<span>S</span></span>
-      <span class="name">Virendra Singh</span>
+      <span class="word">Virendra<span class="slash">/</span>Singh</span>
     </a>
+    <span class="status mono" aria-hidden="true"><i></i>SEO × L&amp;D</span>
     <nav aria-label="Main">
       <button class="menu-btn" aria-expanded="false" aria-controls="menu"><span></span><span></span><span class="sr">Menu</span></button>
       <ul id="menu">
-        {SITE.nav.map((item) => (
-          <li><a href={item.href} aria-current={path.startsWith(item.href) ? 'page' : undefined}>{item.label}</a></li>
+        {SITE.nav.map((item, i) => (
+          <li><a href={item.href} aria-current={path.startsWith(item.href) ? 'page' : undefined}><sup class="mono">0{i + 1}</sup>{item.label}</a></li>
         ))}
-        <li><a class="btn btn-primary cta" href="/contact/">Let's talk <span class="arrow">→</span></a></li>
+        <li><a class="btn btn-primary cta" href="/contact/">Let's talk <span class="arrow">↗</span></a></li>
       </ul>
     </nav>
   </div>
@@ -27,32 +27,32 @@ const path = Astro.url.pathname;
     btn.setAttribute('aria-expanded', String(!open));
     header?.classList.toggle('open', !open);
   });
-  const onScroll = () => header?.classList.toggle('scrolled', window.scrollY > 20);
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
 </script>
 <style>
-  .site-header { position: sticky; top: 0; z-index: 50; transition: background .3s, box-shadow .3s; }
-  .site-header.scrolled { background: rgba(245,240,230,.88); backdrop-filter: blur(12px); box-shadow: 0 1px 0 var(--line); }
-  .bar { display: flex; align-items: center; justify-content: space-between; height: 78px; }
-  .logo { display: flex; align-items: center; gap: .7rem; text-decoration: none; font-weight: 650; letter-spacing: -.01em; }
-  .mark { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: var(--ink); color: var(--paper); font-family: var(--serif); font-size: 1.1rem; }
-  .mark span { color: var(--accent); font-style: italic; }
-  ul { display: flex; align-items: center; gap: 2rem; list-style: none; margin: 0; padding: 0; }
-  ul a:not(.btn) { text-decoration: none; font-weight: 500; font-size: .96rem; position: relative; }
-  ul a:not(.btn)::after { content: ''; position: absolute; left: 0; bottom: -4px; height: 2px; width: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .25s; }
-  ul a:not(.btn):hover::after, ul a[aria-current='page']::after { transform: scaleX(1); }
-  .cta { padding: .7rem 1.2rem; }
+  .site-header { position: sticky; top: 0; z-index: 50; background: var(--ink); color: var(--paper); border-bottom: 1px solid rgba(241,239,234,.1); }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; height: 68px; }
+  .logo { text-decoration: none; }
+  .word { font-family: var(--display); font-weight: 850; font-stretch: 68%; text-transform: uppercase; font-size: 1.55rem; letter-spacing: .01em; }
+  .slash { color: var(--accent); margin: 0 .1em; }
+  .status { display: inline-flex; align-items: center; gap: .5rem; opacity: .7; margin-right: auto; }
+  .status i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: .25; } }
+  ul { display: flex; align-items: center; gap: 1.8rem; list-style: none; margin: 0; padding: 0; }
+  ul a:not(.btn) { text-decoration: none; font-size: .95rem; display: inline-flex; gap: .25rem; align-items: flex-start; }
+  sup { font-size: .58rem; color: var(--accent); opacity: .8; }
+  ul a:not(.btn):hover, ul a[aria-current='page'] { color: var(--accent); }
+  .cta { padding: .6rem 1.05rem; background: var(--accent); color: var(--ink); border-color: var(--accent); }
+  .cta:hover { background: var(--paper); border-color: var(--paper); color: var(--ink); }
   .menu-btn { display: none; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  @media (max-width: 860px) {
+  @media (max-width: 900px) {
+    .status { display: none; }
     .menu-btn { display: grid; gap: 6px; background: none; border: 0; padding: 10px; cursor: pointer; }
-    .menu-btn span:not(.sr) { display: block; width: 26px; height: 2px; background: var(--ink); transition: transform .25s; }
+    .menu-btn span:not(.sr) { display: block; width: 26px; height: 2px; background: var(--paper); transition: transform .25s; }
     .open .menu-btn span:nth-child(1) { transform: translateY(4px) rotate(45deg); }
     .open .menu-btn span:nth-child(2) { transform: translateY(-4px) rotate(-45deg); }
-    ul { position: fixed; inset: 78px 0 auto 0; flex-direction: column; align-items: flex-start; gap: 1.4rem; padding: 2rem 1.25rem 2.5rem; background: var(--paper); border-bottom: 1px solid var(--line); transform: translateY(-120%); transition: transform .35s ease; }
+    ul { position: fixed; inset: 68px 0 auto 0; flex-direction: column; align-items: flex-start; gap: 1.2rem; padding: 2rem 1.25rem 2.5rem; background: var(--ink); transform: translateY(-130%); transition: transform .35s ease; }
     .open ul { transform: none; }
-    ul a:not(.btn) { font-family: var(--serif); font-size: 1.8rem; }
-    .site-header.open { background: var(--paper); }
+    ul a:not(.btn) { font-family: var(--display); font-weight: 850; font-stretch: 68%; text-transform: uppercase; font-size: 3rem; line-height: 1; }
   }
 </style>

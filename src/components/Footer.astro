@@ -3,46 +3,53 @@ import { SITE } from '../site.config';
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer dark">
+  <a class="mega" href={`mailto:${SITE.email}`}>
+    <span class="mono kicker">Got a search or team problem?</span>
+    <span class="say">Say hello <span class="arrow">↗</span></span>
+  </a>
   <div class="wrap">
-    <div class="big">
-      <p class="eyebrow">Open to conversations</p>
-      <a class="mail" href={`mailto:${SITE.email}`}>Let's build teams that <em class="accent">rank</em> and <em class="accent">learn</em>.</a>
-    </div>
     <div class="cols">
       <div>
-        <h2 class="h">Explore</h2>
+        <p class="mono h">Index</p>
         <ul>{SITE.nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}<li><a href="/rss.xml">RSS feed</a></li></ul>
       </div>
       <div>
-        <h2 class="h">Elsewhere</h2>
+        <p class="mono h">Elsewhere</p>
         <ul>
           <li><a href={SITE.socials.linkedin} rel="me noopener" target="_blank">LinkedIn</a></li>
           <li><a href={SITE.socials.x} rel="me noopener" target="_blank">X (Twitter)</a></li>
-          <li><a href={SITE.socials.youtube} rel="me noopener" target="_blank">YouTube · Mind and Marketing</a></li>
+          <li><a href={SITE.socials.youtube} rel="me noopener" target="_blank">YouTube</a></li>
         </ul>
       </div>
       <div>
-        <h2 class="h">Write to me</h2>
+        <p class="mono h">Write to me</p>
         <ul><li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li></ul>
       </div>
     </div>
-    <div class="base">
-      <span>© {year} {SITE.fullName}. All rights reserved.</span>
+    <p class="giant" aria-hidden="true">Virendra<span>/</span>Singh</p>
+    <div class="base mono">
+      <span>© {year} {SITE.fullName}</span>
+      <span>Search. Learning. Teams.</span>
       <a href="#top">Back to top ↑</a>
     </div>
   </div>
 </footer>
 <style>
-  .site-footer { padding: clamp(4rem, 8vw, 7rem) 0 2rem; }
-  .big { border-bottom: 1px solid rgba(245,240,230,.15); padding-bottom: 3.5rem; }
-  .mail { display: block; margin-top: 1rem; font-family: var(--serif); font-size: clamp(2.2rem, 5.5vw, 4.6rem); line-height: 1.05; letter-spacing: -.02em; text-decoration: none; max-width: 16ch; }
-  .mail:hover { color: var(--butter); }
-  .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; padding: 3rem 0; }
-  .h { font-family: var(--sans); font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: rgba(245,240,230,.55); font-weight: 600; }
-  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
-  ul a { text-decoration: none; opacity: .9; }
-  ul a:hover { color: var(--accent); opacity: 1; }
-  .base { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; font-size: .88rem; opacity: .6; border-top: 1px solid rgba(245,240,230,.15); padding-top: 1.5rem; }
+  .site-footer { padding: 0 0 1.5rem; overflow: hidden; }
+  .mega { display: grid; justify-items: center; gap: .6rem; padding: clamp(4rem, 9vw, 7rem) 1rem; text-decoration: none; border-bottom: 1px solid rgba(241,239,234,.12); transition: background .35s, color .35s; }
+  .mega:hover { background: var(--accent); color: var(--ink); }
+  .kicker { opacity: .7; }
+  .say { font-family: var(--display); font-weight: 850; font-stretch: 68%; text-transform: uppercase; font-size: clamp(4rem, 16vw, 14rem); line-height: .85; }
+  .say .arrow { display: inline-block; transition: transform .3s; }
+  .mega:hover .arrow { transform: translate(8px, -8px); }
+  .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; padding: 3.5rem 0 2rem; }
+  .h { opacity: .5; margin: 0 0 1rem; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .45rem; }
+  ul a { text-decoration: none; }
+  ul a:hover { color: var(--accent); }
+  .giant { font-family: var(--display); font-weight: 850; font-stretch: 62%; text-transform: uppercase; font-size: clamp(3rem, 13.5vw, 13rem); line-height: .85; margin: 1rem 0 1.5rem; white-space: nowrap; color: rgba(241,239,234,.08); }
+  .giant span { color: var(--accent); opacity: .5; }
+  .base { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; opacity: .55; }
   .base a { text-decoration: none; }
   @media (max-width: 760px) { .cols { grid-template-columns: 1fr; } }
 </style>
