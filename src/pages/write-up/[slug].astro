@@ -1,0 +1,150 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PostCard from '../../components/PostCard.astro';
+import { getPosts, fmtDate, readingTime, type Post } from '../../lib';
+import { SITE } from '../../site.config';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post, all: posts } }));
+}
+interface Props { post: Post; all: Post[] }
+const { post, all } = Astro.props;
+const { Content, headings } = await render(post);
+const d = post.data;
+const url = `${SITE.url}/write-up/${post.id}/`;
+const toc = headings.filter((h) => h.depth === 2);
+const related = all
+  .filter((p) => p.id !== post.id)
+  .map((p) => ({ p, score: (p.data.category === d.category ? 2 : 0) + p.data.tags.filter((t) => d.tags.includes(t)).length }))
+  .sort((a, b) => b.score - a.score)
+  .slice(0, 3)
+  .map((x) => x.p);
+
+const schema: Record<string, unknown>[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: d.title,
+    description: d.description,
+    url,
+    mainEntityOfPage: url,
+    datePublished: d.pubDate.toISOString(),
+    dateModified: (d.updatedDate ?? d.pubDate).toISOString(),
+    author: { '@id': `${SITE.url}/#person`, '@type': 'Person', name: SITE.fullName, url: `${SITE.url}/about/` },
+    publisher: { '@id': `${SITE.url}/#person` },
+    image: new URL(d.heroImage ?? SITE.ogImage, SITE.url).href,
+    articleSection: d.category,
+    keywords: d.tags.join(', '),
+    wordCount: post.body?.split(/\s+/).length,
+    inLanguage: 'en-IN',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Write Up', item: `${SITE.url}/write-up/` },
+      { '@type': 'ListItem', position: 3, name: d.title, item: url },
+    ],
+  },
+];
+if (d.faq?.length) {
+  schema.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: d.faq.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+  });
+}
+---
+<Base title={d.title} description={d.description} image={d.heroImage} type="article" publishedTime={d.pubDate} modifiedTime={d.updatedDate} schema={schema} noindex={d.draft}>
+  <article>
+    <header class="post-head">
+      <div class="narrow">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/write-up/">Write Up</a></nav>
+        <span class="tag">{d.category}</span>
+        <h1>{d.title}</h1>
+        <p class="lede">{d.description}</p>
+        <div class="byline">
+          <span class="av" aria-hidden="true">VS</span>
+          <div><a href="/about/" rel="author"><strong>{SITE.fullName}</strong></a><span>
+            <time datetime={d.pubDate.toISOString()}>{fmtDate(d.pubDate)}</time>
+            {d.updatedDate && <> · Updated <time datetime={d.updatedDate.toISOString()}>{fmtDate(d.updatedDate)}</time></>}
+            · {readingTime(post.body)} min read</span></div>
+        </div>
+      </div>
+      {d.heroImage && <div class="wrap hero-img"><img src={d.heroImage} alt={d.heroAlt ?? ''} width="1200" height="630" fetchpriority="high" /></div>}
+    </header>
+
+    <div class="layout wrap">
+      {toc.length > 2 && (
+        <aside class="toc" aria-label="On this page">
+          <p class="eyebrow">On this page</p>
+          <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+        </aside>
+      )}
+      <div class="prose body"><Content /></div>
+    </div>
+
+    {d.faq?.length && (
+      <section class="narrow faq">
+        <h2>Frequently asked questions</h2>
+        {d.faq.map((f) => <details><summary>{f.question}</summary><p>{f.answer}</p></details>)}
+      </section>
+    )}
+
+    <section class="narrow author">
+      <span class="av big" aria-hidden="true">VS</span>
+      <div>
+        <p class="eyebrow">Written by</p>
+        <h2>{SITE.fullName}</h2>
+        <p>SEO Manager at {SITE.worksFor} and L&amp;D practitioner with an M.A. in Industrial-Organisational Psychology. He writes about SEO leadership, AI search and how marketing teams learn.</p>
+        <a href="/about/">More about Virendra →</a>
+      </div>
+    </section>
+  </article>
+
+  {related.length > 0 && (
+    <section class="section rel">
+      <div class="wrap">
+        <h2>Keep reading</h2>
+        <div class="grid3">{related.map((p, i) => <PostCard post={p} index={i + 1} />)}</div>
+      </div>
+    </section>
+  )}
+</Base>
+<style>
+  .post-head { padding: clamp(2rem, 5vw, 4rem) 0 2rem; }
+  .crumbs { font-size: .88rem; color: var(--muted); margin-bottom: 1.5rem; }
+  .crumbs a { text-decoration: none; }
+  .post-head h1 { font-size: clamp(2.3rem, 5vw, 4rem); margin-top: 1rem; }
+  .byline { display: flex; gap: .9rem; align-items: center; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+  .byline div { display: grid; font-size: .92rem; }
+  .byline a { text-decoration: none; }
+  .byline span { color: var(--muted); }
+  .av { width: 46px; height: 46px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font-family: var(--serif); flex: none; }
+  .av.big { width: 84px; height: 84px; font-size: 1.6rem; }
+  .hero-img { margin-top: 2.5rem; }
+  .hero-img img { width: 100%; border-radius: 28px; aspect-ratio: 1200/630; object-fit: cover; }
+  .layout { display: grid; grid-template-columns: 1fr minmax(0, 740px) 1fr; gap: 3rem; padding-bottom: 3rem; }
+  .body { grid-column: 2; }
+  .toc { grid-column: 1; position: sticky; top: 100px; align-self: start; font-size: .9rem; }
+  .toc ol { padding-left: 1.1rem; display: grid; gap: .5rem; color: var(--muted); }
+  .toc a { text-decoration: none; }
+  .toc a:hover { color: var(--accent-ink); }
+  .faq { padding-bottom: 3rem; }
+  .faq h2 { font-size: 2rem; }
+  details { border-top: 1px solid var(--line); padding: 1.1rem 0; }
+  details:last-child { border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; font-weight: 600; font-size: 1.08rem; }
+  details p { color: var(--ink-2); margin: .8rem 0 0; }
+  .author { display: flex; gap: 1.5rem; align-items: flex-start; background: var(--paper-2); border-radius: var(--radius); padding: 2rem; margin-bottom: 4rem; }
+  .author h2 { font-size: 1.6rem; margin: .3rem 0 .6rem; }
+  .author p { color: var(--ink-2); margin: 0 0 .6rem; }
+  .author a { font-weight: 600; color: var(--accent-ink); text-decoration: none; }
+  .rel { background: var(--paper-2); }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem; }
+  @media (max-width: 1100px) { .layout { grid-template-columns: 1fr; } .body { grid-column: 1; } .toc { display: none; } }
+  @media (max-width: 900px) { .grid3 { grid-template-columns: 1fr; } .author { flex-direction: column; } }
+</style>

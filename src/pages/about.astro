@@ -1,0 +1,89 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../site.config';
+
+const certs = [
+  ['Managing as a Coach', 'UC Davis'],
+  ['Learning & Development', 'HRCI'],
+  ['The Fundamentals of Digital Marketing', 'Google Digital Garage'],
+  ['Advanced Google Analytics', 'Google Analytics Academy'],
+  ['Social Media Certification', 'HubSpot Academy'],
+  ['Google Project Management', 'Google'],
+  ['Agile Project Management', 'Google'],
+  ['Business Branding', 'Udemy'],
+];
+const roles = [
+  ['SEO Manager', 'The Crypto Times', 'Crypto, News & Media'],
+  ['Digital Marketing Head', 'Franchise Insider', 'Business Consulting'],
+  ['Digital Marketing Executive', 'CapActix Business Solutions', 'IT Services'],
+  ['Digital Marketing Executive', 'Kaira Software', 'SaaS'],
+  ['SEO Intern', 'Pragnakalp Solutions', 'IT & Digital Marketing'],
+];
+const schema = [{
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: `${SITE.url}/about/`,
+  mainEntity: { '@id': `${SITE.url}/#person` },
+}];
+---
+<Base title="About" description="About Virendra Singh: SEO manager and L&D practitioner with 6+ years in digital marketing, 3+ years designing training, and an M.A. in Industrial-Organisational Psychology." schema={schema}>
+  <section class="section intro">
+    <div class="wrap grid">
+      <div>
+        <p class="eyebrow reveal">About</p>
+        <h1 class="reveal">Where SEO leadership meets the <em class="accent">science of learning.</em></h1>
+      </div>
+      <div class="copy reveal">
+        <p class="lede">I'm Virendra Singh Tanwar, an SEO professional and Learning &amp; Development practitioner. I've spent 6+ years in digital marketing and 3+ years designing training systems for SEO teams, content writers and marketing professionals.</p>
+        <p>My career runs through IT services, SaaS, finance, news and media, and business consulting. Today I'm SEO Manager at {SITE.worksFor}, where I lead search strategy for a fast-moving news brand in the age of AI answers.</p>
+        <p>I hold an M.A. in Industrial-Organisational Psychology, which shapes how I lead: I treat team capability as the engine behind search performance. I write here for SEO managers, L&amp;D professionals and senior marketers who want both sides of that equation.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark">
+    <div class="wrap grid">
+      <div><p class="eyebrow reveal">Career</p><h2 class="reveal">Experience</h2></div>
+      <ol class="list">
+        {roles.map(([r, o, s]) => <li class="reveal"><strong>{r}</strong><span>{o}</span><em>{s}</em></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap grid">
+      <div><p class="eyebrow reveal">Credentials</p><h2 class="reveal">Education &amp; certifications</h2></div>
+      <div>
+        <div class="edu reveal"><span class="tag">Education</span><h3>M.A., Industrial-Organisational Psychology</h3></div>
+        <ul class="certs">{certs.map(([c, b]) => <li class="reveal"><strong>{c}</strong><span>{b}</span></li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section cta">
+    <div class="wrap box reveal">
+      <h2>Want to talk SEO teams, AI search or training design?</h2>
+      <a class="btn btn-primary" href="/contact/">Get in touch <span class="arrow">→</span></a>
+    </div>
+  </section>
+</Base>
+<style>
+  .grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+  .copy p { color: var(--ink-2); }
+  .list { list-style: none; margin: 0; padding: 0; }
+  .list li { display: grid; grid-template-columns: 1.2fr 1fr auto; gap: 1rem; padding: 1.3rem 0; border-top: 1px solid rgba(245,240,230,.15); align-items: baseline; }
+  .list strong { font-family: var(--serif); font-weight: 500; font-size: 1.3rem; }
+  .list span { opacity: .8; }
+  .list em { font-style: normal; font-size: .82rem; opacity: .6; }
+  .edu { background: var(--ink); color: var(--paper); border-radius: var(--radius); padding: 1.6rem; margin-bottom: 1.5rem; }
+  .edu .tag { background: var(--accent); color: #fff; }
+  .edu h3 { margin: .8rem 0 0; }
+  .certs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+  .certs li { border: 1px solid var(--line); border-radius: 16px; padding: 1rem 1.2rem; display: grid; background: #fff8ec; }
+  .certs span { color: var(--muted); font-size: .9rem; }
+  .box { background: var(--accent); color: #fff; border-radius: 32px; padding: clamp(2rem, 5vw, 4rem); display: flex; justify-content: space-between; align-items: center; gap: 2rem; flex-wrap: wrap; }
+  .box h2 { margin: 0; max-width: 20ch; }
+  .box .btn { border-color: var(--ink); }
+  .cta { padding-top: 0; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } .list li { grid-template-columns: 1fr; gap: .2rem; } .certs { grid-template-columns: 1fr; } }
+</style>

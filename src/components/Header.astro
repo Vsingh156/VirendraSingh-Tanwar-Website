@@ -1,0 +1,58 @@
+---
+import { SITE } from '../site.config';
+const path = Astro.url.pathname;
+---
+<header class="site-header">
+  <div class="wrap bar">
+    <a href="/" class="logo" aria-label={`${SITE.name}, home`}>
+      <span class="mark" aria-hidden="true">V<span>S</span></span>
+      <span class="name">Virendra Singh</span>
+    </a>
+    <nav aria-label="Main">
+      <button class="menu-btn" aria-expanded="false" aria-controls="menu"><span></span><span></span><span class="sr">Menu</span></button>
+      <ul id="menu">
+        {SITE.nav.map((item) => (
+          <li><a href={item.href} aria-current={path.startsWith(item.href) ? 'page' : undefined}>{item.label}</a></li>
+        ))}
+        <li><a class="btn btn-primary cta" href="/contact/">Let's talk <span class="arrow">→</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('.menu-btn');
+  const header = document.querySelector('.site-header');
+  btn?.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!open));
+    header?.classList.toggle('open', !open);
+  });
+  const onScroll = () => header?.classList.toggle('scrolled', window.scrollY > 20);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+</script>
+<style>
+  .site-header { position: sticky; top: 0; z-index: 50; transition: background .3s, box-shadow .3s; }
+  .site-header.scrolled { background: rgba(245,240,230,.88); backdrop-filter: blur(12px); box-shadow: 0 1px 0 var(--line); }
+  .bar { display: flex; align-items: center; justify-content: space-between; height: 78px; }
+  .logo { display: flex; align-items: center; gap: .7rem; text-decoration: none; font-weight: 650; letter-spacing: -.01em; }
+  .mark { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: var(--ink); color: var(--paper); font-family: var(--serif); font-size: 1.1rem; }
+  .mark span { color: var(--accent); font-style: italic; }
+  ul { display: flex; align-items: center; gap: 2rem; list-style: none; margin: 0; padding: 0; }
+  ul a:not(.btn) { text-decoration: none; font-weight: 500; font-size: .96rem; position: relative; }
+  ul a:not(.btn)::after { content: ''; position: absolute; left: 0; bottom: -4px; height: 2px; width: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .25s; }
+  ul a:not(.btn):hover::after, ul a[aria-current='page']::after { transform: scaleX(1); }
+  .cta { padding: .7rem 1.2rem; }
+  .menu-btn { display: none; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  @media (max-width: 860px) {
+    .menu-btn { display: grid; gap: 6px; background: none; border: 0; padding: 10px; cursor: pointer; }
+    .menu-btn span:not(.sr) { display: block; width: 26px; height: 2px; background: var(--ink); transition: transform .25s; }
+    .open .menu-btn span:nth-child(1) { transform: translateY(4px) rotate(45deg); }
+    .open .menu-btn span:nth-child(2) { transform: translateY(-4px) rotate(-45deg); }
+    ul { position: fixed; inset: 78px 0 auto 0; flex-direction: column; align-items: flex-start; gap: 1.4rem; padding: 2rem 1.25rem 2.5rem; background: var(--paper); border-bottom: 1px solid var(--line); transform: translateY(-120%); transition: transform .35s ease; }
+    .open ul { transform: none; }
+    ul a:not(.btn) { font-family: var(--serif); font-size: 1.8rem; }
+    .site-header.open { background: var(--paper); }
+  }
+</style>

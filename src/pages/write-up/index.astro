@@ -1,0 +1,54 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostCard from '../../components/PostCard.astro';
+import { getPosts } from '../../lib';
+import { SITE } from '../../site.config';
+const posts = await getPosts();
+const categories = [...new Set(posts.map((p) => p.data.category))];
+const schema = [{
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  '@id': `${SITE.url}/write-up/#blog`,
+  name: 'The Write Up',
+  url: `${SITE.url}/write-up/`,
+  author: { '@id': `${SITE.url}/#person` },
+  blogPost: posts.slice(0, 20).map((p) => ({ '@type': 'BlogPosting', headline: p.data.title, url: `${SITE.url}/write-up/${p.id}/`, datePublished: p.data.pubDate.toISOString() })),
+}];
+---
+<Base title="The Write Up: SEO, AI Search & Learning" description="Articles by Virendra Singh on SEO leadership, AI search (GEO and AEO), training marketing teams and the psychology of learning at work." schema={schema}>
+  <section class="section top">
+    <div class="wrap">
+      <p class="eyebrow reveal">The Write Up</p>
+      <h1 class="reveal">Notes on search, AI <em class="accent">and learning.</em></h1>
+      <p class="lede reveal">Practical essays for SEO managers, L&amp;D professionals and senior marketers.</p>
+      {categories.length > 1 && (
+        <div class="filters reveal" role="group" aria-label="Filter by category">
+          <button class="on" data-cat="all">All</button>
+          {categories.map((c) => <button data-cat={c}>{c}</button>)}
+        </div>
+      )}
+      <div class="grid">
+        {posts.map((p, i) => <div data-cat={p.data.category}><PostCard post={p} index={i} /></div>)}
+      </div>
+      {posts.length === 0 && <p>New articles are on the way.</p>}
+    </div>
+  </section>
+</Base>
+<script>
+  const btns = document.querySelectorAll<HTMLButtonElement>('.filters button');
+  btns.forEach((b) => b.addEventListener('click', () => {
+    btns.forEach((x) => x.classList.toggle('on', x === b));
+    document.querySelectorAll<HTMLElement>('.grid > [data-cat]').forEach((el) => {
+      el.hidden = b.dataset.cat !== 'all' && el.dataset.cat !== b.dataset.cat;
+    });
+  }));
+</script>
+<style>
+  .top { padding-top: clamp(2rem, 5vw, 4rem); }
+  .filters { display: flex; gap: .5rem; flex-wrap: wrap; margin: 2rem 0 0; }
+  .filters button { font: inherit; font-size: .9rem; font-weight: 600; padding: .55rem 1.1rem; border-radius: 999px; border: 1.5px solid var(--ink); background: transparent; cursor: pointer; }
+  .filters button.on, .filters button:hover { background: var(--ink); color: var(--paper); }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.4rem 1.6rem; margin-top: 3rem; }
+  @media (max-width: 960px) { .grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+</style>
