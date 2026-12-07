@@ -159,7 +159,7 @@ if (reduce) {
   /* ---------- hero content drifts and fades as you leave ---------- */
   const heroInner = document.querySelector('.hero-inner');
   if (heroInner) {
-    gsap.to(heroInner, { yPercent: 18, opacity: 0.2, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+    gsap.to(heroInner, { yPercent: -6, opacity: 0.35, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   }
 
   /* ---------- hero portrait follows the mouse in 3D ---------- */
@@ -180,7 +180,6 @@ if (reduce) {
       });
       hero.addEventListener('mouseleave', () => { rotY(0); rotX(0); movX(0); movY(0); });
     }
-    gsap.to(stage, { yPercent: 10, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
   }
 
   /* ---------- magnetic buttons ---------- */

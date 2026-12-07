@@ -9,7 +9,6 @@ import Megaphone from '../components/illus/Megaphone.astro';
 
 const posts = await getPosts();
 const latest = posts.slice(0, 3);
-const newest = posts[0];
 
 const chips = ['Communication', 'Teamwork', 'Ownership', 'Quick with tech', SITE.location];
 const skillsLeft = ['SEO leadership', 'AI search strategy (GEO & AEO)', 'Technical & content SEO', 'Search team management', 'Product positioning', 'Audience research & insight'];
@@ -77,13 +76,6 @@ const tones = ['#8fb7a0', '#d4a843', '#1a1a2e', '#3d6b54', '#b98f2c'];
         <a class="btn btn-ghost" href="#work">See my work</a>
       </div>
     </div>
-    {newest && (
-      <a class="float-card reveal" href={`/write-up/${newest.id}/`} data-cursor="Read">
-        <span class="mono">Latest in the Write Up</span>
-        <strong>{newest.data.title}</strong>
-        <span class="go mono">Read now <span>→</span></span>
-      </a>
-    )}
   </section>
 
   <!-- ABOUT -->
@@ -273,11 +265,6 @@ const tones = ['#8fb7a0', '#d4a843', '#1a1a2e', '#3d6b54', '#b98f2c'];
   .tagline { font-size: clamp(1.5rem, 3vw, 2.6rem); line-height: 1.15; max-width: 24ch; margin: 1.4rem 0 .6rem; letter-spacing: -.025em; font-weight: 500; }
   .intro { max-width: 46ch; opacity: .72; margin: 0 0 1.8rem; font-size: 1.05rem; }
   .hero-foot { display: flex; gap: .8rem; flex-wrap: wrap; align-items: center; }
-  .float-card { position: absolute; z-index: 2; right: clamp(1rem, 3vw, 2.5rem); bottom: clamp(2rem, 6vh, 4rem); width: min(340px, 80vw); display: grid; gap: .7rem; padding: 1.1rem 1.2rem; border-radius: 14px; text-decoration: none;
-    background: rgba(247,243,236,.08); backdrop-filter: blur(18px) saturate(1.2); border: 1px solid rgba(247,243,236,.18); transition: background .5s, color .5s, transform .5s cubic-bezier(.2,.8,.2,1); }
-  .float-card:hover { background: var(--paper); color: var(--ink); transform: translateY(-4px); }
-  .float-card strong { font-weight: 600; line-height: 1.3; }
-  .float-card .mono { opacity: .7; }
 
   /* ABOUT */
   .about .big { font-family: var(--sans); font-weight: 500; font-size: clamp(1.8rem, 4vw, 3.5rem); line-height: 1.12; letter-spacing: -.03em; margin: 1.4rem 0 2rem; max-width: 26ch; }
@@ -389,9 +376,7 @@ const tones = ['#8fb7a0', '#d4a843', '#1a1a2e', '#3d6b54', '#b98f2c'];
     .rows a { grid-template-columns: 1fr 2rem; }
     .rows .stage, .rows .note { grid-column: 1; }
     .rows .go { grid-row: 1 / span 3; grid-column: 2; }
-    .float-card { position: static; margin: 0 1.25rem 2rem; }
-    .portrait { position: relative; right: auto; top: auto; bottom: auto; height: auto; width: min(78vw, 380px); margin: 1rem auto 2rem; }
-    .hero-inner { padding-top: 1rem; }
+      .hero-inner { padding-top: 1rem; }
     .hero { flex-direction: column; justify-content: flex-end; align-items: stretch; }
   }
   @media (max-width: 680px) {
