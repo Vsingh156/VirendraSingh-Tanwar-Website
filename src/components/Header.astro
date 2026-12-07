@@ -1,6 +1,7 @@
 ---
 import { SITE } from '../site.config';
 const path = Astro.url.pathname;
+const links = [{ href: '/', label: 'Home' }, ...SITE.nav];
 ---
 <header class="site-header">
   <div class="wrap bar">
@@ -8,51 +9,128 @@ const path = Astro.url.pathname;
       <span class="word">Virendra<span class="slash">/</span>Singh</span>
     </a>
     <span class="status mono" aria-hidden="true"><i></i>People · Products · Marketing</span>
-    <nav aria-label="Main">
-      <button class="menu-btn" aria-expanded="false" aria-controls="menu"><span></span><span></span><span class="sr">Menu</span></button>
-      <ul id="menu">
-        {SITE.nav.map((item, i) => (
-          <li><a href={item.href} aria-current={path.startsWith(item.href) ? 'page' : undefined}><sup class="mono">0{i + 1}</sup>{item.label}</a></li>
-        ))}
-        <li><a class="btn btn-primary cta" href="/contact/">Let's talk <span class="arrow">↗</span></a></li>
-      </ul>
-    </nav>
+    <a class="btn btn-primary cta" href="/contact/">Let's talk <span class="arrow">↗</span></a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="menu" data-cursor="Menu">
+      <span class="mb-label mono"><span class="t-open">Menu</span><span class="t-close">Close</span></span>
+      <span class="mb-icon" aria-hidden="true"><i></i><i></i></span>
+    </button>
   </div>
 </header>
+
+<div id="menu" class="menu" aria-hidden="true" inert>
+  <div class="menu-bg" aria-hidden="true"></div>
+  <div class="wrap menu-inner">
+    <nav aria-label="Main">
+      <ol class="m-links">
+        {links.map((l, i) => (
+          <li>
+            <a href={l.href} aria-current={(l.href === '/' ? path === '/' : path.startsWith(l.href)) ? 'page' : undefined}>
+              <span class="m-num mono">0{i + 1}</span>
+              <span class="m-mask"><span class="m-text">{l.label}</span></span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+    <aside class="m-side">
+      <div class="m-block"><p class="mono">Say hello</p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></div>
+      <div class="m-block"><p class="mono">Elsewhere</p>
+        <a href={SITE.socials.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+        <a href={SITE.socials.youtube} target="_blank" rel="noopener">YouTube</a>
+        <a href={SITE.socials.x} target="_blank" rel="noopener">X (Twitter)</a>
+        <a href={SITE.socials.udemy} target="_blank" rel="noopener">SEO ABCD course</a>
+      </div>
+      <div class="m-block"><p class="mono">Based in</p><span>{SITE.location}, India</span></div>
+    </aside>
+    <p class="m-tag" aria-hidden="true">Connecting people, products <em class="accent">&amp; marketing.</em></p>
+  </div>
+</div>
+
 <script>
-  const btn = document.querySelector<HTMLButtonElement>('.menu-btn');
-  const header = document.querySelector('.site-header');
-  btn?.addEventListener('click', () => {
-    const open = btn.getAttribute('aria-expanded') === 'true';
-    btn.setAttribute('aria-expanded', String(!open));
-    header?.classList.toggle('open', !open);
-  });
+  import gsap from 'gsap';
+  const btn = document.querySelector<HTMLButtonElement>('.menu-btn')!;
+  const menu = document.getElementById('menu')!;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let open = false;
+
+  const tl = gsap.timeline({ paused: true, defaults: { ease: 'expo.out' } });
+  tl.set(menu, { visibility: 'visible' })
+    .fromTo('.menu-bg', { clipPath: 'circle(0% at calc(100% - 60px) 34px)' }, { clipPath: 'circle(150% at calc(100% - 60px) 34px)', duration: 1.1, ease: 'expo.inOut' })
+    .fromTo('.m-text', { yPercent: 110, rotate: 4 }, { yPercent: 0, rotate: 0, duration: 1.1, stagger: 0.07 }, 0.45)
+    .fromTo('.m-num', { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.8, stagger: 0.07 }, 0.6)
+    .fromTo('.m-side .m-block, .m-tag', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.9, stagger: 0.08 }, 0.7);
+
+  const setOpen = (v: boolean) => {
+    open = v;
+    btn.setAttribute('aria-expanded', String(v));
+    document.documentElement.classList.toggle('menu-open', v);
+    menu.setAttribute('aria-hidden', String(!v));
+    menu.toggleAttribute('inert', !v);
+    const lenis = (window as any).__lenis;
+    if (v) {
+      lenis?.stop();
+      reduce ? tl.progress(1) : tl.timeScale(1).play();
+      menu.querySelector<HTMLAnchorElement>('a')?.focus({ preventScroll: true });
+    } else {
+      lenis?.start();
+      reduce ? tl.progress(0) : tl.timeScale(1.8).reverse();
+      btn.focus({ preventScroll: true });
+    }
+  };
+  btn.addEventListener('click', () => setOpen(!open));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) setOpen(false); });
+  menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
 </script>
+
 <style>
-  .site-header { position: sticky; top: 0; z-index: 50; background: var(--ink); color: var(--paper); border-bottom: 1px solid rgba(247,243,236,.1); }
-  .bar { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; height: 68px; }
+  .site-header { position: sticky; top: 0; z-index: 120; background: var(--ink); color: var(--paper); border-bottom: 1px solid rgba(247,243,236,.08); transition: background .6s ease; }
+  :global(.menu-open) .site-header { background: transparent; border-color: transparent; }
+  .bar { display: flex; align-items: center; gap: 1.2rem; height: 68px; }
   .logo { text-decoration: none; }
   .word { font-family: var(--display); font-weight: 850; font-stretch: 68%; text-transform: uppercase; font-size: 1.55rem; letter-spacing: .01em; }
   .slash { color: var(--accent); margin: 0 .1em; }
-  .status { display: inline-flex; align-items: center; gap: .5rem; opacity: .7; margin-right: auto; }
-  .status i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); animation: pulse 2s ease-in-out infinite; }
+  .status { display: inline-flex; align-items: center; gap: .5rem; opacity: .65; margin-right: auto; }
+  .status i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); animation: pulse 2.4s ease-in-out infinite; }
   @keyframes pulse { 50% { opacity: .25; } }
-  ul { display: flex; align-items: center; gap: 1.8rem; list-style: none; margin: 0; padding: 0; }
-  ul a:not(.btn) { text-decoration: none; font-size: .95rem; display: inline-flex; gap: .25rem; align-items: flex-start; }
-  sup { font-size: .58rem; color: var(--accent); opacity: .8; }
-  ul a:not(.btn):hover, ul a[aria-current='page'] { color: var(--accent); }
-  .cta { padding: .6rem 1.05rem; background: var(--accent); color: var(--ink); border-color: var(--accent); }
+  .cta { padding: .6rem 1.05rem; background: var(--accent); color: var(--ink); border-color: var(--accent); transition: opacity .4s, transform .2s, background .3s; }
   .cta:hover { background: var(--paper); border-color: var(--paper); color: var(--ink); }
-  .menu-btn { display: none; }
-  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  :global(.menu-open) .cta { opacity: 0; pointer-events: none; }
+  .menu-btn { display: inline-flex; align-items: center; gap: .8rem; background: none; border: 1px solid rgba(247,243,236,.3); color: inherit; border-radius: 999px; padding: .55rem .7rem .55rem 1.1rem; cursor: pointer; font: inherit; transition: border-color .3s, background .3s; }
+  .menu-btn:hover { border-color: var(--paper); }
+  .mb-label { position: relative; display: inline-grid; overflow: hidden; height: 1.2em; line-height: 1.2em; }
+  .mb-label span { grid-area: 1 / 1; transition: transform .6s cubic-bezier(.7,0,.2,1); }
+  .t-close { transform: translateY(110%); }
+  [aria-expanded='true'] .t-open { transform: translateY(-110%); }
+  [aria-expanded='true'] .t-close { transform: none; }
+  .mb-icon { position: relative; width: 26px; height: 26px; border-radius: 50%; background: var(--paper); }
+  .mb-icon i { position: absolute; left: 7px; right: 7px; height: 1.5px; background: var(--ink); top: 50%; transition: transform .6s cubic-bezier(.7,0,.2,1); }
+  .mb-icon i:first-child { transform: translateY(-3px); }
+  .mb-icon i:last-child { transform: translateY(3px); }
+  [aria-expanded='true'] .mb-icon i:first-child { transform: rotate(45deg); }
+  [aria-expanded='true'] .mb-icon i:last-child { transform: rotate(-45deg); }
+
+  .menu { position: fixed; inset: 0; z-index: 110; visibility: hidden; color: var(--paper); }
+  .menu-bg { position: absolute; inset: 0; background: var(--ink); clip-path: circle(0% at calc(100% - 60px) 34px); }
+  .menu-inner { position: relative; height: 100%; display: grid; grid-template-columns: 1.6fr 1fr; grid-template-rows: 1fr auto; gap: 2rem 4rem; padding-top: 110px; padding-bottom: 2.5rem; }
+  .m-links { list-style: none; margin: 0; padding: 0; align-self: center; }
+  .m-links a { display: flex; align-items: flex-start; gap: 1.2rem; text-decoration: none; padding: .1rem 0; }
+  .m-num { color: var(--accent); margin-top: 1.1em; width: 2rem; }
+  .m-mask { display: block; overflow: hidden; padding-bottom: .04em; }
+  .m-text { display: block; font-family: var(--display); font-weight: 850; font-stretch: 68%; text-transform: uppercase; font-size: clamp(3rem, 8.5vw, 7.5rem); line-height: .92; transition: color .4s, transform .6s cubic-bezier(.2,.8,.2,1); }
+  .m-links a:hover .m-text { color: var(--accent); }
+  .m-links:hover a:not(:hover) .m-text { color: rgba(247,243,236,.3); }
+  .m-links a[aria-current='page'] .m-text { font-family: var(--italic); font-style: italic; font-weight: 400; text-transform: none; font-stretch: normal; letter-spacing: -.03em; }
+  .m-side { align-self: center; display: grid; gap: 2rem; }
+  .m-block { display: grid; gap: .35rem; }
+  .m-block p { margin: 0 0 .3rem; opacity: .5; }
+  .m-block a { text-decoration: none; width: fit-content; }
+  .m-block a:hover { color: var(--accent); }
+  .m-tag { grid-column: 1 / -1; margin: 0; font-size: clamp(1.2rem, 2vw, 1.6rem); opacity: .8; }
   @media (max-width: 900px) {
     .status { display: none; }
-    .menu-btn { display: grid; gap: 6px; background: none; border: 0; padding: 10px; cursor: pointer; }
-    .menu-btn span:not(.sr) { display: block; width: 26px; height: 2px; background: var(--paper); transition: transform .25s; }
-    .open .menu-btn span:nth-child(1) { transform: translateY(4px) rotate(45deg); }
-    .open .menu-btn span:nth-child(2) { transform: translateY(-4px) rotate(-45deg); }
-    ul { position: fixed; inset: 68px 0 auto 0; flex-direction: column; align-items: flex-start; gap: 1.2rem; padding: 2rem 1.25rem 2.5rem; background: var(--ink); transform: translateY(-130%); transition: transform .35s ease; }
-    .open ul { transform: none; }
-    ul a:not(.btn) { font-family: var(--display); font-weight: 850; font-stretch: 68%; text-transform: uppercase; font-size: 3rem; line-height: 1; }
+    .cta { display: none; }
+    .logo { margin-right: auto; }
+    .menu-inner { grid-template-columns: 1fr; grid-template-rows: auto auto auto; align-content: start; padding-top: 96px; overflow-y: auto; }
+    .m-side { grid-template-columns: 1fr 1fr; gap: 1.2rem; }
   }
 </style>

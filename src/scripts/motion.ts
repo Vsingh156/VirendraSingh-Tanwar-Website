@@ -162,6 +162,27 @@ if (reduce) {
     gsap.to(heroInner, { yPercent: 18, opacity: 0.2, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   }
 
+  /* ---------- hero portrait follows the mouse in 3D ---------- */
+  const stage = document.querySelector<HTMLElement>('.p-stage');
+  const hero = document.querySelector<HTMLElement>('.hero');
+  if (stage && hero) {
+    gsap.from(stage, { yPercent: 12, opacity: 0, duration: 1.6, ease: EASE, delay: introDelay + 0.2 });
+    if (finePointer) {
+      const rotY = gsap.quickTo(stage, 'rotationY', { duration: 1.1, ease: 'power3.out' });
+      const rotX = gsap.quickTo(stage, 'rotationX', { duration: 1.1, ease: 'power3.out' });
+      const movX = gsap.quickTo(stage, 'x', { duration: 1.2, ease: 'power3.out' });
+      const movY = gsap.quickTo(stage, 'y', { duration: 1.2, ease: 'power3.out' });
+      hero.addEventListener('mousemove', (e) => {
+        const r = hero.getBoundingClientRect();
+        const nx = (e.clientX - r.left) / r.width - 0.5;   // -0.5 .. 0.5
+        const ny = (e.clientY - r.top) / r.height - 0.5;
+        rotY(nx * 22); rotX(-ny * 14); movX(nx * 40); movY(ny * 24);
+      });
+      hero.addEventListener('mouseleave', () => { rotY(0); rotX(0); movX(0); movY(0); });
+    }
+    gsap.to(stage, { yPercent: 10, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
+  }
+
   /* ---------- magnetic buttons ---------- */
   if (finePointer) {
     document.querySelectorAll<HTMLElement>('.btn, [data-magnetic]').forEach((b) => {
