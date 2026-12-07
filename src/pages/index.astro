@@ -53,14 +53,14 @@ const tones = ['#8fb7a0', '#d4a843', '#1a1a2e', '#3d6b54', '#b98f2c'];
   <section class="hero dark">
     <div class="aura" aria-hidden="true" data-parallax="-0.25"><span class="a1"></span><span class="a2"></span><span class="a3"></span></div>
     <div class="grain" aria-hidden="true"></div>
-    <div class="portrait" aria-hidden="true">
-      <div class="p-stage">
-        <span class="p-disc" data-depth="0.4"></span>
-        <span class="p-ring" data-depth="0.7"></span>
-        <img src="/images/virendra.webp" alt="" width="545" height="845" fetchpriority="high" data-depth="1" />
-      </div>
-    </div>
     <div class="wrap hero-inner">
+      <div class="portrait" aria-hidden="true">
+        <div class="p-stage">
+          <span class="p-disc" data-depth="0.4"></span>
+          <span class="p-ring" data-depth="0.7"></span>
+          <img src="/images/virendra.webp" alt="" width="545" height="845" fetchpriority="high" data-depth="1" />
+        </div>
+      </div>
       <div class="meta mono reveal">
         <span>SEO Manager — {SITE.worksFor}</span>
         <span>Engineer by degree, psychology by choice</span>
@@ -258,8 +258,9 @@ const tones = ['#8fb7a0', '#d4a843', '#1a1a2e', '#3d6b54', '#b98f2c'];
   @keyframes drift2 { to { transform: translate(-16vw, -8vh) scale(.92); } }
   .grain { position: absolute; inset: 0; z-index: -1; opacity: .07; pointer-events: none;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
-  .hero-inner { position: relative; z-index: 1; padding: clamp(2rem, 5vw, 4rem) 0 clamp(2rem, 4vw, 3rem); width: min(100% - 2.5rem, var(--wrap)); }
-  .portrait { position: absolute; right: clamp(0rem, 4vw, 4rem); bottom: 0; height: 92%; aspect-ratio: 545 / 845; z-index: 0; perspective: 1200px; pointer-events: none; }
+  .hero-inner { --pt: clamp(2rem, 5vw, 4rem); --pb: clamp(2rem, 4vw, 3rem); position: relative; z-index: 1; padding: var(--pt) 0 var(--pb); width: min(100% - 2.5rem, var(--wrap)); }
+  /* portrait starts on the same line as the meta text and runs to the bottom of the hero */
+  .portrait { position: absolute; right: 0; top: var(--pt); bottom: calc(-1 * var(--pb)); aspect-ratio: 545 / 845; z-index: -1; perspective: 1200px; pointer-events: none; }
   .p-stage { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; will-change: transform; }
   .p-stage img { position: absolute; inset: auto 0 0 0; width: 100%; height: auto; filter: drop-shadow(0 30px 40px rgba(0,0,0,.35)); transform: translateZ(60px); }
   .p-disc { position: absolute; left: 8%; right: 8%; top: 14%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #e6c46a, #d4a843 45%, #8a6a1f 100%); opacity: .9; transform: translateZ(-40px); }
@@ -389,7 +390,7 @@ const tones = ['#8fb7a0', '#d4a843', '#1a1a2e', '#3d6b54', '#b98f2c'];
     .rows .stage, .rows .note { grid-column: 1; }
     .rows .go { grid-row: 1 / span 3; grid-column: 2; }
     .float-card { position: static; margin: 0 1.25rem 2rem; }
-    .portrait { position: relative; right: auto; height: auto; width: min(78vw, 380px); align-self: center; margin-top: 2rem; order: -1; }
+    .portrait { position: relative; right: auto; top: auto; bottom: auto; height: auto; width: min(78vw, 380px); margin: 1rem auto 2rem; }
     .hero-inner { padding-top: 1rem; }
     .hero { flex-direction: column; justify-content: flex-end; align-items: stretch; }
   }
