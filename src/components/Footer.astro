@@ -4,8 +4,9 @@ const year = new Date().getFullYear();
 ---
 <footer class="site-footer dark">
   <a class="mega" href={`mailto:${SITE.email}`}>
-    <span class="mono kicker">Got a search or team problem?</span>
-    <span class="say">Say hello <span class="arrow">↗</span></span>
+    <span class="mono kicker">Got a product or an idea?</span>
+    <span class="say">Let's talk <span class="arrow">↗</span></span>
+    <span class="mono mail">{SITE.email}</span>
   </a>
   <div class="wrap">
     <div class="cols">
@@ -19,17 +20,18 @@ const year = new Date().getFullYear();
           <li><a href={SITE.socials.linkedin} rel="me noopener" target="_blank">LinkedIn</a></li>
           <li><a href={SITE.socials.x} rel="me noopener" target="_blank">X (Twitter)</a></li>
           <li><a href={SITE.socials.youtube} rel="me noopener" target="_blank">YouTube</a></li>
+          <li><a href={SITE.socials.udemy} rel="noopener" target="_blank">SEO ABCD course</a></li>
         </ul>
       </div>
       <div>
         <p class="mono h">Write to me</p>
-        <ul><li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li></ul>
+        <ul><li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li><li>{SITE.location}, India</li></ul>
       </div>
     </div>
     <p class="giant" aria-hidden="true">Virendra<span>/</span>Singh</p>
     <div class="base mono">
-      <span>© {year} {SITE.fullName}</span>
-      <span>Search. Learning. Teams.</span>
+      <span>© {year} {SITE.name} · {SITE.location}</span>
+      <span>People. Products. Marketing.</span>
       <a href="#top">Back to top ↑</a>
     </div>
   </div>
@@ -39,6 +41,7 @@ const year = new Date().getFullYear();
   .mega { display: grid; justify-items: center; gap: .6rem; padding: clamp(4rem, 9vw, 7rem) 1rem; text-decoration: none; border-bottom: 1px solid rgba(241,239,234,.12); transition: background .35s, color .35s; }
   .mega:hover { background: var(--accent); color: var(--ink); }
   .kicker { opacity: .7; }
+  .mail { opacity: .7; text-transform: none; }
   .say { font-family: var(--display); font-weight: 850; font-stretch: 68%; text-transform: uppercase; font-size: clamp(4rem, 16vw, 14rem); line-height: .85; }
   .say .arrow { display: inline-block; transition: transform .3s; }
   .mega:hover .arrow { transform: translate(8px, -8px); }

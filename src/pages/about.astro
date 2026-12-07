@@ -26,17 +26,18 @@ const schema = [{
   mainEntity: { '@id': `${SITE.url}/#person` },
 }];
 ---
-<Base title="About" description="About Virendra Singh: SEO manager and L&D practitioner with 6+ years in digital marketing, 3+ years designing training, and an M.A. in Industrial-Organisational Psychology." schema={schema}>
+<Base title="About" description="About Virendra Singh, an Ahmedabad-based marketer and SEO manager. Engineer by degree, psychology by choice, with 6+ years across SaaS, news, finance and consulting." schema={schema}>
   <section class="section intro">
     <div class="wrap grid">
       <div>
         <p class="eyebrow reveal">About</p>
-        <h1 class="reveal">Where SEO leadership meets the <em class="accent">science of learning.</em></h1>
+        <h1 class="reveal">Connecting people, products <em class="accent">&amp; marketing.</em></h1>
       </div>
       <div class="copy reveal">
-        <p class="lede">I'm Virendra Singh Tanwar, an SEO professional and Learning &amp; Development practitioner. I've spent 6+ years in digital marketing and 3+ years designing training systems for SEO teams, content writers and marketing professionals.</p>
-        <p>My career runs through IT services, SaaS, finance, news and media, and business consulting. Today I'm SEO Manager at {SITE.worksFor}, where I lead search strategy for a fast-moving news brand in the age of AI answers.</p>
-        <p>I hold an M.A. in Industrial-Organisational Psychology, which shapes how I lead: I treat team capability as the engine behind search performance. I write here for SEO managers, L&amp;D professionals and senior marketers who want both sides of that equation.</p>
+        <p class="lede">I'm Virendra Singh Tanwar, a marketer based in {SITE.location}. Engineer by degree, psychology by choice. I connect people, products and marketing, and I learn by doing, share what I learn, and enjoy building with people.</p>
+        <p>I've spent 6+ years in digital marketing across SaaS, news, finance and consulting, plus 3+ years designing training for SEO teams, content writers and marketers. Today I'm SEO Manager at {SITE.worksFor}, working with writers, developers and a team of SEO folks.</p>
+        <p>I hold an M.A. in Industrial-Organisational Psychology, which shapes how I work: start with people, what they need, how they decide and what they actually say. What I enjoy most is the human side of marketing: communicating clearly and growing with a team.</p>
+        <p>I also share what I learn: the <a href={SITE.socials.youtube} target="_blank" rel="noopener">Mind &amp; Marketing</a> YouTube channel, the <a href={SITE.socials.udemy} target="_blank" rel="noopener">SEO ABCD</a> course for beginners (in Hindi), the Write Up, and SEO After Hours, a small, open monthly meetup.</p>
       </div>
     </div>
   </section>
@@ -62,7 +63,7 @@ const schema = [{
 
   <section class="section cta">
     <div class="wrap box reveal">
-      <h2>Want to talk SEO teams, AI search or training design?</h2>
+      <h2>Got a product or an idea? Let's talk.</h2>
       <a class="btn btn-primary" href="/contact/">Get in touch <span class="arrow">→</span></a>
     </div>
   </section>
@@ -70,6 +71,7 @@ const schema = [{
 <style>
   .grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(2rem, 6vw, 6rem); align-items: start; }
   .copy p { color: var(--ink-2); }
+  .copy a { color: var(--ink); text-decoration-color: var(--hot); text-decoration-thickness: 2px; }
   .list { list-style: none; margin: 0; padding: 0; }
   .list li { display: grid; grid-template-columns: 1.2fr 1fr auto; gap: 1rem; padding: 1.3rem 0; border-top: 1px solid rgba(245,240,230,.15); align-items: baseline; }
   .list strong { font-family: var(--serif); font-weight: 500; font-size: 1.3rem; }

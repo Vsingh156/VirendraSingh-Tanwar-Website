@@ -6,14 +6,15 @@ const ways = [
   { label: 'LinkedIn', value: 'virendra-singh-tanwar', href: SITE.socials.linkedin },
   { label: 'X (Twitter)', value: '@singh_910', href: SITE.socials.x },
   { label: 'YouTube', value: 'Mind and Marketing with Virendra', href: SITE.socials.youtube },
+  { label: 'Course', value: 'SEO ABCD on Udemy', href: SITE.socials.udemy },
 ];
 ---
-<Base title="Contact" description="Contact Virendra Singh about SEO leadership, AI search (GEO/AEO), team training or speaking. Email, LinkedIn, X and YouTube.">
+<Base title="Contact" description="Contact Virendra Singh in Ahmedabad about marketing, SEO, product positioning or the SEO After Hours meetup. Email contact@virendrasingh.in or connect on LinkedIn.">
   <section class="section">
     <div class="wrap">
       <p class="eyebrow reveal">Contact</p>
-      <h1 class="reveal">Let's start a <em class="accent">conversation.</em></h1>
-      <p class="lede reveal">Questions about SEO teams, AI search, training design, or a speaking or collaboration idea? The fastest way to reach me is email.</p>
+      <h1 class="reveal">Let's talk <em class="accent">ideas.</em></h1>
+      <p class="lede reveal">Got a product or an idea? Want to join SEO After Hours, the small, open monthly meetup? Email is the fastest way to reach me. I'm based in {SITE.location}, India.</p>
       <ul class="ways">
         {ways.map((w) => (
           <li class="reveal"><a href={w.href} target={w.href.startsWith('http') ? '_blank' : undefined} rel="noopener">

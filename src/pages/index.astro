@@ -8,25 +8,41 @@ const posts = await getPosts();
 const latest = posts.slice(0, 3);
 const newest = posts[0];
 
-const skillsLeft = ['SEO leadership', 'AI search strategy', 'Generative engine optimisation (GEO)', 'Answer engine optimisation (AEO)', 'Technical & content SEO', 'Search team management'];
-const skillsRight = ['Training needs analysis', 'Instructional design (ADDIE)', 'SEO & content team training', 'Motivation & behaviour change', 'Go-to-market strategy', 'Content-led growth & lead gen'];
+const chips = ['Communication', 'Teamwork', 'Ownership', 'Quick with tech', SITE.location];
+const skillsLeft = ['SEO leadership', 'AI search strategy (GEO & AEO)', 'Technical & content SEO', 'Search team management', 'Product positioning', 'Audience research & insight'];
+const skillsRight = ['Training needs analysis', 'Instructional design (ADDIE)', 'SEO & content team training', 'Go-to-market strategy', 'Content-led growth & lead gen', 'Community building'];
 
 const focus = [
   { title: 'SEO Leadership & AI Search', body: 'Leading SEO teams through the shift to AI answers: GEO, AEO and search strategy that holds up when the results page keeps changing.' },
   { title: 'Training SEO & Content Teams', body: 'Learning systems for SEO specialists, content writers and marketers, built on training needs analysis and the ADDIE model so skills stick on the job.' },
-  { title: 'Workplace Learning & IO Psychology', body: 'Applying industrial-organisational psychology to motivation, behaviour change and performance, so teams grow capability, not just output.' },
-  { title: 'GTM & Digital Strategy', body: 'Go-to-market planning, content-led growth and lead generation across IT, SaaS, finance, news and consulting.' },
+  { title: 'Workplace Learning & Psychology', body: 'Applying industrial-organisational psychology to motivation, behaviour change and performance, so teams grow capability, not just output.' },
+  { title: 'GTM & Digital Strategy', body: 'Go-to-market planning, positioning, content-led growth and lead generation across SaaS, news, finance and consulting.' },
 ];
 
-const roles = [
-  { role: 'SEO Manager', org: 'The Crypto Times', sector: 'Crypto, News & Media', current: true },
-  { role: 'Digital Marketing Head', org: 'Franchise Insider', sector: 'Business Consulting' },
-  { role: 'Digital Marketing Executive', org: 'CapActix Business Solutions', sector: 'IT Services' },
-  { role: 'Digital Marketing Executive', org: 'Kaira Software', sector: 'SaaS' },
-  { role: 'SEO Intern', org: 'Pragnakalp Solutions', sector: 'IT & Digital Marketing' },
+const brief = [
+  { k: 'Audience', q: 'Who is this really for?' },
+  { k: 'Insight', q: 'What do they feel, want and fear?' },
+  { k: 'Idea', q: 'One clear thing worth saying.' },
+  { k: 'Channel', q: 'Where they already are.' },
 ];
 
-const ticker = ['AI Search', 'GEO', 'AEO', 'Technical SEO', 'Team Training', 'ADDIE', 'IO Psychology', 'Go-to-Market', 'Content-led Growth'];
+const journey = [
+  { t: 'Product & SaaS', d: 'Learned how a product gets found, explained and chosen.' },
+  { t: 'Leads & campaigns', d: 'Worked with sales, ads and brands to reach real customers.' },
+  { t: 'News & finance', d: 'Worked with writers, developers and a team of SEO folks.' },
+  { t: 'Teaching & community', d: 'Started sharing it back: a course, a channel, a meetup.' },
+];
+
+const work = [
+  { stage: 'Awareness', kind: 'Podcast', title: 'How search is changing', note: 'A guest conversation', href: SITE.podcast, ext: true },
+  { stage: 'Interest', kind: 'YouTube', title: 'Mind & Marketing', note: 'What I’m learning, out loud', href: SITE.socials.youtube, ext: true },
+  { stage: 'Trust', kind: 'Writing', title: 'Notes & ideas', note: 'Marketing, teams, AI', href: '/write-up/' },
+  { stage: 'Action', kind: 'Community', title: 'SEO After Hours', note: 'Small, monthly, open', href: '/contact/' },
+  { stage: 'Learn', kind: 'Course', title: 'SEO ABCD', note: 'For beginners, in Hindi', href: SITE.socials.udemy, ext: true },
+];
+
+const exploring = ['Product positioning', 'Audience behaviour', 'AI in marketing', 'Community building'];
+const ticker = ['Audience', 'Insight', 'Positioning', 'Story', 'Community', 'AI Search', 'SEO'];
 ---
 <Base>
   <!-- HERO -->
@@ -36,17 +52,18 @@ const ticker = ['AI Search', 'GEO', 'AEO', 'Technical SEO', 'Team Training', 'AD
     <div class="wrap hero-inner">
       <div class="meta mono reveal">
         <span>SEO Manager — {SITE.worksFor}</span>
-        <span>M.A. Industrial-Organisational Psychology</span>
-        <span>6+ yrs search · 3+ yrs L&amp;D</span>
+        <span>Engineer by degree, psychology by choice</span>
+        <span>{SITE.location}, India</span>
       </div>
       <h1 class="name">
         <span class="line"><span class="rise">Virendra</span></span>
         <span class="line"><span class="rise d2">Singh<em class="accent">,</em></span></span>
       </h1>
-      <p class="tagline reveal">Search strategy, built on how people <em class="accent">actually learn.</em></p>
+      <p class="tagline reveal">Connecting people, products <em class="accent">&amp; marketing.</em></p>
+      <p class="intro reveal">{SITE.intro}</p>
       <div class="hero-foot">
-        <a class="btn btn-primary reveal" href="/write-up/">Read the Write Up <span class="arrow">→</span></a>
-        <a class="btn btn-ghost reveal" href="/about/">About me</a>
+        <a class="btn btn-primary reveal" href="/about/">Meet me <span class="arrow">→</span></a>
+        <a class="btn btn-ghost reveal" href="#work">See my work</a>
         <span class="scroll mono" aria-hidden="true">Scroll ↓</span>
       </div>
     </div>
@@ -59,29 +76,35 @@ const ticker = ['AI Search', 'GEO', 'AEO', 'Technical SEO', 'Team Training', 'AD
     )}
   </section>
 
-  <!-- STATEMENT -->
-  <section class="section statement dark">
+  <!-- ABOUT -->
+  <section class="section statement dark" id="about">
     <div class="wrap st-grid">
-      <p class="big reveal">I lead SEO teams for the AI-search era and design the training that makes them <span class="hl">better at it.</span></p>
+      <div>
+        <p class="eyebrow reveal">A bit about me</p>
+        <p class="big reveal">Engineer by degree, <span class="hl">psychology by choice.</span></p>
+      </div>
       <div class="st-side reveal">
-        <p>Most SEO advice stops at tactics. The teams that keep winning, through core updates and AI overviews alike, are the ones that learn faster than the algorithm changes. My work sits where search leadership meets the science of learning.</p>
-        <p class="mono pairs"><span>Search.</span><span>Learning.</span><span>Teams.</span><span>Growth.</span></p>
+        <p>I’ve spent 6+ years in digital marketing across SaaS, news, finance and consulting, and what I enjoy most is the human side of it: communicating clearly and growing with a team.</p>
+        <ul class="chips">{chips.map((c) => <li>{c}</li>)}</ul>
       </div>
     </div>
   </section>
 
   <!-- TICKER -->
   <div class="ticker" aria-hidden="true">
-    <div class="track">{[...ticker, ...ticker].map((t) => <span>{t}<b>✳</b></span>)}</div>
+    <div class="track">{[...ticker, ...ticker].map((t) => <span>{t}<b>✦</b></span>)}</div>
   </div>
 
-  <!-- WHAT I WORK ON -->
-  <section class="section work">
+  <!-- APPROACH -->
+  <section class="section work" id="approach">
     <div class="wrap">
-      <h2 class="stack reveal" aria-label="What I work on">
-        <span class="w1">What I</span>
-        <span class="w2"><em class="accent">work</em> on</span>
+      <p class="eyebrow center reveal">Three things. One conversation.</p>
+      <h2 class="trio reveal" aria-label="People, products, marketing">
+        <span class="p1">People</span>
+        <span class="p2"><em class="accent">products</em></span>
+        <span class="p3">Marketing</span>
       </h2>
+      <p class="trio-note reveal">Start with people: what they need, how they decide, what they actually say.</p>
       <div class="skills reveal">
         <ul>{skillsLeft.map((s) => <li>{s}</li>)}</ul>
         <ul>{skillsRight.map((s) => <li>{s}</li>)}</ul>
@@ -99,38 +122,57 @@ const ticker = ['AI Search', 'GEO', 'AEO', 'Technical SEO', 'Team Training', 'AD
     </div>
   </section>
 
-  <!-- METHOD -->
+  <!-- HOW I THINK -->
   <section class="section dark method">
     <div class="wrap">
       <div class="m-head">
-        <p class="eyebrow reveal">The method</p>
-        <h2 class="reveal">Rankings are a team sport. <em class="accent">Teams run on learning.</em></h2>
+        <p class="eyebrow reveal">How I think</p>
+        <h2 class="reveal">Every good campaign <em class="accent">starts with a brief.</em></h2>
       </div>
       <ol class="steps">
-        <li class="reveal"><span class="mono">01</span><h3>Diagnose</h3><p>Training needs analysis to find the real skill gaps behind traffic and content problems.</p></li>
-        <li class="reveal"><span class="mono">02</span><h3>Design</h3><p>Structured learning paths (ADDIE) for SEO, content and AI-search workflows.</p></li>
-        <li class="reveal"><span class="mono">03</span><h3>Deliver</h3><p>Coaching and playbooks that change day-to-day behaviour, not just slide decks.</p></li>
-        <li class="reveal"><span class="mono">04</span><h3>Measure</h3><p>Tie learning to search outcomes: visibility, citations in AI answers, and leads.</p></li>
+        {brief.map((b, i) => <li class="reveal"><span class="mono">0{i + 1}</span><h3>{b.k}</h3><p>{b.q}</p></li>)}
       </ol>
     </div>
   </section>
 
-  <!-- EXPERIENCE -->
-  <section class="section exp">
+  <!-- JOURNEY -->
+  <section class="section exp" id="journey">
     <div class="wrap">
       <div class="row-head">
-        <h2 class="reveal">Track <em class="accent">record</em></h2>
+        <h2 class="reveal">Four chapters, <em class="accent">one thread.</em></h2>
         <a class="btn btn-ghost reveal" href="/about/">Full story <span class="arrow">→</span></a>
       </div>
-      <ul class="roles">
-        {roles.map((r) => (
+      <ol class="roles">
+        {journey.map((j, i) => (
           <li class="reveal">
-            <span class="mono sector">{r.current ? '● Now' : r.sector}</span>
-            <strong>{r.role}</strong>
-            <span class="org">{r.org}</span>
+            <span class="mono sector">Chapter 0{i + 1}</span>
+            <strong>{j.t}</strong>
+            <span class="org">{j.d}</span>
           </li>
         ))}
-      </ul>
+      </ol>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section class="section dark makes" id="work">
+    <div class="wrap">
+      <div class="row-head">
+        <div>
+          <p class="eyebrow reveal">Things I make &amp; share</p>
+          <h2 class="reveal">Content, run like <em class="accent">a campaign.</em></h2>
+        </div>
+      </div>
+      <div class="tiles">
+        {work.map((w, i) => (
+          <a class="tile reveal" href={w.href} target={w.ext ? '_blank' : undefined} rel={w.ext ? 'noopener' : undefined}>
+            <span class="mono stage"><b>0{i + 1}</b> {w.stage}</span>
+            <span class="mono kind">{w.kind}</span>
+            <strong>{w.title}</strong>
+            <span class="note">{w.note} <span class="arrow">{w.ext ? '↗' : '→'}</span></span>
+          </a>
+        ))}
+      </div>
     </div>
   </section>
 
@@ -147,13 +189,12 @@ const ticker = ['AI Search', 'GEO', 'AEO', 'Technical SEO', 'Team Training', 'AD
     </section>
   )}
 
-  <!-- YOUTUBE -->
-  <section class="yt">
-    <a class="yt-band" href={SITE.socials.youtube} target="_blank" rel="noopener">
-      <span class="mono">On YouTube</span>
-      <span class="yt-title">Mind <em class="accent">&amp;</em> Marketing</span>
-      <span class="mono">Watch the channel ↗</span>
-    </a>
+  <!-- EXPLORING -->
+  <section class="exploring">
+    <div class="wrap ex-inner">
+      <p class="eyebrow reveal">Right now · currently exploring</p>
+      <ul class="ex-list">{exploring.map((e) => <li class="reveal">{e}</li>)}</ul>
+    </div>
   </section>
 </Base>
 
@@ -171,13 +212,14 @@ const ticker = ['AI Search', 'GEO', 'AEO', 'Technical SEO', 'Team Training', 'AD
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
   .hero-inner { padding: clamp(2rem, 5vw, 4rem) 0 clamp(2rem, 4vw, 3rem); width: min(100% - 2.5rem, var(--wrap)); }
   .meta { display: flex; flex-wrap: wrap; gap: .4rem 2rem; opacity: .75; margin-bottom: 1.5rem; }
-  .name { font-size: clamp(4.5rem, 15vw, 13.5rem); font-stretch: 62%; line-height: .8; margin: 0; letter-spacing: -.015em; }
+  .name { font-size: clamp(4rem, 13vw, 12rem); font-stretch: 62%; line-height: .8; margin: 0; letter-spacing: -.015em; }
   .name .line { display: block; overflow: hidden; padding-bottom: .04em; }
   .name .rise { display: inline-block; animation: rise 1.1s cubic-bezier(.2,.8,.2,1) both; }
   .name .d2 { animation-delay: .12s; }
   .name .accent { color: var(--accent); }
   @keyframes rise { from { transform: translateY(105%); } }
-  .tagline { font-size: clamp(1.3rem, 2.6vw, 2.2rem); line-height: 1.2; max-width: 22ch; margin: 1.6rem 0 2rem; letter-spacing: -.02em; }
+  .tagline { font-size: clamp(1.5rem, 3vw, 2.6rem); line-height: 1.15; max-width: 24ch; margin: 1.4rem 0 .6rem; letter-spacing: -.025em; font-weight: 500; }
+  .intro { max-width: 46ch; opacity: .75; margin: 0 0 1.8rem; font-size: 1.05rem; }
   .tagline .accent { color: var(--accent); }
   .hero-foot { display: flex; gap: .8rem; flex-wrap: wrap; align-items: center; }
   .scroll { margin-left: auto; opacity: .55; animation: bob 2.4s ease-in-out infinite; }
@@ -196,8 +238,11 @@ const ticker = ['AI Search', 'GEO', 'AEO', 'Technical SEO', 'Team Training', 'AD
   .big { font-family: var(--display); font-weight: 750; font-stretch: 75%; text-transform: uppercase; font-size: clamp(2rem, 4.4vw, 3.9rem); line-height: .98; margin: 0; }
   .hl { color: var(--ink); background: var(--accent); padding: 0 .15em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
   .st-side p { opacity: .78; }
-  .pairs { display: grid; grid-template-columns: 1fr 1fr; gap: .3rem; opacity: 1 !important; color: var(--accent); margin-top: 2rem; }
-  .pairs span:nth-child(even) { text-align: right; }
+  .big { margin-top: 1rem; font-size: clamp(2.6rem, 6vw, 5.4rem); line-height: .92; }
+  .chips { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; margin: 1.8rem 0 0; }
+  .chips li { font-family: var(--mono); font-size: .76rem; text-transform: uppercase; letter-spacing: .04em; padding: .45rem .85rem; border: 1px solid rgba(241,239,234,.3); border-radius: 999px; }
+  .chips li:last-child { background: var(--accent); color: var(--ink); border-color: var(--accent); }
+  .chips li:last-child::before { content: '◉ '; }
 
   /* TICKER */
   .ticker { background: var(--accent); color: var(--ink); overflow: hidden; padding: .9rem 0; border-block: 1px solid var(--ink); }
@@ -207,10 +252,12 @@ const ticker = ['AI Search', 'GEO', 'AEO', 'Technical SEO', 'Team Training', 'AD
   @keyframes marquee { to { transform: translateX(-50%); } }
 
   /* WORK */
-  .stack { display: grid; justify-items: center; font-size: clamp(3.6rem, 12vw, 11rem); line-height: .82; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
-  .w1 { transform: translateX(-12%); }
-  .w2 { transform: translateX(10%); }
-  .w2 .accent { -webkit-text-stroke: 1.5px var(--ink); color: transparent; font-size: 1.05em; }
+  .center { display: flex; justify-content: center; }
+  .trio { display: grid; justify-items: center; font-size: clamp(3.4rem, 12vw, 11rem); line-height: .84; margin: 1.2rem 0 1.4rem; }
+  .p1 { transform: translateX(-14%); }
+  .p2 .accent { -webkit-text-stroke: 1.5px var(--ink); color: transparent; font-size: 1.08em; line-height: .9; }
+  .p3 { transform: translateX(12%); }
+  .trio-note { text-align: center; max-width: 40ch; margin: 0 auto clamp(3rem, 6vw, 5rem); font-size: 1.15rem; color: var(--ink-2); }
   .skills { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2rem; margin-bottom: clamp(3rem, 6vw, 5rem); }
   .skills ul { list-style: none; margin: 0; padding: 0; }
   .skills li { border-top: 1px solid var(--line); padding: .45rem 0; font-size: .95rem; text-transform: uppercase; letter-spacing: .01em; }
@@ -247,30 +294,49 @@ const ticker = ['AI Search', 'GEO', 'AEO', 'Technical SEO', 'Team Training', 'AD
   .roles strong { font-size: clamp(1.4rem, 2.6vw, 2.2rem); font-weight: 500; letter-spacing: -.03em; }
   .sector { color: var(--muted); }
   .roles li:first-child .sector { color: var(--accent-ink); font-weight: 700; }
-  .org { color: var(--muted); text-align: right; }
+  .org { color: var(--muted); max-width: 36ch; }
+  .roles li { grid-template-columns: 10rem 1fr 1fr; }
 
   /* WRITE UP */
-  .writeup { padding-top: 0; }
+
   .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
 
-  /* YOUTUBE */
-  .yt-band { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; padding: clamp(2rem, 5vw, 3.5rem) clamp(1.25rem, 4vw, 3rem); background: var(--hot); color: var(--ink); text-decoration: none; transition: background .3s; }
-  .yt-band:hover { background: var(--accent); }
-  .yt-title { font-family: var(--display); font-weight: 850; font-stretch: 68%; text-transform: uppercase; font-size: clamp(2.6rem, 8vw, 7rem); line-height: .9; }
+  /* WORK TILES */
+  .makes .accent { color: var(--accent); }
+  .tiles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px; background: rgba(241,239,234,.14); border: 1px solid rgba(241,239,234,.14); }
+  .tile { background: var(--ink); padding: 1.4rem 1.2rem 1.6rem; min-height: 300px; display: flex; flex-direction: column; gap: .5rem; text-decoration: none; transition: background .3s, color .3s; }
+  .tile:hover { background: var(--hot); color: var(--ink); }
+  .tile .stage { color: var(--accent); }
+  .tile:hover .stage { color: var(--ink); }
+  .tile .stage b { font-weight: 400; opacity: .6; margin-right: .3rem; }
+  .tile .kind { opacity: .55; margin-top: auto; }
+  .tile strong { font-family: var(--display); font-weight: 850; font-stretch: 68%; text-transform: uppercase; font-size: clamp(1.9rem, 2.6vw, 2.5rem); line-height: .92; }
+  .tile .note { opacity: .75; font-size: .95rem; }
+  .tile .arrow { display: inline-block; transition: transform .25s; }
+  .tile:hover .arrow { transform: translate(3px, -3px); }
+
+  /* EXPLORING */
+  .exploring { background: var(--accent); color: var(--ink); padding: clamp(2.5rem, 6vw, 4.5rem) 0; }
+  .exploring .eyebrow { color: var(--ink); }
+  .ex-list { list-style: none; margin: 1rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .2rem 2.2rem; }
+  .ex-list li { font-family: var(--display); font-weight: 850; font-stretch: 68%; text-transform: uppercase; font-size: clamp(2.2rem, 5.5vw, 4.6rem); line-height: 1; }
+  .ex-list li:not(:last-child)::after { content: ' ✦'; font-weight: 400; font-size: .5em; vertical-align: middle; margin-left: 1.2rem; }
 
   @media (max-width: 1000px) {
     .st-grid { grid-template-columns: 1fr; }
     .steps { grid-template-columns: 1fr 1fr; }
     .grid3 { grid-template-columns: 1fr 1fr; }
+    .tiles { grid-template-columns: 1fr 1fr; }
+    .tile { min-height: 220px; }
     .float-card { position: static; margin: 0 1.25rem 2rem; }
     .hero { flex-direction: column; justify-content: flex-end; align-items: stretch; }
   }
   @media (max-width: 680px) {
-    .skills, .grid3, .steps { grid-template-columns: 1fr; }
-    .roles li { grid-template-columns: 1fr; gap: .2rem; }
+    .skills, .grid3, .steps, .tiles { grid-template-columns: 1fr; }
+    .roles li { grid-template-columns: 1fr !important; gap: .2rem; }
     .org { text-align: left; }
     summary { grid-template-columns: 3rem 1fr auto; }
     details p { margin-left: 0; }
-    .w1, .w2 { transform: none; }
+    .p1, .p3 { transform: none; }
   }
 </style>

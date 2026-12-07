@@ -35,9 +35,10 @@ const person = {
   url: SITE.url,
   jobTitle: SITE.jobTitle,
   worksFor: { '@type': 'Organization', name: SITE.worksFor },
-  alumniOf: 'M.A. Industrial-Organizational Psychology',
-  knowsAbout: ['Search Engine Optimization', 'Generative Engine Optimization', 'Answer Engine Optimization', 'Learning and Development', 'Instructional Design', 'Industrial-Organizational Psychology', 'Go-to-market strategy'],
-  sameAs: Object.values(SITE.socials),
+  address: { '@type': 'PostalAddress', addressLocality: SITE.location, addressRegion: SITE.region, addressCountry: SITE.country },
+  email: `mailto:${SITE.email}`,
+  knowsAbout: ['Digital Marketing', 'Product Positioning', 'Audience Behaviour', 'Community Building', 'Search Engine Optimization', 'Generative Engine Optimization', 'Answer Engine Optimization', 'Learning and Development', 'Instructional Design', 'Industrial-Organizational Psychology', 'Go-to-market strategy'],
+  sameAs: [SITE.socials.linkedin, SITE.socials.x, SITE.socials.youtube],
 };
 const website = {
   '@context': 'https://schema.org',

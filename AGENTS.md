@@ -41,7 +41,7 @@ draft: false                 # true = saved but hidden from the live site
    - Add 2–3 internal links to other posts (`/write-up/<slug>/`) or glossary terms (`/glossary/<id>/`) that already exist. Check the folders first; never link to pages that don't exist.
    - Link to authoritative external sources for any statistics. Never invent statistics, quotes, studies or client results.
    - 1,000–1,800 words unless he asks otherwise. Indian English spelling (optimise, organisation).
-   - Write in Virendra's voice: first person, practical, for SEO managers, L&D professionals and senior marketers. He is an SEO Manager at The Crypto Times with an M.A. in Industrial-Organisational Psychology.
+   - Write in Virendra's voice: first person, warm, practical, plain words. His theme is "connecting people, products & marketing": start with people (what they need, how they decide, what they say). Readers are marketers, SEO folks and team leads. He is an Ahmedabad-based SEO Manager at The Crypto Times; engineer by degree, psychology by choice (M.A. Industrial-Organisational Psychology).
 4. Images: if he provides an image, save it as `public/images/blog/<slug>.jpg` (or .png/.webp), ideally 1200×630, under 300 KB. If no image is provided, leave `heroImage` out; the site shows a styled placeholder.
 
 ## Updating an existing post
