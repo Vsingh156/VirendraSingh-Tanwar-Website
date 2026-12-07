@@ -1,0 +1,30 @@
+<svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="mCone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef1f6"/><stop offset=".35" stop-color="#b9c2d0"/><stop offset=".7" stop-color="#7d889c"/><stop offset="1" stop-color="#4a5468"/></linearGradient>
+    <linearGradient id="mRim" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5d687d"/><stop offset="1" stop-color="#2a3347"/></linearGradient>
+    <radialGradient id="mMouth" cx="40%" cy="50%" r="60%"><stop offset="0" stop-color="#0a1220"/><stop offset="1" stop-color="#26324a"/></radialGradient>
+    <linearGradient id="mDriver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b8def"/><stop offset="1" stop-color="#1f3f80"/></linearGradient>
+    <linearGradient id="mPole" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a93a6"/><stop offset=".5" stop-color="#e2e6ee"/><stop offset="1" stop-color="#6b7489"/></linearGradient>
+    <radialGradient id="mShadow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#0f1b2d" stop-opacity=".35"/><stop offset="1" stop-color="#0f1b2d" stop-opacity="0"/></radialGradient>
+  </defs>
+  <ellipse cx="150" cy="208" rx="120" ry="10" fill="url(#mShadow)"/>
+  <!-- pole + clamp -->
+  <rect x="104" y="112" width="12" height="96" rx="4" fill="url(#mPole)"/>
+  <rect x="94" y="102" width="34" height="14" rx="4" fill="#4a5468"/>
+  <!-- driver unit (back) -->
+  <rect x="28" y="74" width="40" height="44" rx="10" fill="url(#mDriver)"/>
+  <ellipse cx="30" cy="96" rx="8" ry="22" fill="#163063"/>
+  <!-- horn cone -->
+  <path d="M64 84 L214 32 Q226 96 214 160 L64 108 Z" fill="url(#mCone)"/>
+  <path d="M64 84 L214 32 L214 46 L64 92 Z" fill="#fff" opacity=".35"/>
+  <!-- rim + mouth -->
+  <ellipse cx="216" cy="96" rx="22" ry="66" fill="url(#mRim)"/>
+  <ellipse cx="218" cy="96" rx="16" ry="58" fill="url(#mMouth)"/>
+  <ellipse cx="210" cy="60" rx="4" ry="16" fill="#fff" opacity=".25"/>
+  <!-- sound waves -->
+  <g fill="none" stroke-linecap="round" class="waves">
+    <path d="M258 66 Q272 96 258 126" stroke="#5b8def" stroke-width="6"/>
+    <path d="M280 48 Q302 96 280 144" stroke="#7fb3ff" stroke-width="6" opacity=".8"/>
+    <path d="M302 30 Q332 96 302 162" stroke="#d9a066" stroke-width="6" opacity=".7"/>
+  </g>
+</svg>

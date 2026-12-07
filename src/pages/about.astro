@@ -78,14 +78,14 @@ const schema = [{
   .list span { opacity: .8; }
   .list em { font-style: normal; font-size: .82rem; opacity: .6; }
   .edu { background: var(--ink); color: var(--paper); border-radius: var(--radius); padding: 1.6rem; margin-bottom: 1.5rem; }
-  .edu .tag { background: var(--accent); color: #fff; }
+  .edu .tag { background: var(--accent); color: var(--ink); }
   .edu h3 { margin: .8rem 0 0; }
   .certs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
   .certs li { border: 1px solid var(--line); border-radius: 16px; padding: 1rem 1.2rem; display: grid; background: #fff8ec; }
   .certs span { color: var(--muted); font-size: .9rem; }
-  .box { background: var(--accent); color: #fff; border-radius: 32px; padding: clamp(2rem, 5vw, 4rem); display: flex; justify-content: space-between; align-items: center; gap: 2rem; flex-wrap: wrap; }
+  .box { background: var(--ink); color: var(--paper); border-radius: 32px; padding: clamp(2rem, 5vw, 4rem); display: flex; justify-content: space-between; align-items: center; gap: 2rem; flex-wrap: wrap; }
   .box h2 { margin: 0; max-width: 20ch; }
-  .box .btn { border-color: var(--ink); }
+  .box .btn { background: var(--accent); color: var(--ink); border-color: var(--accent); }
   .cta { padding-top: 0; }
   @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } .list li { grid-template-columns: 1fr; gap: .2rem; } .certs { grid-template-columns: 1fr; } }
 </style>
