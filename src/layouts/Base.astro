@@ -11,21 +11,25 @@ const props = Astro.props;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0f1b2d" />
+    <meta name="theme-color" content="#1a1a2e" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <SEO {...props} />
-    <script is:inline>document.documentElement.classList.add('js');</script>
+    <script is:inline>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('motion-ready')},2500);</script>
   </head>
   <body>
+    <div id="loader" aria-hidden="true">
+      <div class="ld-inner">
+        <span class="ld-name">Virendra Singh</span>
+        <div class="bar"><i></i></div>
+        <span class="count mono">0</span>
+      </div>
+    </div>
     <a class="skip-link" href="#main">Skip to content</a>
     <Header />
     <main id="main"><slot /></main>
     <Footer />
     <script>
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-      }, { rootMargin: '0px 0px -8% 0px' });
-      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+      import '../scripts/motion.ts';
     </script>
   </body>
 </html>

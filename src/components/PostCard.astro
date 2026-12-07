@@ -2,7 +2,7 @@
 import { fmtDate, readingTime, type Post } from '../lib';
 interface Props { post: Post; index?: number }
 const { post, index = 0 } = Astro.props;
-const tones = ['#0f1b2d', '#2f5fbf', '#d9a066', '#2b3a52'];
+const tones = ['#1a1a2e', '#8fb7a0', '#d4a843', '#3a3a52'];
 const tone = tones[index % tones.length];
 ---
 <article class="card reveal">

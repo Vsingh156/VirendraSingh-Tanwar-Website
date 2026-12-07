@@ -3,9 +3,9 @@ import { SITE } from '../site.config';
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer dark">
-  <a class="mega" href={`mailto:${SITE.email}`}>
+  <a class="mega" href={`mailto:${SITE.email}`} data-cursor="Email me">
     <span class="mono kicker">Got a product or an idea?</span>
-    <span class="say">Let's talk <span class="arrow">↗</span></span>
+    <span class="say" data-split="chars">Let's talk</span>
     <span class="mono mail">{SITE.email}</span>
   </a>
   <div class="wrap">
@@ -28,7 +28,7 @@ const year = new Date().getFullYear();
         <ul><li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li><li>{SITE.location}, India</li></ul>
       </div>
     </div>
-    <p class="giant" aria-hidden="true">Virendra<span>/</span>Singh</p>
+    <p class="giant" aria-hidden="true" data-split="chars">Virendra Singh</p>
     <div class="base mono">
       <span>© {year} {SITE.name} · {SITE.location}</span>
       <span>People. Products. Marketing.</span>
@@ -38,8 +38,9 @@ const year = new Date().getFullYear();
 </footer>
 <style>
   .site-footer { padding: 0 0 1.5rem; overflow: hidden; }
-  .mega { display: grid; justify-items: center; gap: .6rem; padding: clamp(4rem, 9vw, 7rem) 1rem; text-decoration: none; border-bottom: 1px solid rgba(246,244,239,.12); transition: background .35s, color .35s; }
-  .mega:hover { background: #16263f; color: var(--accent); }
+  .mega { display: grid; justify-items: center; gap: .6rem; padding: clamp(4rem, 9vw, 7rem) 1rem; text-decoration: none; border-bottom: 1px solid rgba(247,243,236,.12); transition: background .35s, color .35s; }
+  .mega:hover { background: #24243c; color: var(--accent); }
+  .mega { transition: background .7s ease, color .7s ease; }
   .kicker { opacity: .7; }
   .mail { opacity: .7; text-transform: none; }
   .say { font-family: var(--display); font-weight: 850; font-stretch: 68%; text-transform: uppercase; font-size: clamp(4rem, 16vw, 14rem); line-height: .85; }
@@ -50,8 +51,8 @@ const year = new Date().getFullYear();
   ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .45rem; }
   ul a { text-decoration: none; }
   ul a:hover { color: var(--accent); }
-  .giant { font-family: var(--display); font-weight: 850; font-stretch: 62%; text-transform: uppercase; font-size: clamp(3rem, 13.5vw, 13rem); line-height: .85; margin: 1rem 0 1.5rem; white-space: nowrap; color: rgba(246,244,239,.08); }
-  .giant span { color: var(--accent); opacity: .35; }
+  .giant { font-family: var(--display); font-weight: 850; font-stretch: 62%; text-transform: uppercase; font-size: clamp(3rem, 13.5vw, 13rem); line-height: .85; margin: 1rem 0 1.5rem; white-space: nowrap; color: rgba(247,243,236,.08); }
+  .giant { color: rgba(247,243,236,.09); }
   .base { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; opacity: .55; }
   .base a { text-decoration: none; }
   @media (max-width: 760px) { .cols { grid-template-columns: 1fr; } }

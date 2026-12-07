@@ -1,27 +1,28 @@
 @import '@fontsource-variable/archivo/wdth.css';
-@import '@fontsource-variable/inter';
+@import '@fontsource-variable/space-grotesk';
+@import '@fontsource-variable/fraunces/wght-italic.css';
 @import '@fontsource/jetbrains-mono/400.css';
-@import '@fontsource/instrument-serif/400-italic.css';
 
 :root {
-  --paper: #f6f4ef;
-  --paper-2: #ebe7df;
-  --ink: #0f1b2d;           /* deep navy */
-  --ink-2: #2b3a52;
-  --muted: #667085;
-  --line: rgba(15, 27, 45, 0.14);
-  --accent: #7fb3ff;        /* calm sky blue (on dark) */
-  --accent-ink: #2f5fbf;    /* blue on light */
-  --hot: #d9a066;           /* muted amber */
-  --sage: #7fb3ff;
-  --butter: #d9a066;
+  --paper: #f7f3ec;          /* cream */
+  --paper-2: #dce8df;        /* sage band */
+  --card: #fffdf8;
+  --ink: #1a1a2e;            /* deep ink */
+  --ink-2: #3a3a52;
+  --muted: #5d5d70;
+  --line: rgba(26, 26, 46, 0.13);
+  --accent: #d4a843;         /* gold (on dark) */
+  --accent-ink: #9a7a24;     /* gold readable on cream */
+  --hot: #8fb7a0;            /* sage green */
+  --sage: #8fb7a0;
+  --butter: #d4a843;
   --radius: 6px;
   --wrap: 1320px;
   --display: 'Archivo Variable', 'Arial Narrow', sans-serif;
   --serif: 'Archivo Variable', 'Arial Narrow', sans-serif;
-  --italic: 'Instrument Serif', Georgia, serif;
+  --italic: 'Fraunces Variable', Georgia, serif;
   --mono: 'JetBrains Mono', ui-monospace, monospace;
-  --sans: 'Inter Variable', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  --sans: 'Space Grotesk Variable', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -38,7 +39,7 @@ body {
 }
 img { max-width: 100%; height: auto; display: block; }
 a { color: inherit; }
-::selection { background: var(--accent-ink); color: #fff; }
+::selection { background: var(--accent); color: var(--ink); }
 
 h1, h2 {
   font-family: var(--display);
@@ -55,7 +56,7 @@ h2 { font-size: clamp(2.4rem, 6vw, 5rem); }
 h3 { font-size: clamp(1.25rem, 1.8vw, 1.5rem); }
 em.accent, .accent {
   font-family: var(--italic); font-style: italic; font-weight: 400; text-transform: none;
-  font-stretch: normal; letter-spacing: -.02em; color: inherit;
+  font-stretch: normal; letter-spacing: -.03em; color: var(--accent-ink);
 }
 .outline { -webkit-text-stroke: 1.5px currentColor; color: transparent; }
 .mono { font-family: var(--mono); font-size: .78rem; letter-spacing: .04em; text-transform: uppercase; }
@@ -80,10 +81,10 @@ em.accent, .accent {
 }
 .btn:hover { transform: translateY(-2px); }
 .btn-primary { background: var(--ink); color: var(--paper); }
-.btn-primary:hover { background: var(--accent-ink); border-color: var(--accent-ink); color: #fff; }
+.btn-primary:hover { background: var(--accent); border-color: var(--accent); color: var(--ink); }
 .dark .btn-primary { background: var(--accent); color: var(--ink); border-color: var(--accent); }
 .dark .btn-primary:hover { background: var(--paper); border-color: var(--paper); }
-.dark .btn-ghost { color: var(--paper); border-color: rgba(246,244,239,.5); }
+.dark .btn-ghost { color: var(--paper); border-color: rgba(247,243,236,.5); }
 .dark .btn-ghost:hover { background: var(--paper); color: var(--ink); }
 .btn-ghost { background: transparent; color: var(--ink); }
 .btn-ghost:hover { background: var(--ink); color: var(--paper); }
@@ -91,8 +92,9 @@ em.accent, .accent {
 .btn:hover .arrow { transform: translateX(4px); }
 
 .dark { background: var(--ink); color: var(--paper); }
-.dark .eyebrow { color: rgba(246, 244, 239, .6); }
-.dark .lede { color: rgba(246, 244, 239, .78); }
+.dark .eyebrow { color: rgba(247, 243, 236, .6); }
+.dark .accent { color: var(--accent); }
+.dark .lede { color: rgba(247, 243, 236, .78); }
 
 .tag {
   display: inline-block; font-family: var(--mono); font-size: .72rem; letter-spacing: .05em; text-transform: uppercase;
@@ -103,13 +105,45 @@ em.accent, .accent {
 .skip-link:focus { left: 1rem; top: 1rem; z-index: 100; background: var(--ink); color: var(--paper); padding: .6rem 1rem; border-radius: 8px; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
-/* Scroll reveal (progressive: content is visible without JS) */
-.js .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
-.js .reveal.in { opacity: 1; transform: none; }
+/* ---------- Motion (see src/scripts/motion.ts) ---------- */
+html.motion { scroll-behavior: auto; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.js:not(.motion-ready) .reveal { opacity: 0; }
+.sw { display: inline-block; white-space: nowrap; }
+.sc { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: .06em; margin-bottom: -.06em; }
+.si { display: inline-block; will-change: transform; }
+[data-line] { display: block; height: 1px; background: currentColor; opacity: .25; }
+
+/* loader */
+#loader { position: fixed; inset: 0; z-index: 200; background: var(--ink); color: var(--paper); display: grid; place-items: center; clip-path: inset(0 0 0 0); }
+html:not(.js) #loader { display: none; }
+.ld-inner { width: min(420px, 80vw); display: grid; gap: 1rem; }
+.ld-name { font-family: var(--italic); font-style: italic; font-size: 1.6rem; color: var(--accent); }
+#loader .bar { height: 2px; background: rgba(247,243,236,.15); }
+#loader .bar i { display: block; height: 100%; background: var(--paper); transform: scaleX(0); transform-origin: left; }
+#loader .count { justify-self: end; opacity: .6; }
+
+/* custom cursor */
+.has-cursor, .has-cursor a, .has-cursor button, .has-cursor summary { cursor: none; }
+.cursor { position: fixed; inset: 0 auto auto 0; z-index: 300; pointer-events: none; opacity: 0; transition: opacity .3s; mix-blend-mode: difference; }
+.cursor.on { opacity: 1; }
+.cursor .dot, .cursor .ring, .cursor .label { position: fixed; left: 0; top: 0; }
+.cursor .dot { width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: #fff; }
+.cursor .ring { width: 38px; height: 38px; margin: -19px 0 0 -19px; border-radius: 50%; transition: width .35s cubic-bezier(.2,.8,.2,1), height .35s, margin .35s, background .35s; }
+.cursor .ring::before { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 1px dashed rgba(255,255,255,.8); animation: spin 8s linear infinite; }
+.cursor.hover .ring { width: 70px; height: 70px; margin: -35px 0 0 -35px; background: rgba(255,255,255,.12); }
+.cursor.hover .ring::before { border-style: solid; }
+.cursor .label { font-family: var(--mono); font-size: .62rem; letter-spacing: .08em; text-transform: uppercase; color: #fff; white-space: nowrap; opacity: 0; margin: 0; }
+.cursor.labelled .label { opacity: 1; }
+.cursor.labelled .ring { width: 88px; height: 88px; margin: -44px 0 0 -44px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .js .reveal { opacity: 1; transform: none; transition: none; }
-  * { animation: none !important; }
+  .js .reveal { opacity: 1 !important; }
+  #loader { display: none; }
+  * { animation: none !important; transition: none !important; }
 }
 
 /* Article typography */
@@ -117,9 +151,9 @@ em.accent, .accent {
 .prose h2 { font-family: var(--sans); text-transform: none; font-stretch: normal; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; font-size: clamp(1.6rem, 2.6vw, 2.1rem); margin-top: 2.2em; color: var(--ink); scroll-margin-top: 100px; }
 .prose h3 { font-size: 1.4rem; margin-top: 2em; color: var(--ink); scroll-margin-top: 100px; }
 .prose p, .prose ul, .prose ol { margin: 0 0 1.3em; }
-.prose a { color: var(--ink); text-decoration-color: var(--hot); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.prose a { color: var(--ink); text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
 .prose blockquote {
-  margin: 2em 0; padding: 1.2em 1.5em; border-left: 4px solid var(--hot);
+  margin: 2em 0; padding: 1.2em 1.5em; border-left: 4px solid var(--accent);
   background: var(--paper-2); border-radius: 0 var(--radius) var(--radius) 0;
   font-family: var(--italic); font-style: italic; font-size: 1.5rem; line-height: 1.4; color: var(--ink);
 }
