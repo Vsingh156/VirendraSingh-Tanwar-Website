@@ -1,0 +1,238 @@
+---
+// "On camera": a scattered, parallax collage of YouTube videos. The section fades from ink to
+// paper as you scroll through it. Clicking a tile plays the video in a full-black lightbox.
+// Without JavaScript every tile is a plain link to YouTube, so crawlers and everyone can reach them.
+import { SITE } from '../site.config';
+import { videos } from '../data/videos';
+
+const featured = videos.find((v) => v.featured) ?? videos[0];
+const rest = videos.filter((v) => v !== featured);
+const ordered = [featured, ...rest];
+const speeds = [0.12, 0.32, -0.08, 0.42, 0.2, 0.28, -0.04, 0.36];
+const thumb = (id: string, big = false) => `https://i.ytimg.com/vi/${id}/${big ? 'maxresdefault' : 'hqdefault'}.jpg`;
+const watch = (id: string) => `https://www.youtube.com/watch?v=${id}`;
+
+// VideoObject only for videos with the fields Google requires.
+const schemaItems = videos.filter((v) => v.title && v.uploadDate);
+const schema = schemaItems.length
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      name: 'Videos by Virendra Singh',
+      itemListElement: schemaItems.map((v, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        item: {
+          '@type': 'VideoObject',
+          name: v.title,
+          description: v.description ?? v.title,
+          uploadDate: v.uploadDate,
+          thumbnailUrl: [thumb(v.id, true), thumb(v.id)],
+          contentUrl: watch(v.id),
+          embedUrl: `https://www.youtube.com/embed/${v.id}`,
+          author: { '@type': 'Person', name: SITE.fullName, url: SITE.url },
+        },
+      })),
+    }
+  : null;
+---
+<section class="videos" id="videos" aria-labelledby="videos-title">
+  <div class="wrap v-head">
+    <div>
+      <p class="eyebrow reveal">On camera</p>
+      <h2 id="videos-title" data-split="words">Learning <em class="accent">out loud.</em></h2>
+    </div>
+    <div class="v-aside reveal">
+      <p>Podcasts, talks and notes from <em>Mind &amp; Marketing</em>, where I think about search, people and AI in public.</p>
+      <a class="btn btn-ghost" href={SITE.socials.youtube} target="_blank" rel="noopener">Watch on YouTube <span class="arrow">↗</span></a>
+    </div>
+  </div>
+
+  <div class="wrap v-field">
+    {ordered.map((v, i) => (
+      <a
+        class:list={['v-tile', `t${i}`, { big: i === 0 }]}
+        href={watch(v.id)}
+        target="_blank"
+        rel="noopener"
+        data-yt={v.id}
+        data-speed={speeds[i % speeds.length]}
+        data-cursor="Play"
+        aria-label={`Play video: ${v.title ?? v.label}`}
+      >
+        <span class="v-cap mono">{String(i + 1).padStart(2, '0')} · {v.label}</span>
+        <span class="v-thumb">
+          <img
+            src={thumb(v.id, i === 0)}
+            alt=""
+            loading={i === 0 ? 'eager' : 'lazy'}
+            decoding="async"
+            width="1280"
+            height="720"
+            data-fallback={thumb(v.id)}
+          />
+          <span class="v-play" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg>
+          </span>
+        </span>
+        {v.title && <span class="v-title">{v.title}</span>}
+      </a>
+    ))}
+  </div>
+
+  <div class="v-box" id="vbox" role="dialog" aria-modal="true" aria-label="Video player" hidden>
+    <button class="v-close" type="button" aria-label="Close video" data-cursor="Close">
+      <span class="mono">Close</span>
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2" /></svg>
+    </button>
+    <div class="v-frame"></div>
+  </div>
+
+  {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+</section>
+
+<style>
+  .videos { position: relative; padding-block: clamp(4rem, 9vw, 8rem) clamp(3rem, 6vw, 5rem); background: var(--ink); color: var(--paper); overflow: hidden; }
+  .videos :global(.eyebrow) { color: inherit; opacity: .6; }
+  .v-head { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2rem 4rem; align-items: end; margin-bottom: clamp(3rem, 7vw, 6rem); }
+  .v-head h2 { margin: .4rem 0 0; }
+  .v-aside p { font-family: var(--italic); font-style: italic; font-size: clamp(1.15rem, 1.6vw, 1.45rem); line-height: 1.35; margin: 0 0 1.4rem; max-width: 30ch; opacity: .85; }
+  .v-aside em { color: var(--accent); }
+
+  /* scattered collage */
+  .v-field { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: clamp(1rem, 2vw, 2rem); row-gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+  .v-tile { display: grid; gap: .6rem; text-decoration: none; color: inherit; will-change: transform; }
+  .t0 { grid-column: 1 / span 7; grid-row: 1 / span 2; }
+  .t1 { grid-column: 9 / span 4; margin-top: 3rem; }
+  .t2 { grid-column: 9 / span 3; grid-row: 2; margin-top: 2rem; }
+  .t3 { grid-column: 2 / span 4; grid-row: 3; margin-top: 1rem; }
+  .t4 { grid-column: 7 / span 5; grid-row: 3; margin-top: 7rem; }
+  .v-tile:nth-child(n+6) { grid-column: span 4; }
+
+  .v-cap { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; opacity: .6; }
+  .v-thumb { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 6px; background: #000; }
+  .v-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(.85) contrast(1.05); transform: scale(1.02); transition: filter .8s, transform 1.2s cubic-bezier(.2,.8,.2,1); }
+  .big .v-thumb img { filter: grayscale(0); }
+  .v-tile:hover .v-thumb img, .v-tile:focus-visible .v-thumb img { filter: grayscale(0); transform: scale(1.07); }
+  .v-play { position: absolute; left: 1rem; bottom: 1rem; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: var(--accent); color: var(--ink); transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+  .big .v-play { width: 4.5rem; height: 4.5rem; left: 1.5rem; bottom: 1.5rem; }
+  .big .v-play svg { width: 30px; height: 30px; }
+  .v-tile:hover .v-play { transform: scale(1.15); }
+  .v-title { font-weight: 500; line-height: 1.3; max-width: 40ch; }
+  .big .v-cap { color: var(--accent); opacity: 1; }
+
+  /* lightbox */
+  .v-box { position: fixed; inset: 0; z-index: 300; background: #000; display: grid; place-items: center; padding: 4.5rem clamp(1rem, 4vw, 4rem) 2rem; }
+  .v-box[hidden] { display: none; }
+  .v-frame { width: min(100%, calc((100svh - 7rem) * 16 / 9)); aspect-ratio: 16 / 9; background: #000; border-radius: 4px; overflow: hidden; }
+  .v-frame :global(iframe) { width: 100%; height: 100%; border: 0; display: block; }
+  .v-close { position: absolute; top: 1.2rem; right: clamp(1rem, 3vw, 2rem); display: inline-flex; align-items: center; gap: .6rem; padding: .7rem 1.1rem; border-radius: 999px; border: 1px solid rgba(255,255,255,.3); background: transparent; color: #fff; cursor: pointer; font: inherit; transition: background .3s, color .3s; }
+  .v-close:hover, .v-close:focus-visible { background: #fff; color: #000; }
+  .v-close .mono { font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; }
+
+  @media (max-width: 900px) {
+    .v-head { grid-template-columns: 1fr; }
+    .v-field { grid-template-columns: 1fr 1fr; row-gap: 2rem; }
+    .v-tile, .v-tile:nth-child(n+6) { grid-column: auto; grid-row: auto; margin-top: 0; }
+    .t0 { grid-column: 1 / -1; }
+    .v-tile:nth-child(odd):not(.t0) { margin-top: 2.5rem; }
+    .v-play { width: 2.4rem; height: 2.4rem; left: .6rem; bottom: .6rem; }
+  }
+</style>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+
+  const section = document.querySelector<HTMLElement>('.videos');
+  const box = document.querySelector<HTMLElement>('#vbox');
+  const frame = box?.querySelector<HTMLElement>('.v-frame');
+  const closeBtn = box?.querySelector<HTMLButtonElement>('.v-close');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // thumbnails: fall back to the always-present hq image if the HD one is missing
+  document.querySelectorAll<HTMLImageElement>('.v-thumb img[data-fallback]').forEach((img) => {
+    const swap = () => { if (img.src !== img.dataset.fallback) img.src = img.dataset.fallback!; };
+    img.addEventListener('error', swap);
+    // YouTube serves a 120px grey placeholder instead of a 404 when maxres is missing
+    img.addEventListener('load', () => { if (img.naturalWidth > 0 && img.naturalWidth < 200) swap(); });
+  });
+
+  if (section && !reduce) {
+    // ink -> paper as the collage scrolls through
+    const css = getComputedStyle(document.documentElement);
+    const ink = css.getPropertyValue('--ink').trim() || '#1a1a2e';
+    const paper = css.getPropertyValue('--paper').trim() || '#f7f3ec';
+    gsap.fromTo(section, { backgroundColor: ink, color: paper }, {
+      backgroundColor: paper, color: ink, ease: 'none',
+      scrollTrigger: { trigger: section.querySelector('.v-field'), start: 'top 55%', end: 'center 35%', scrub: true },
+    });
+    // each tile drifts at its own speed
+    if (window.matchMedia('(min-width: 901px)').matches) {
+      gsap.utils.toArray<HTMLElement>('.v-tile').forEach((t) => {
+        const s = parseFloat(t.dataset.speed || '0.2');
+        gsap.fromTo(t, { y: s * 160 }, { y: -s * 160, ease: 'none', scrollTrigger: { trigger: t, start: 'top bottom', end: 'bottom top', scrub: true } });
+      });
+    }
+    gsap.utils.toArray<HTMLElement>('.v-tile').forEach((t) => {
+      gsap.from(t.querySelector('.v-thumb'), { clipPath: 'inset(100% 0 0 0)', duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: t, start: 'top 88%' } });
+    });
+  }
+
+  // lightbox
+  let lastTile: HTMLElement | null = null;
+  const lenis = () => (window as any).__lenis;
+
+  function open(tile: HTMLElement) {
+    if (!box || !frame) return;
+    lastTile = tile;
+    const id = tile.dataset.yt!;
+    frame.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="YouTube video player" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    box.hidden = false;
+    document.documentElement.style.overflow = 'hidden';
+    lenis()?.stop();
+    closeBtn?.focus();
+    if (reduce) return;
+    // grow the player out of the thumbnail that was clicked
+    const from = tile.querySelector('.v-thumb')!.getBoundingClientRect();
+    const to = frame.getBoundingClientRect();
+    gsap.fromTo(box, { backgroundColor: 'rgba(0,0,0,0)' }, { backgroundColor: 'rgba(0,0,0,1)', duration: .5, ease: 'power2.out' });
+    gsap.fromTo(frame, {
+      x: from.left + from.width / 2 - (to.left + to.width / 2),
+      y: from.top + from.height / 2 - (to.top + to.height / 2),
+      scale: from.width / to.width,
+    }, { x: 0, y: 0, scale: 1, duration: .9, ease: 'expo.inOut' });
+    gsap.fromTo(closeBtn, { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: .5, delay: .5 });
+  }
+
+  function close() {
+    if (!box || !frame || box.hidden) return;
+    const done = () => {
+      frame.innerHTML = '';
+      box.hidden = true;
+      gsap.set([box, frame, closeBtn], { clearProps: 'all' });
+      document.documentElement.style.overflow = '';
+      lenis()?.start();
+      lastTile?.focus();
+    };
+    if (reduce) return done();
+    gsap.to(frame, { scale: .92, opacity: 0, duration: .35, ease: 'power2.in' });
+    gsap.to(box, { opacity: 0, duration: .4, delay: .1, onComplete: done });
+  }
+
+  document.querySelectorAll<HTMLElement>('.v-tile').forEach((tile) => {
+    tile.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return; // let people open YouTube in a new tab
+      e.preventDefault();
+      open(tile);
+    });
+  });
+  closeBtn?.addEventListener('click', close);
+  box?.addEventListener('click', (e) => { if (e.target === box) close(); });
+  document.addEventListener('keydown', (e) => {
+    if (box?.hidden) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'Tab') { e.preventDefault(); closeBtn?.focus(); } // keep focus inside the player
+  });
+</script>

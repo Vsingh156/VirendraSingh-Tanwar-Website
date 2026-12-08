@@ -1,4 +1,5 @@
 ---
+import Videos from '../components/Videos.astro';
 import Base from '../layouts/Base.astro';
 import PostCard from '../components/PostCard.astro';
 import { SITE } from '../site.config';
@@ -177,6 +178,9 @@ const tones = ['#8fb7a0', '#d4a843', '#1a1a2e', '#3d6b54', '#b98f2c'];
     </div>
     <div class="peek" aria-hidden="true"><span class="peek-kind mono"></span><span class="peek-title"></span></div>
   </section>
+
+  <!-- VIDEOS -->
+  <Videos />
 
   <!-- WRITE UP -->
   {latest.length > 0 && (
@@ -376,8 +380,11 @@ const tones = ['#8fb7a0', '#d4a843', '#1a1a2e', '#3d6b54', '#b98f2c'];
     .rows a { grid-template-columns: 1fr 2rem; }
     .rows .stage, .rows .note { grid-column: 1; }
     .rows .go { grid-row: 1 / span 3; grid-column: 2; }
-      .hero-inner { padding-top: 1rem; }
-    .hero { flex-direction: column; justify-content: flex-end; align-items: stretch; }
+    /* phones and tablets: photo sits above the text, never behind it */
+    .portrait { position: relative; right: auto; top: auto; bottom: auto; height: auto; width: min(72vw, 340px); margin: 0 auto 2rem; z-index: 0; }
+    .p-stage img { -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent); }
+    .hero-inner { padding-top: 2rem; }
+    .hero { flex-direction: column; justify-content: center; align-items: stretch; min-height: 0; }
   }
   @media (max-width: 680px) {
     .skills, .grid3, .steps { grid-template-columns: 1fr; }
