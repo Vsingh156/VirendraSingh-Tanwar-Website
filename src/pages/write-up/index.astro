@@ -42,6 +42,9 @@ const schema = [{
       el.hidden = b.dataset.cat !== 'all' && el.dataset.cat !== b.dataset.cat;
     });
   }));
+  // open pre-filtered when linked as /write-up/?c=Category
+  const want = new URLSearchParams(location.search).get('c');
+  if (want) [...btns].find((b) => b.dataset.cat === want)?.click();
 </script>
 <style>
   .top { padding-top: clamp(2rem, 5vw, 4rem); }
