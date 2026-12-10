@@ -28,8 +28,8 @@ const brief = [
 ];
 
 const journey = [
-  { t: 'Product & SaaS', d: 'Learned how a product gets found, explained and chosen.' },
-  { t: 'Leads & campaigns', d: 'Worked with sales, ads and brands to reach real customers.' },
+  { t: 'Product & SaaS', d: 'Learned how a product gets found, explained and chosen.', logo: { src: '/images/logos/capactix.webp', alt: 'CapActix' } },
+  { t: 'Leads & campaigns', d: 'Worked with sales, ads and brands to reach real customers.', logo: { src: '/images/logos/franchise-insiider.webp', alt: 'The Franchise Insiider' } },
   { t: 'News & finance', d: 'Worked with writers, developers and a team of SEO folks.' },
   { t: 'Teaching & community', d: 'Started sharing it back: a course, a channel, a meetup.' },
 ];
@@ -147,11 +147,12 @@ const tones = ['#8fb7a0', '#d4a843', '#1a1a2e', '#3d6b54', '#b98f2c'];
       </div>
       <ol class="roles">
         {journey.map((j, i) => (
-          <li class="reveal">
+          <li class:list={['reveal', { 'has-logo': j.logo }]} tabindex={j.logo ? 0 : undefined}>
             <span data-line></span>
             <span class="mono sector">Chapter 0{i + 1}</span>
             <strong>{j.t}</strong>
             <span class="org">{j.d}</span>
+            {j.logo && <span class="logo"><img src={j.logo.src} alt={j.logo.alt} loading="lazy" decoding="async" /></span>}
           </li>
         ))}
       </ol>
@@ -338,6 +339,13 @@ const tones = ['#8fb7a0', '#d4a843', '#1a1a2e', '#3d6b54', '#b98f2c'];
   .roles { list-style: none; margin: 0; padding: 0; }
   .roles li { position: relative; display: grid; grid-template-columns: 10rem 1fr 1fr; gap: 1rem; align-items: baseline; padding: 1.4rem 0; transition: padding .6s cubic-bezier(.2,.8,.2,1); }
   .roles li:hover { padding-left: .8rem; }
+  /* company logo: tilts up out of the row on hover */
+  .roles .logo { position: absolute; right: 0; top: 50%; z-index: 2; display: flex; align-items: center; justify-content: center; width: clamp(150px, 15vw, 210px); height: clamp(96px, 9vw, 124px); padding: 1rem 1.3rem; background: #fff; border-radius: 14px; box-shadow: 0 24px 50px -18px rgba(26,26,46,.35); pointer-events: none;
+    opacity: 0; transform: translate(-1rem, -40%) rotate(-6deg) scale(.85); clip-path: inset(0 0 100% 0 round 14px);
+    transition: opacity .4s ease, transform .8s cubic-bezier(.2,.8,.2,1), clip-path .7s cubic-bezier(.2,.8,.2,1); }
+  .roles .logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .roles li.has-logo:hover .logo, .roles li.has-logo:focus-visible .logo { opacity: 1; transform: translate(0, -50%) rotate(3deg) scale(1); clip-path: inset(0 0 0 0 round 14px); }
+  .roles li { padding-right: clamp(160px, 16vw, 225px); }
   .roles strong { font-size: clamp(1.4rem, 2.6vw, 2.2rem); font-weight: 500; letter-spacing: -.03em; }
   .sector { color: var(--accent-ink); }
   .org { color: var(--muted); max-width: 36ch; }
@@ -398,6 +406,8 @@ const tones = ['#8fb7a0', '#d4a843', '#1a1a2e', '#3d6b54', '#b98f2c'];
     .grid3, .steps, .about-body { grid-template-columns: 1fr; }
     .core-grid { grid-template-columns: 1fr 1fr; gap: 1.5rem 1.2rem; }
     .roles li { grid-template-columns: 1fr; gap: .2rem; }
+    .roles .logo { display: flex; position: static; opacity: 1; transform: none; clip-path: none; width: 120px; height: 64px; padding: .6rem .8rem; margin-top: .6rem; box-shadow: none; border: 1px solid var(--line); }
+    .roles li { padding-right: 0; }
     .p1, .p3 { transform: none; }
     .trio { font-size: clamp(2.6rem, 13vw, 4rem); justify-items: start; }
     .ill { width: 1.2em; }
