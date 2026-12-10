@@ -5,9 +5,9 @@ export const SITE = {
   url: 'https://virendrasingh.in',
   title: 'Virendra Singh | Connecting People, Products & Marketing',
   description:
-    'Virendra Singh is an Ahmedabad-based SEO manager and marketer connecting people, products and marketing. Engineer by degree, psychology by choice, 6+ years across SaaS, news, finance and consulting.',
+    'Virendra Singh is an Ahmedabad-based SEO manager and marketer connecting people, products and marketing. Engineer by degree, psychology by choice, 7+ years across IT, news & media, finance and business consulting.',
   tagline: 'Connecting people, products & marketing.',
-  intro: "I'm Virendra. I learn by doing, share what I learn, and enjoy building with people.",
+  intro: "I learn by doing, share what I learn, and enjoy building with people.",
   location: 'Ahmedabad',
   region: 'Gujarat',
   country: 'IN',

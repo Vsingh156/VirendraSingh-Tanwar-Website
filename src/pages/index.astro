@@ -11,16 +11,14 @@ import Megaphone from '../components/illus/Megaphone.astro';
 const posts = await getPosts();
 const latest = posts.slice(0, 3);
 
-const chips = ['Communication', 'Teamwork', 'Ownership', 'Quick with tech', SITE.location];
-const skillsLeft = ['SEO leadership', 'AI search strategy (GEO & AEO)', 'Technical & content SEO', 'Search team management', 'Product positioning', 'Audience research & insight'];
-const skillsRight = ['Training needs analysis', 'Instructional design (ADDIE)', 'SEO & content team training', 'Go-to-market strategy', 'Content-led growth & lead gen', 'Community building'];
-
-const focus = [
-  { title: 'SEO Leadership & AI Search', body: 'Leading SEO teams through the shift to AI answers: GEO, AEO and search strategy that holds up when the results page keeps changing.' },
-  { title: 'Training SEO & Content Teams', body: 'Learning systems for SEO specialists, content writers and marketers, built on training needs analysis and the ADDIE model so skills stick on the job.' },
-  { title: 'Workplace Learning & Psychology', body: 'Applying industrial-organisational psychology to motivation, behaviour change and performance, so teams grow capability, not just output.' },
-  { title: 'GTM & Digital Strategy', body: 'Go-to-market planning, positioning, content-led growth and lead generation across SaaS, news, finance and consulting.' },
+const skillGroups = [
+  { title: 'Digital Marketing', items: ['Funnel Optimisation', 'Content Strategy', 'Email Marketing', 'SOP Development', 'Audience Persona'] },
+  { title: 'SEO', items: ['Technical SEO', 'On-Page SEO', 'Off-Page SEO', 'Keyword Research', 'AI Search Optimisation', 'ASO'] },
+  { title: 'AI & Automation', items: ['AI-Assisted SEO', 'SEO Workflow Automation', 'Marketing Automation', 'WhatsApp Automation'] },
+  { title: 'Soft Skills', items: ['Adaptability', 'Continuous Learning', 'Communication', 'Mentorship', 'Leadership'] },
 ];
+const tools = ['Google Analytics 4 (GA4)', 'Google Search Console', 'Google Ads', 'Meta Ads', 'Ahrefs', 'SEMrush', 'Screaming Frog', 'ChatGPT', 'Claude', 'Gemini', 'Mailchimp', 'Canva'];
+
 
 const brief = [
   { k: 'Audience', q: 'Who is this really for?' },
@@ -61,16 +59,10 @@ const tones = ['#8fb7a0', '#d4a843', '#1a1a2e', '#3d6b54', '#b98f2c'];
           <img src="/images/virendra.webp" alt="" width="545" height="845" fetchpriority="high" data-depth="1" />
         </div>
       </div>
-      <div class="meta mono reveal">
-        <span>SEO Manager — {SITE.worksFor}</span>
-        <span>Engineer by degree, psychology by choice</span>
-        <span>{SITE.location}, India</span>
-      </div>
-      <h1 class="name" aria-label="Virendra Singh">
-        <span class="line" data-split="chars">Virendra</span>
-        <span class="line" data-split="chars">Singh<em class="accent">,</em></span>
+      <h1 class="h-title">
+        <span class="hi reveal"><span class="dot" aria-hidden="true"></span>Hi, I’m {SITE.name}</span>
+        <span class="big-line" data-split="words">Connecting <em class="accent">people,</em> products <em class="accent">&amp;</em> marketing.</span>
       </h1>
-      <p class="tagline" data-split="words">Connecting people, products <em class="accent">&amp; marketing.</em></p>
       <p class="intro reveal">{SITE.intro}</p>
       <div class="hero-foot reveal">
         <a class="btn btn-primary" href="/about/">Meet me <span class="arrow">→</span></a>
@@ -83,10 +75,17 @@ const tones = ['#8fb7a0', '#d4a843', '#1a1a2e', '#3d6b54', '#b98f2c'];
   <section class="section about" id="about">
     <div class="wrap">
       <p class="eyebrow reveal">A bit about me</p>
-      <p class="big" data-scrub>Engineer by degree, <em class="accent">psychology by choice.</em> Six years across SaaS, news, finance and consulting taught me that the best marketing is human: communicating clearly and growing with a team.</p>
-      <ul class="chips">{chips.map((c) => <li class="reveal">{c}</li>)}</ul>
+      <p class="big" data-scrub>I believe good marketing starts with understanding <em class="accent">people,</em> the value a product offers, and how to communicate it meaningfully.</p>
+      <div class="about-body">
+        <p class="reveal">Over 7 years of experience across SEO and digital marketing, working in IT, news &amp; media, finance, and business consulting. Along the way, I've worked on SEO, content strategy, creative campaigns, audience understanding, team training, marketing processes and AI-assisted workflows.</p>
+        <p class="reveal">Beyond the technical side, I enjoy communicating ideas, sharing knowledge, working with people and learning together. I believe good work comes from accountability, flexibility, understanding people and growing as a team.</p>
+        <p class="reveal">My Master's in Industrial-Organizational Psychology has also shaped my interest in human behaviour, learning and how people grow.</p>
+      </div>
     </div>
   </section>
+
+  <!-- VIDEOS -->
+  <Videos />
 
   <!-- TICKER -->
   <div class="ticker" aria-hidden="true">
@@ -104,22 +103,27 @@ const tones = ['#8fb7a0', '#d4a843', '#1a1a2e', '#3d6b54', '#b98f2c'];
       </h2>
       <p class="mono hint reveal">Hover a word</p>
       <p class="trio-note reveal">Start with people: what they need, how they decide, what they actually say.</p>
-      <div class="skills">
-        <ul>{skillsLeft.map((s) => <li class="reveal"><span data-line></span>{s}</li>)}</ul>
-        <ul>{skillsRight.map((s) => <li class="reveal"><span data-line></span>{s}</li>)}</ul>
+      <div class="core">
+        <div class="core-head">
+          <h3 data-split="words">Core skills <em class="accent">&amp; tools</em></h3>
+          <p class="mono reveal">What I bring to a team</p>
+        </div>
+        <div class="core-grid">
+          {skillGroups.map((g, i) => (
+            <div class="group reveal">
+              <span data-line></span>
+              <p class="g-n mono">0{i + 1}</p>
+              <h4>{g.title}</h4>
+              <ul>{g.items.map((it) => <li>{it}</li>)}</ul>
+            </div>
+          ))}
+        </div>
+        <div class="tools">
+          <span data-line></span>
+          <p class="g-n mono reveal">05 · Tools &amp; Analytics</p>
+          <ul>{tools.map((t) => <li class="reveal">{t}</li>)}</ul>
+        </div>
       </div>
-      <ol class="focus">
-        {focus.map((f, i) => (
-          <li class="reveal">
-            <span data-line></span>
-            <details data-accordion>
-              <summary><span class="mono n">(0{i + 1})</span><span class="t">{f.title}</span><span class="plus" aria-hidden="true"></span></summary>
-              <div class="acc-body"><p>{f.body}</p></div>
-            </details>
-          </li>
-        ))}
-        <li aria-hidden="true"><span data-line></span></li>
-      </ol>
     </div>
   </section>
 
@@ -160,7 +164,7 @@ const tones = ['#8fb7a0', '#d4a843', '#1a1a2e', '#3d6b54', '#b98f2c'];
   <section class="section makes" id="work">
     <div class="wrap">
       <p class="eyebrow reveal">Things I make &amp; share</p>
-      <h2 data-split="words">Content, run like <em class="accent">a campaign.</em></h2>
+      <h2 data-split="words">Industry <em class="accent">contributions.</em></h2>
       <ul class="rows">
         {work.map((w, i) => (
           <li class="reveal">
@@ -178,9 +182,6 @@ const tones = ['#8fb7a0', '#d4a843', '#1a1a2e', '#3d6b54', '#b98f2c'];
     </div>
     <div class="peek" aria-hidden="true"><span class="peek-kind mono"></span><span class="peek-title"></span></div>
   </section>
-
-  <!-- VIDEOS -->
-  <Videos />
 
   <!-- WRITE UP -->
   {latest.length > 0 && (
@@ -262,21 +263,19 @@ const tones = ['#8fb7a0', '#d4a843', '#1a1a2e', '#3d6b54', '#b98f2c'];
   .p-disc { position: absolute; left: 8%; right: 8%; top: 14%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #e6c46a, #d4a843 45%, #8a6a1f 100%); opacity: .9; transform: translateZ(-40px); }
   .p-ring { position: absolute; left: -2%; right: -2%; top: 6%; aspect-ratio: 1; border-radius: 50%; border: 1px dashed rgba(247,243,236,.35); transform: translateZ(10px); animation: ringspin 40s linear infinite; }
   @keyframes ringspin { to { rotate: 360deg; } }
-  .meta { display: flex; flex-wrap: wrap; gap: .4rem 2rem; opacity: .7; margin-bottom: 1.5rem; }
-  .name { font-size: clamp(4rem, 13vw, 12rem); font-stretch: 62%; line-height: .82; margin: 0; letter-spacing: -.01em; }
-  .name .line { display: block; }
-  .name .accent { color: var(--accent); font-family: var(--display); font-style: normal; }
-  .tagline { font-size: clamp(1.5rem, 3vw, 2.6rem); line-height: 1.15; max-width: 24ch; margin: 1.4rem 0 .6rem; letter-spacing: -.025em; font-weight: 500; }
+  .h-title { margin: 0 0 1.4rem; font-weight: inherit; }
+  .hi { display: inline-flex; align-items: center; gap: .6rem; font-family: var(--sans); text-transform: none; font-stretch: normal; font-weight: 500; font-size: clamp(1.05rem, 1.5vw, 1.35rem); letter-spacing: -.01em; opacity: .85; margin-bottom: clamp(1rem, 2vw, 1.6rem); }
+  .hi .dot { width: .55rem; height: .55rem; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 5px rgba(212,168,67,.18); }
+  .big-line { display: block; font-size: clamp(3rem, 6.6vw, 6.8rem); font-stretch: 64%; line-height: .9; letter-spacing: -.005em; max-width: 9.5em; }
+  .big-line .accent { color: var(--accent); }
   .intro { max-width: 46ch; opacity: .72; margin: 0 0 1.8rem; font-size: 1.05rem; }
   .hero-foot { display: flex; gap: .8rem; flex-wrap: wrap; align-items: center; }
 
   /* ABOUT */
   .about .big { font-family: var(--sans); font-weight: 500; font-size: clamp(1.8rem, 4vw, 3.5rem); line-height: 1.12; letter-spacing: -.03em; margin: 1.4rem 0 2rem; max-width: 26ch; }
   .about .big .accent { font-size: 1.05em; }
-  .chips { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; margin: 0; }
-  .chips li { font-family: var(--mono); font-size: .76rem; text-transform: uppercase; letter-spacing: .04em; padding: .5rem .9rem; border: 1px solid var(--line); border-radius: 999px; background: var(--card); }
-  .chips li:last-child { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-  .chips li:last-child::before { content: '◉ '; color: var(--accent); }
+  .about-body { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.5rem, 3vw, 3rem); margin-top: clamp(2rem, 4vw, 3.5rem); padding-top: 2rem; border-top: 1px solid var(--line); }
+  .about-body p { margin: 0; font-size: 1.05rem; line-height: 1.7; color: var(--ink-2); }
 
   /* TICKER */
   .ticker { background: var(--paper-2); color: var(--ink); overflow: hidden; padding: .9rem 0; border-block: 1px solid var(--line); }
@@ -305,25 +304,25 @@ const tones = ['#8fb7a0', '#d4a843', '#1a1a2e', '#3d6b54', '#b98f2c'];
   @keyframes wave { 0%, 100% { opacity: .25; transform: scale(.9); } 50% { opacity: 1; transform: scale(1.05); } }
   .hint { text-align: center; color: var(--muted); margin: 0 0 1.4rem; }
   .trio-note { text-align: center; max-width: 40ch; margin: 0 auto clamp(3rem, 6vw, 5rem); font-size: 1.15rem; color: var(--ink-2); }
-  .skills { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2rem; margin-bottom: clamp(3rem, 6vw, 5rem); }
-  .skills ul { list-style: none; margin: 0; padding: 0; }
-  .skills li { position: relative; padding: .55rem 0; font-size: .95rem; text-transform: uppercase; letter-spacing: .01em; }
-  .skills [data-line], .focus [data-line], .roles [data-line], .rows [data-line] { position: absolute; left: 0; right: 0; top: 0; }
-  .focus { list-style: none; margin: 0 auto; padding: 0; max-width: 980px; }
-  .focus li { position: relative; }
-  .focus [data-line] { opacity: .8; }
-  summary { list-style: none; display: grid; grid-template-columns: 4rem 1fr auto; align-items: center; gap: 1rem; padding: 1.3rem .6rem; cursor: pointer; transition: background .5s, padding .5s cubic-bezier(.2,.8,.2,1); border-radius: 6px; }
-  summary::-webkit-details-marker { display: none; }
-  summary:hover { background: var(--paper-2); padding-left: 1.2rem; }
-  .n { color: var(--muted); }
-  .t { font-size: clamp(1.5rem, 3.4vw, 2.6rem); font-weight: 500; letter-spacing: -.035em; line-height: 1.1; }
-  .plus { position: relative; width: 22px; height: 22px; }
-  .plus::before, .plus::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1.5px; background: currentColor; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
-  .plus::after { transform: rotate(90deg); }
-  details[open] .plus::after { transform: rotate(0deg); }
-  details[open] .plus::before { transform: rotate(180deg); }
-  .acc-body { overflow: hidden; }
-  .acc-body p { margin: 0; padding: 0 0 1.6rem 5rem; max-width: 64ch; color: var(--ink-2); font-size: 1.08rem; }
+  .roles [data-line], .rows [data-line], .core [data-line] { position: absolute; left: 0; right: 0; top: 0; }
+  .core-head { display: flex; justify-content: space-between; align-items: end; gap: 1rem; flex-wrap: wrap; margin-bottom: clamp(1.8rem, 3vw, 2.6rem); }
+  .core-head h3 { margin: 0; font-size: clamp(2rem, 4.4vw, 3.8rem); }
+  .core-head .mono { margin: 0; color: var(--muted); }
+  .core-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 clamp(1.2rem, 2.5vw, 2.5rem); }
+  .group { position: relative; padding-top: 1.4rem; }
+  .g-n { color: var(--accent-ink); margin: 0 0 .5rem; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; }
+  .group h4 { margin: 0 0 1rem; font-family: var(--sans); text-transform: none; font-stretch: normal; font-size: 1.35rem; font-weight: 600; letter-spacing: -.02em; }
+  .group ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .1rem; }
+  .group li { position: relative; padding: .35rem 0 .35rem 1.1rem; color: var(--ink-2); transition: color .3s, transform .5s cubic-bezier(.2,.8,.2,1); }
+  .group li::before { content: ''; position: absolute; left: 0; top: 50%; width: .45rem; height: 1px; background: var(--accent); transition: width .5s cubic-bezier(.2,.8,.2,1); }
+  .group li:hover { color: var(--ink); transform: translateX(.3rem); }
+  .group li:hover::before { width: .8rem; }
+  .tools { position: relative; margin-top: clamp(2.5rem, 5vw, 4rem); padding-top: 1.4rem; }
+  .tools ul { list-style: none; margin: .6rem 0 0; padding: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem 0; }
+  .tools li { font-family: var(--italic); font-style: italic; font-size: clamp(1.4rem, 2.6vw, 2.3rem); line-height: 1.3; color: var(--ink); transition: color .4s; }
+  .tools li::after { content: '/'; font-family: var(--sans); font-style: normal; font-size: .6em; color: var(--muted); margin: 0 .8rem; vertical-align: .2em; }
+  .tools li:last-child::after { content: ''; }
+  .tools li:hover { color: var(--accent-ink); }
 
   /* METHOD */
   .m-head { max-width: 900px; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
@@ -387,10 +386,9 @@ const tones = ['#8fb7a0', '#d4a843', '#1a1a2e', '#3d6b54', '#b98f2c'];
     .hero { flex-direction: column; justify-content: center; align-items: stretch; min-height: 0; }
   }
   @media (max-width: 680px) {
-    .skills, .grid3, .steps { grid-template-columns: 1fr; }
+    .grid3, .steps, .about-body { grid-template-columns: 1fr; }
+    .core-grid { grid-template-columns: 1fr 1fr; gap: 1.5rem 1.2rem; }
     .roles li { grid-template-columns: 1fr; gap: .2rem; }
-    summary { grid-template-columns: 3rem 1fr auto; }
-    .acc-body p { padding-left: 0; }
     .p1, .p3 { transform: none; }
     .trio { font-size: clamp(2.6rem, 13vw, 4rem); justify-items: start; }
     .ill { width: 1.2em; }
