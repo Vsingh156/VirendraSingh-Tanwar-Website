@@ -147,16 +147,19 @@ const tones = ['#8fb7a0', '#d4a843', '#1a1a2e', '#3d6b54', '#b98f2c'];
       </div>
       <ol class="roles">
         {journey.map((j, i) => (
-          <li class:list={['reveal', { 'has-logo': j.logos }]} tabindex={j.logos ? 0 : undefined}>
+          <li class="reveal">
             <span data-line></span>
             <span class="mono sector">Chapter 0{i + 1}</span>
             <strong>{j.t}</strong>
             <span class="org">{j.d}</span>
-            {j.logos && (
-              <span class="logos">
-                {j.logos.map((l, k) => <span class="logo" style={`--k:${k}`}><img src={l.src} alt={l.alt} loading="lazy" decoding="async" /></span>)}
-              </span>
-            )}
+            <span class="cos">
+              {(j.logos ?? []).map((l) => (
+                <span class="co" tabindex="0">
+                  <span class="co-name">{l.alt}</span>
+                  <span class="logo" aria-hidden="true"><img src={l.src} alt="" loading="lazy" decoding="async" /></span>
+                </span>
+              ))}
+            </span>
           </li>
         ))}
       </ol>
@@ -341,16 +344,20 @@ const tones = ['#8fb7a0', '#d4a843', '#1a1a2e', '#3d6b54', '#b98f2c'];
   .row-head { display: flex; justify-content: space-between; align-items: end; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
   .row-head h2 { margin: 0; }
   .roles { list-style: none; margin: 0; padding: 0; }
-  .roles li { position: relative; display: grid; grid-template-columns: 10rem 1fr 1fr; gap: 1rem; align-items: baseline; padding: 1.4rem 0; transition: padding .6s cubic-bezier(.2,.8,.2,1); }
+  .roles li { position: relative; display: grid; grid-template-columns: 9rem 1.1fr 1.2fr 1fr; gap: 1rem 1.5rem; align-items: baseline; padding: 1.4rem 0; transition: padding .6s cubic-bezier(.2,.8,.2,1); }
   .roles li:hover { padding-left: .8rem; }
-  /* company logo: tilts up out of the row on hover */
-  .roles .logos { position: absolute; right: 0; top: 50%; z-index: 2; pointer-events: none; }
-  .roles .logo { position: absolute; right: calc(var(--k) * 11rem); top: 0; z-index: calc(5 - var(--k)); display: flex; align-items: center; justify-content: center; width: clamp(130px, 11.5vw, 165px); height: clamp(90px, 8vw, 112px); padding: .9rem 1.1rem; background: #fff; border-radius: 14px; box-shadow: 0 24px 50px -18px rgba(26,26,46,.35); pointer-events: none;
-    opacity: 0; transform: translate(-1rem, -40%) rotate(-6deg) scale(.85); clip-path: inset(0 0 100% 0 round 14px); transition-delay: calc(var(--k) * .08s);
-    transition: opacity .4s ease, transform .8s cubic-bezier(.2,.8,.2,1), clip-path .7s cubic-bezier(.2,.8,.2,1); }
-  .roles .logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
-  .roles li.has-logo:hover .logo, .roles li.has-logo:focus-visible .logo { opacity: 1; transform: translate(0, -50%) rotate(calc(3deg - var(--k) * 8deg)) scale(1); clip-path: inset(0 0 0 0 round 14px); }
-  .roles li { padding-right: clamp(180px, 25vw, 360px); }
+  /* company names: hovering a name lifts its logo card above it */
+  .cos { display: flex; flex-direction: column; align-items: flex-start; gap: .35rem; }
+  .co { position: relative; display: inline-flex; align-items: center; gap: .5rem; font-family: var(--mono); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink); cursor: default; outline: none; }
+  .co::before { content: ''; width: .4rem; height: .4rem; border-radius: 50%; background: var(--accent); transition: transform .4s cubic-bezier(.2,.8,.2,1); }
+  .co-name { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .5s cubic-bezier(.2,.8,.2,1); }
+  .co:hover .co-name, .co:focus-visible .co-name { background-size: 100% 1px; }
+  .co:hover::before, .co:focus-visible::before { transform: scale(1.6); }
+  .co .logo { position: absolute; left: 50%; bottom: calc(100% + .7rem); z-index: 5; display: flex; align-items: center; justify-content: center; width: 170px; height: 108px; padding: .9rem 1.1rem; background: #fff; border-radius: 14px; box-shadow: 0 24px 50px -18px rgba(26,26,46,.35); pointer-events: none;
+    opacity: 0; transform: translate(-50%, .8rem) rotate(-5deg) scale(.85); clip-path: inset(100% 0 0 0 round 14px);
+    transition: opacity .35s ease, transform .7s cubic-bezier(.2,.8,.2,1), clip-path .6s cubic-bezier(.2,.8,.2,1); }
+  .co .logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .co:hover .logo, .co:focus-visible .logo { opacity: 1; transform: translate(-50%, 0) rotate(2deg) scale(1); clip-path: inset(0 0 0 0 round 14px); }
   .roles strong { font-size: clamp(1.4rem, 2.6vw, 2.2rem); font-weight: 500; letter-spacing: -.03em; }
   .sector { color: var(--accent-ink); }
   .org { color: var(--muted); max-width: 36ch; }
@@ -411,9 +418,9 @@ const tones = ['#8fb7a0', '#d4a843', '#1a1a2e', '#3d6b54', '#b98f2c'];
     .grid3, .steps, .about-body { grid-template-columns: 1fr; }
     .core-grid { grid-template-columns: 1fr 1fr; gap: 1.5rem 1.2rem; }
     .roles li { grid-template-columns: 1fr; gap: .2rem; }
-    .roles .logos { position: static; display: flex; gap: .6rem; flex-wrap: wrap; transform: none; }
-    .roles .logo { display: flex; position: static; opacity: 1; transform: none; clip-path: none; width: 120px; height: 64px; padding: .6rem .8rem; margin-top: .6rem; box-shadow: none; border: 1px solid var(--line); }
-    .roles li { padding-right: 0; }
+    .cos { margin-top: .5rem; }
+    .co .logo { left: 0; transform: translate(0, .8rem) rotate(-5deg) scale(.85); }
+    .co:hover .logo, .co:focus-visible .logo { transform: translate(0, 0) rotate(2deg) scale(1); }
     .p1, .p3 { transform: none; }
     .trio { font-size: clamp(2.6rem, 13vw, 4rem); justify-items: start; }
     .ill { width: 1.2em; }
