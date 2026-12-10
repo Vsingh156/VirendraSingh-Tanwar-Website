@@ -245,7 +245,7 @@ const tones = ['#8fb7a0', '#d4a843', '#1a1a2e', '#3d6b54', '#b98f2c'];
 
 <style>
   /* HERO */
-  .hero { position: relative; min-height: calc(100svh - 68px); display: flex; align-items: flex-end; overflow: hidden; isolation: isolate; }
+  .hero { position: relative; display: flex; align-items: flex-end; overflow: hidden; isolation: isolate; }
   .aura { position: absolute; inset: -10% 0; z-index: -2; filter: blur(90px); opacity: .55; }
   .aura span { position: absolute; border-radius: 50%; }
   .a1 { width: 55vw; height: 55vw; left: 42%; top: -10%; background: radial-gradient(circle, #8fb7a0 0%, transparent 65%); animation: drift1 20s ease-in-out infinite alternate; }
@@ -255,7 +255,7 @@ const tones = ['#8fb7a0', '#d4a843', '#1a1a2e', '#3d6b54', '#b98f2c'];
   @keyframes drift2 { to { transform: translate(-16vw, -8vh) scale(.92); } }
   .grain { position: absolute; inset: 0; z-index: -1; opacity: .07; pointer-events: none;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
-  .hero-inner { --pt: clamp(2rem, 5vw, 4rem); --pb: clamp(2rem, 4vw, 3rem); position: relative; z-index: 1; padding: var(--pt) 0 var(--pb); width: min(100% - 2.5rem, var(--wrap)); }
+  .hero-inner { --pt: clamp(2.5rem, 6vw, 5.5rem); --pb: clamp(2.5rem, 5vw, 4.5rem); position: relative; z-index: 1; padding: var(--pt) 0 var(--pb); width: min(100% - 2.5rem, var(--wrap)); }
   /* portrait starts on the same line as the meta text and runs to the bottom of the hero */
   .portrait { position: absolute; right: 0; top: var(--pt); bottom: calc(-1 * var(--pb)); aspect-ratio: 545 / 845; z-index: -1; perspective: 1200px; pointer-events: none; }
   .p-stage { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; will-change: transform; }
@@ -263,8 +263,8 @@ const tones = ['#8fb7a0', '#d4a843', '#1a1a2e', '#3d6b54', '#b98f2c'];
   .p-disc { position: absolute; left: 8%; right: 8%; top: 14%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #e6c46a, #d4a843 45%, #8a6a1f 100%); opacity: .9; transform: translateZ(-40px); }
   .p-ring { position: absolute; left: -2%; right: -2%; top: 6%; aspect-ratio: 1; border-radius: 50%; border: 1px dashed rgba(247,243,236,.35); transform: translateZ(10px); animation: ringspin 40s linear infinite; }
   @keyframes ringspin { to { rotate: 360deg; } }
-  .h-title { margin: 0 0 1.4rem; font-weight: inherit; }
-  .hi { display: inline-flex; align-items: center; gap: .6rem; font-family: var(--sans); text-transform: none; font-stretch: normal; font-weight: 500; font-size: clamp(1.05rem, 1.5vw, 1.35rem); letter-spacing: -.01em; opacity: .85; margin-bottom: clamp(1rem, 2vw, 1.6rem); }
+  .h-title { margin: 0 0 1.4rem; font-size: 1rem; line-height: 1; font-weight: inherit; }
+  .hi { display: flex; width: fit-content; align-items: center; gap: .6rem; font-family: var(--sans); text-transform: none; font-stretch: normal; font-weight: 500; font-size: clamp(1.05rem, 1.5vw, 1.35rem); letter-spacing: -.01em; opacity: .85; margin-bottom: clamp(1rem, 2vw, 1.6rem); }
   .hi .dot { width: .55rem; height: .55rem; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 5px rgba(212,168,67,.18); }
   .big-line { display: block; font-size: clamp(3rem, 6.6vw, 6.8rem); font-stretch: 64%; line-height: .9; letter-spacing: -.005em; max-width: 9.5em; }
   .big-line .accent { color: var(--accent); }
