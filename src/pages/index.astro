@@ -191,7 +191,7 @@ const tones = ['#8fb7a0', '#d4a843', '#1a1a2e', '#3d6b54', '#b98f2c'];
           <h2 data-split="words"><em class="accent">Fresh</em> writing</h2>
           <a class="btn btn-ghost reveal" href="/write-up/">All articles <span class="arrow">→</span></a>
         </div>
-        <div class="grid3">{latest.map((p, i) => <PostCard post={p} index={i} />)}</div>
+        <div class:list={["grid3", `n${latest.length}`]}>{latest.map((p, i) => <PostCard post={p} index={i} />)}</div>
       </div>
     </section>
   )}
@@ -366,6 +366,15 @@ const tones = ['#8fb7a0', '#d4a843', '#1a1a2e', '#3d6b54', '#b98f2c'];
 
   /* WRITE UP */
   .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+  /* fewer than three posts: fill the row instead of leaving it empty */
+  .grid3.n2 { grid-template-columns: 1fr 1fr; }
+  .grid3.n1 { grid-template-columns: 1fr; }
+  .grid3.n1 :global(.inner) { display: grid; grid-template-columns: 1.15fr 1fr; grid-template-rows: auto auto auto 1fr auto; column-gap: clamp(1.5rem, 4vw, 4rem); row-gap: .9rem; }
+  .grid3.n1 :global(.art) { grid-row: 1 / -1; aspect-ratio: 16 / 10; }
+  .grid3.n1 :global(.meta), .grid3.n1 :global(h3), .grid3.n1 :global(p), .grid3.n1 :global(.more) { grid-column: 2; }
+  .grid3.n1 :global(.meta) { align-self: start; }
+  .grid3.n1 :global(h3) { font-size: clamp(1.8rem, 3vw, 2.8rem); line-height: 1.1; }
+  .grid3.n1 :global(p) { font-size: 1.1rem; }
 
   /* EXPLORING */
   .exploring { background: var(--paper); color: var(--ink); padding: clamp(3rem, 7vw, 5.5rem) 0; border-top: 1px solid var(--line); }
@@ -376,6 +385,8 @@ const tones = ['#8fb7a0', '#d4a843', '#1a1a2e', '#3d6b54', '#b98f2c'];
   @media (max-width: 1000px) {
     .steps { grid-template-columns: 1fr 1fr; }
     .grid3 { grid-template-columns: 1fr 1fr; }
+    .grid3.n1 :global(.inner) { display: flex; }
+    .grid3.n1 :global(.art) { aspect-ratio: 4 / 3; }
     .rows a { grid-template-columns: 1fr 2rem; }
     .rows .stage, .rows .note { grid-column: 1; }
     .rows .go { grid-row: 1 / span 3; grid-column: 2; }
