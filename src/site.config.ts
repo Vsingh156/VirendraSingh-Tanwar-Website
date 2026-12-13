@@ -14,6 +14,8 @@ export const SITE = {
   jobTitle: 'SEO Manager',
   worksFor: 'The Crypto Times',
   email: 'contact@virendrasingh.in',
+  // Used by the footer's "Open to" links (talks, training, collaborations)
+  enquiryEmail: 'virendrarajput.910@gmail.com',
   locale: 'en_IN',
   ogImage: '/og-default.png',
   socials: {

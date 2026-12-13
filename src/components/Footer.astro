@@ -25,7 +25,15 @@ const year = new Date().getFullYear();
       </div>
       <div>
         <p class="mono h">Open to</p>
-        <ul><li>Talks &amp; podcasts</li><li>Team training</li><li>Collaborations</li></ul>
+        <ul>
+          {[
+            ['Talks & podcasts', 'Talk or podcast invitation'],
+            ['Team training', 'Team training enquiry'],
+            ['Collaborations', 'Collaboration idea'],
+          ].map(([label, subject]) => (
+            <li><a href={`mailto:${SITE.enquiryEmail}?subject=${encodeURIComponent(subject)}`}>{label}</a></li>
+          ))}
+        </ul>
       </div>
     </div>
     <p class="giant" aria-hidden="true" data-split="chars">Virendra Singh</p>
