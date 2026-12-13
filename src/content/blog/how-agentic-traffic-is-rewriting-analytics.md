@@ -21,7 +21,7 @@ A fundamental shift is happening in how traffic hits your website. For years, we
 
 If you rely on Google Analytics 4 (GA4) to make strategic editorial or technical decisions, there is a high probability that your data is currently being polluted by non-human actors that bypass standard filters. Here is an editorial breakdown of what agentic traffic actually is, real-world scenarios of how it manipulates your engagement metrics, and how to protect your reporting integrity.
 
-#### TL;DR for Article
+## TL;DR for Article
 
 - **The Problem:** Advanced AI agents mimic human behavior using headless browsers, heavily polluting your GA4 analytics.
 - **Identifying Fakes:** Spot server-bypassing "Ghost Spam" and competitor scrapers using GA4’s Hostname dimension.

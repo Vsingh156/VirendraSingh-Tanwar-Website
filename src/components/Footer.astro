@@ -1,6 +1,8 @@
 ---
 import { SITE } from '../site.config';
 const year = new Date().getFullYear();
+// The giant name is decoration: it is pre-split here and drawn with CSS so it stays out of the accessibility tree.
+const giantWords = 'Virendra Singh'.split(' ');
 ---
 <footer class="site-footer dark">
   <a class="mega" href={`mailto:${SITE.email}`} data-cursor="Email me">
@@ -10,17 +12,17 @@ const year = new Date().getFullYear();
   </a>
   <div class="wrap">
     <div class="cols">
-      <div>
-        <p class="mono h">Index</p>
+      <nav aria-labelledby="f-index">
+        <p class="mono h" id="f-index">Index</p>
         <ul>{SITE.nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}<li><a href="/rss.xml">RSS feed</a></li></ul>
-      </div>
+      </nav>
       <div>
         <p class="mono h">Elsewhere</p>
         <ul>
-          <li><a href={SITE.socials.linkedin} rel="me noopener" target="_blank">LinkedIn</a></li>
-          <li><a href={SITE.socials.x} rel="me noopener" target="_blank">X (Twitter)</a></li>
-          <li><a href={SITE.socials.youtube} rel="me noopener" target="_blank">YouTube</a></li>
-          <li><a href={SITE.socials.udemy} rel="noopener" target="_blank">SEO ABCD course</a></li>
+          <li><a href={SITE.socials.linkedin} rel="me noopener" target="_blank">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li>
+          <li><a href={SITE.socials.x} rel="me noopener" target="_blank">X (Twitter)<span class="sr-only"> (opens in a new tab)</span></a></li>
+          <li><a href={SITE.socials.youtube} rel="me noopener" target="_blank">YouTube<span class="sr-only"> (opens in a new tab)</span></a></li>
+          <li><a href={SITE.socials.udemy} rel="noopener" target="_blank">SEO ABCD course<span class="sr-only"> (opens in a new tab)</span></a></li>
         </ul>
       </div>
       <div>
@@ -36,10 +38,13 @@ const year = new Date().getFullYear();
         </ul>
       </div>
     </div>
-    <p class="giant" aria-hidden="true" data-split="chars">Virendra Singh</p>
+    <p class="giant" aria-hidden="true" data-split="chars" data-split-done="1">{giantWords.map((w, i) => (
+      <>{i > 0 && ' '}<span class="sw">{[...w].map((c) => <span class="sc"><span class="si" data-c={c}></span></span>)}</span></>
+    ))}</p>
     <div class="base mono">
       <span>© {year} {SITE.name}</span>
       <span>Based in {SITE.location}, India</span>
+      <button type="button" class="motion-toggle" data-motion-toggle aria-pressed="false"><span class="m-dot" aria-hidden="true"></span>Reduce motion</button>
     </div>
   </div>
 </footer>
@@ -60,7 +65,12 @@ const year = new Date().getFullYear();
   ul a:hover { color: var(--accent); }
   .giant { font-family: var(--display); font-weight: 850; font-stretch: 62%; text-transform: uppercase; font-size: clamp(3rem, 13.5vw, 13rem); line-height: .85; margin: 1rem 0 1.5rem; white-space: nowrap; color: rgba(247,243,236,.08); }
   .giant { color: rgba(247,243,236,.09); }
+  .giant .si::before { content: attr(data-c); }
   .base { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; opacity: .55; }
   .base a { text-decoration: none; }
+  .motion-toggle { display: inline-flex; align-items: center; gap: .5rem; min-height: 32px; padding: .3rem .85rem; border-radius: 999px; border: 1px solid rgba(247,243,236,.45); background: none; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; }
+  .motion-toggle:hover { border-color: var(--paper); }
+  .m-dot { width: .6rem; height: .6rem; border-radius: 50%; border: 1.5px solid currentColor; }
+  .motion-toggle[aria-pressed='true'] .m-dot { background: var(--accent); border-color: var(--accent); }
   @media (max-width: 760px) { .cols { grid-template-columns: 1fr; } }
 </style>

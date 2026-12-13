@@ -23,10 +23,12 @@ const schema = [{
       <p class="lede reveal">Practical essays for SEO managers, L&amp;D professionals and senior marketers.</p>
       {categories.length > 1 && (
         <div class="filters reveal" role="group" aria-label="Filter by category">
-          <button class="on" data-cat="all">All</button>
-          {categories.map((c) => <button data-cat={c}>{c}</button>)}
+          <button type="button" class="on" data-cat="all" aria-pressed="true">All</button>
+          {categories.map((c) => <button type="button" data-cat={c} aria-pressed="false">{c}</button>)}
         </div>
       )}
+      <h2 class="sr-only">Articles</h2>
+      <p class="sr-only" role="status" id="filter-status"></p>
       <div class="grid">
         {posts.map((p, i) => <div data-cat={p.data.category}><PostCard post={p} index={i} /></div>)}
       </div>
@@ -37,10 +39,14 @@ const schema = [{
 <script>
   const btns = document.querySelectorAll<HTMLButtonElement>('.filters button');
   btns.forEach((b) => b.addEventListener('click', () => {
-    btns.forEach((x) => x.classList.toggle('on', x === b));
+    btns.forEach((x) => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', String(x === b)); });
+    let shown = 0;
     document.querySelectorAll<HTMLElement>('.grid > [data-cat]').forEach((el) => {
       el.hidden = b.dataset.cat !== 'all' && el.dataset.cat !== b.dataset.cat;
+      if (!el.hidden) shown++;
     });
+    const status = document.getElementById('filter-status');
+    if (status) status.textContent = `Showing ${shown} article${shown === 1 ? '' : 's'}${b.dataset.cat === 'all' ? '' : ` in ${b.dataset.cat}`}`;
   }));
   // open pre-filtered when linked as /write-up/?c=Category
   const want = new URLSearchParams(location.search).get('c');

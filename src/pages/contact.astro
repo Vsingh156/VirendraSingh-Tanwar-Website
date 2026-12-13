@@ -18,7 +18,7 @@ const ways = [
       <ul class="ways">
         {ways.map((w) => (
           <li class="reveal"><a href={w.href} target={w.href.startsWith('http') ? '_blank' : undefined} rel="noopener">
-            <span class="label">{w.label}</span><span class="value">{w.value}</span><span class="arrow">↗</span>
+            <span class="label">{w.label}</span><span class="value">{w.value}</span><span class="arrow" aria-hidden="true">↗</span>{w.href.startsWith('http') && <span class="sr-only"> (opens in a new tab)</span>}
           </a></li>
         ))}
       </ul>

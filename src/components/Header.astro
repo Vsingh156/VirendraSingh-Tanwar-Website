@@ -8,10 +8,10 @@ const links = [{ href: '/', label: 'Home' }, ...SITE.nav];
     <a href="/" class="logo" aria-label={`${SITE.name}, home`}>
       <span class="word">Virendra<span class="slash">/</span>Singh</span>
     </a>
-    <span class="status mono" aria-hidden="true"><i></i>Open to new conversations</span>
-    <a class="btn btn-primary cta" href="/contact/">Let's talk <span class="arrow">↗</span></a>
+    <span class="status mono"><i aria-hidden="true"></i>Open to new conversations</span>
+    <a class="btn btn-primary cta" href="/contact/" data-inert-with-overlay>Let's talk <span class="arrow" aria-hidden="true">↗</span></a>
     <button class="menu-btn" aria-expanded="false" aria-controls="menu" data-cursor="Menu">
-      <span class="mb-label mono"><span class="t-open">Menu</span><span class="t-close">Close</span></span>
+      <span class="mb-label mono"><span class="t-open">Menu</span><span class="t-close" aria-hidden="true">Close</span></span>
       <span class="mb-icon" aria-hidden="true"><i></i><i></i></span>
     </button>
   </div>
@@ -35,10 +35,10 @@ const links = [{ href: '/', label: 'Home' }, ...SITE.nav];
     <aside class="m-side">
       <div class="m-block"><p class="mono">Say hello</p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></div>
       <div class="m-block"><p class="mono">Elsewhere</p>
-        <a href={SITE.socials.linkedin} target="_blank" rel="noopener">LinkedIn</a>
-        <a href={SITE.socials.youtube} target="_blank" rel="noopener">YouTube</a>
-        <a href={SITE.socials.x} target="_blank" rel="noopener">X (Twitter)</a>
-        <a href={SITE.socials.udemy} target="_blank" rel="noopener">SEO ABCD course</a>
+        <a href={SITE.socials.linkedin} target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+        <a href={SITE.socials.youtube} target="_blank" rel="noopener">YouTube<span class="sr-only"> (opens in a new tab)</span></a>
+        <a href={SITE.socials.x} target="_blank" rel="noopener">X (Twitter)<span class="sr-only"> (opens in a new tab)</span></a>
+        <a href={SITE.socials.udemy} target="_blank" rel="noopener">SEO ABCD course<span class="sr-only"> (opens in a new tab)</span></a>
       </div>
       <div class="m-block"><p class="mono">Based in</p><span>{SITE.location}, India</span></div>
     </aside>
@@ -48,9 +48,12 @@ const links = [{ href: '/', label: 'Home' }, ...SITE.nav];
 
 <script>
   import gsap from 'gsap';
+  import { prefersReducedMotion, setBackgroundInert } from '../scripts/a11y';
   const btn = document.querySelector<HTMLButtonElement>('.menu-btn')!;
   const menu = document.getElementById('menu')!;
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const tOpen = btn.querySelector('.t-open')!;
+  const tClose = btn.querySelector('.t-close')!;
+  const reduce = prefersReducedMotion();
   let open = false;
 
   const tl = gsap.timeline({ paused: true, defaults: { ease: 'expo.out' } });
@@ -66,10 +69,16 @@ const links = [{ href: '/', label: 'Home' }, ...SITE.nav];
     document.documentElement.classList.toggle('menu-open', v);
     menu.setAttribute('aria-hidden', String(!v));
     menu.toggleAttribute('inert', !v);
+    // the button's name follows its visible label ("Menu" / "Close")
+    v ? tOpen.setAttribute('aria-hidden', 'true') : tOpen.removeAttribute('aria-hidden');
+    v ? tClose.removeAttribute('aria-hidden') : tClose.setAttribute('aria-hidden', 'true');
+    // keep keyboard and screen reader users inside the open menu (header + menu stay reachable)
+    setBackgroundInert(v);
     const lenis = (window as any).__lenis;
     if (v) {
       lenis?.stop();
       reduce ? tl.progress(1) : tl.timeScale(1).play();
+      gsap.set(menu, { visibility: 'visible' }); // must be visible before it can take focus
       menu.querySelector<HTMLAnchorElement>('a')?.focus({ preventScroll: true });
     } else {
       lenis?.start();
@@ -78,7 +87,17 @@ const links = [{ href: '/', label: 'Home' }, ...SITE.nav];
     }
   };
   btn.addEventListener('click', () => setOpen(!open));
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) setOpen(false); });
+  document.addEventListener('keydown', (e) => {
+    if (!open) return;
+    if (e.key === 'Escape') { e.preventDefault(); setOpen(false); return; }
+    // Tab wraps from the last menu link back to the logo, and the other way round
+    if (e.key === 'Tab') {
+      const items = [...document.querySelectorAll<HTMLElement>('.site-header .logo, .menu-btn'), ...menu.querySelectorAll<HTMLElement>('a[href]')];
+      const first = items[0], last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
   menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
 </script>
 
@@ -118,11 +137,11 @@ const links = [{ href: '/', label: 'Home' }, ...SITE.nav];
   .m-mask { display: block; overflow: hidden; padding-bottom: .04em; }
   .m-text { display: block; font-family: var(--display); font-weight: 850; font-stretch: 68%; text-transform: uppercase; font-size: clamp(3rem, 8.5vw, 7.5rem); line-height: .92; transition: color .4s, transform .6s cubic-bezier(.2,.8,.2,1); }
   .m-links a:hover .m-text { color: var(--accent); }
-  .m-links:hover a:not(:hover) .m-text { color: rgba(247,243,236,.3); }
+  .m-links:hover a:not(:hover) .m-text { color: rgba(247,243,236,.5); }
   .m-links a[aria-current='page'] .m-text { font-family: var(--italic); font-style: italic; font-weight: 400; text-transform: none; font-stretch: normal; letter-spacing: -.03em; }
   .m-side { align-self: center; display: grid; gap: 2rem; }
   .m-block { display: grid; gap: .35rem; align-content: start; }
-  .m-block p { margin: 0 0 .3rem; opacity: .5; }
+  .m-block p { margin: 0 0 .3rem; opacity: .65; }
   .m-block a { text-decoration: none; width: fit-content; }
   .m-block a:hover { color: var(--accent); }
   .m-tag { grid-column: 1 / -1; margin: 0; font-size: clamp(1.2rem, 2vw, 1.6rem); opacity: .8; }

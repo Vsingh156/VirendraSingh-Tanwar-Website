@@ -14,7 +14,7 @@ const props = Astro.props;
     <meta name="theme-color" content="#1a1a2e" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <SEO {...props} />
-    <script is:inline>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('motion-ready')},2500);</script>
+    <script is:inline>document.documentElement.classList.add('js');try{if(localStorage.getItem('vs-motion')==='off')document.documentElement.classList.add('reduce-motion')}catch(e){}setTimeout(function(){document.documentElement.classList.add('motion-ready')},2500);</script>
   </head>
   <body>
     <div id="loader" aria-hidden="true">
@@ -26,7 +26,7 @@ const props = Astro.props;
     </div>
     <a class="skip-link" href="#main">Skip to content</a>
     <Header />
-    <main id="main"><slot /></main>
+    <main id="main" tabindex="-1"><slot /></main>
     <Footer />
     <script>
       import '../scripts/motion.ts';

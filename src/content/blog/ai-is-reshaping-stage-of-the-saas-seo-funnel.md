@@ -131,9 +131,8 @@ Now awareness is becoming a visibility challenge.
 
 #### New Awareness KPIs
 
-|  |  |
-| --- | --- |
 | Old KPI | New KPI |
+| --- | --- |
 | Clicks | Mentions |
 | Rankings | AI Citations |
 | Sessions | Brand Visibility |
@@ -275,7 +274,7 @@ Now you observe that website is not only source to trust.
 
 The next few years will be transformational.
 
-![](/images/blog/ai-is-reshaping-stage-of-the-saas-seo-funnel/ai-is-reshaping-stage-of-the-saas-seo-funnel-6.webp)
+![Infographic, Predictions for 2027 to 2030: SEO evolves into visibility optimisation, entity SEO goes mainstream, trust signals beat content volume, review platforms matter more, and the best SEO teams look like revenue teams](/images/blog/ai-is-reshaping-stage-of-the-saas-seo-funnel/ai-is-reshaping-stage-of-the-saas-seo-funnel-6.webp)
 
 *Image is AI generated, illustration purpose only*
 
@@ -342,9 +341,8 @@ However, rankings alone are no longer enough.
 
 In 2026, SaaS brands need:
 
-|  |  |
-| --- | --- |
 | Traditional SEO | AI-Era SEO |
+| --- | --- |
 | Rankings | Recommendations |
 | Traffic | Visibility |
 | Keywords | Entity Recognition |

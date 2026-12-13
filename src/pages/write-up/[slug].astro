@@ -88,11 +88,11 @@ if (d.faq?.length) {
           <ul class="share" aria-label="Share this article">
             <li><button type="button" class="copy" data-url={url} aria-label="Copy link" data-cursor="Copy">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" /></svg>
-              <span class="ok mono">Copied</span>
+              <span class="ok mono" role="status"></span>
             </button></li>
-            <li><a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`} target="_blank" rel="noopener" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 9.5v8M6.5 6.5v.01M10.5 17.5v-4.5a2.5 2.5 0 0 1 5 0v4.5M10.5 9.5v8" /></svg></a></li>
-            <li><a href={`https://x.com/intent/post?url=${encodeURIComponent(url)}&text=${encodeURIComponent(d.title)}`} target="_blank" rel="noopener" aria-label="Share on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg></a></li>
-            <li><a href={`https://wa.me/?text=${encodeURIComponent(d.title + ' ' + url)}`} target="_blank" rel="noopener" aria-label="Share on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l1.2-3.6A7.5 7.5 0 1 1 9 18.3z" /></svg></a></li>
+            <li><a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`} target="_blank" rel="noopener" aria-label="Share on LinkedIn (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 9.5v8M6.5 6.5v.01M10.5 17.5v-4.5a2.5 2.5 0 0 1 5 0v4.5M10.5 9.5v8" /></svg></a></li>
+            <li><a href={`https://x.com/intent/post?url=${encodeURIComponent(url)}&text=${encodeURIComponent(d.title)}`} target="_blank" rel="noopener" aria-label="Share on X (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg></a></li>
+            <li><a href={`https://wa.me/?text=${encodeURIComponent(d.title + ' ' + url)}`} target="_blank" rel="noopener" aria-label="Share on WhatsApp (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l1.2-3.6A7.5 7.5 0 1 1 9 18.3z" /></svg></a></li>
           </ul>
           {toc.length > 1 && (
             <nav class="toc" aria-label="On this page">
@@ -129,7 +129,7 @@ if (d.faq?.length) {
             <p class="mono">Written by</p>
             <h2><a href="/about/" rel="author">{SITE.fullName}</a></h2>
             <p>SEO Manager at {SITE.worksFor} and L&amp;D practitioner with an M.A. in Industrial-Organisational Psychology. He writes about SEO leadership, AI search and how marketing teams learn.</p>
-            <a class="more mono" href="/about/">More about Virendra <span>→</span></a>
+            <a class="more mono" href="/about/">More about Virendra <span aria-hidden="true">→</span></a>
           </div>
         </section>
       </div>
@@ -139,7 +139,7 @@ if (d.faq?.length) {
   {related.length > 0 && (
     <section class="rel">
       <div class="wrap">
-        <div class="rel-head"><p class="mono">More Write Ups</p><a class="mono" href="/write-up/">All articles →</a></div>
+        <div class="rel-head"><h2 class="mono">More Write Ups</h2><a class="mono" href="/write-up/">All articles <span aria-hidden="true">→</span></a></div>
         <span class="rule" data-line></span>
         <div class="grid3">{related.map((p, i) => <PostCard post={p} index={i + 1} />)}</div>
       </div>
@@ -230,7 +230,7 @@ if (d.faq?.length) {
   /* more write ups */
   .rel { padding: clamp(3rem, 7vw, 6rem) 0; }
   .rel-head { display: flex; justify-content: space-between; align-items: end; margin-bottom: .9rem; }
-  .rel-head .mono { margin: 0; font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; }
+  .rel-head .mono { margin: 0; font-family: var(--mono); font-weight: 400; font-stretch: normal; line-height: 1.65; font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; }
   .rel .rule { margin-bottom: 2.5rem; background: var(--ink); opacity: .25; }
   .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem; }
 
@@ -248,8 +248,9 @@ if (d.faq?.length) {
 <script>
   import gsap from 'gsap';
   import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import { prefersReducedMotion } from '../../scripts/a11y';
   gsap.registerPlugin(ScrollTrigger);
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce = prefersReducedMotion();
 
   // reading progress bar
   const bar = document.querySelector<HTMLElement>('.read-progress span');
@@ -293,7 +294,9 @@ if (d.faq?.length) {
   document.querySelector<HTMLButtonElement>('.share .copy')?.addEventListener('click', async (e) => {
     const btn = e.currentTarget as HTMLButtonElement;
     try { await navigator.clipboard.writeText(btn.dataset.url!); } catch { /* ignore */ }
+    const ok = btn.querySelector<HTMLElement>('.ok');
+    if (ok) ok.textContent = 'Link copied';
     btn.classList.add('copied');
-    setTimeout(() => btn.classList.remove('copied'), 1800);
+    setTimeout(() => { btn.classList.remove('copied'); if (ok) ok.textContent = ''; }, 1800);
   });
 </script>
