@@ -17,7 +17,7 @@ const links = [{ href: '/', label: 'Home' }, ...SITE.nav];
   </div>
 </header>
 
-<div id="menu" class="menu" aria-hidden="true" inert>
+<div id="menu" class="menu" aria-hidden="true" inert data-lenis-prevent>
   <div class="menu-bg" aria-hidden="true"></div>
   <div class="wrap menu-inner">
     <nav aria-label="Main">
@@ -109,7 +109,7 @@ const links = [{ href: '/', label: 'Home' }, ...SITE.nav];
   [aria-expanded='true'] .mb-icon i:first-child { transform: rotate(45deg); }
   [aria-expanded='true'] .mb-icon i:last-child { transform: rotate(-45deg); }
 
-  .menu { position: fixed; inset: 0; z-index: 110; visibility: hidden; color: var(--paper); }
+  .menu { position: fixed; inset: 0; height: 100vh; height: 100dvh; z-index: 110; visibility: hidden; color: var(--paper); }
   .menu-bg { position: absolute; inset: 0; background: var(--ink); clip-path: circle(0% at calc(100% - 60px) 34px); }
   .menu-inner { position: relative; height: 100%; display: grid; grid-template-columns: 1.6fr 1fr; grid-template-rows: 1fr auto; gap: 2rem 4rem; padding-top: 110px; padding-bottom: 2.5rem; }
   .m-links { list-style: none; margin: 0; padding: 0; align-self: center; }
@@ -121,7 +121,7 @@ const links = [{ href: '/', label: 'Home' }, ...SITE.nav];
   .m-links:hover a:not(:hover) .m-text { color: rgba(247,243,236,.3); }
   .m-links a[aria-current='page'] .m-text { font-family: var(--italic); font-style: italic; font-weight: 400; text-transform: none; font-stretch: normal; letter-spacing: -.03em; }
   .m-side { align-self: center; display: grid; gap: 2rem; }
-  .m-block { display: grid; gap: .35rem; }
+  .m-block { display: grid; gap: .35rem; align-content: start; }
   .m-block p { margin: 0 0 .3rem; opacity: .5; }
   .m-block a { text-decoration: none; width: fit-content; }
   .m-block a:hover { color: var(--accent); }
@@ -130,7 +130,16 @@ const links = [{ href: '/', label: 'Home' }, ...SITE.nav];
     .status { display: none; }
     .cta { display: none; }
     .logo { margin-right: auto; }
-    .menu-inner { grid-template-columns: 1fr; grid-template-rows: auto auto auto; align-content: start; padding-top: 96px; overflow-y: auto; }
-    .m-side { grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+    .menu-inner { grid-template-columns: 1fr; grid-template-rows: auto auto auto; align-content: start; padding-top: 96px; padding-bottom: calc(2.5rem + env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+    .m-side { grid-template-columns: 1fr 1fr; gap: 1.6rem 1.2rem; align-items: start; }
+    .m-block:first-child { grid-column: 1 / -1; }
+    .m-block a { overflow-wrap: anywhere; }
   }
+  @media (max-width: 560px) {
+    .m-side { grid-template-columns: 1fr; gap: 1.4rem; }
+    .m-block:nth-child(2) { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; }
+    .m-block:nth-child(2) p { flex-basis: 100%; }
+    .m-block a { white-space: nowrap; }
+  }
+  :global(html.menu-open), :global(html.menu-open body) { overflow: hidden; }
 </style>
