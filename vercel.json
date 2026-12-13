@@ -18,6 +18,196 @@
   ],
   "redirects": [
     {
+      "source": "/9-common-reasons-why-google-analytics-isnt-tracking-your-data",
+      "destination": "/write-up/9-common-reasons-why-google-analytics-isnt-tracking-your-data/",
+      "permanent": true
+    },
+    {
+      "source": "/a-strategic-analysis-wordpress-vs-webflow-for-seo-in-nocode-era",
+      "destination": "/write-up/a-strategic-analysis-wordpress-vs-webflow-for-seo-in-nocode-era/",
+      "permanent": true
+    },
+    {
+      "source": "/ai-is-reshaping-stage-of-the-saas-seo-funnel",
+      "destination": "/write-up/ai-is-reshaping-stage-of-the-saas-seo-funnel/",
+      "permanent": true
+    },
+    {
+      "source": "/august-2025-spam-update-now-live-what-to-know",
+      "destination": "/write-up/august-2025-spam-update-now-live-what-to-know/",
+      "permanent": true
+    },
+    {
+      "source": "/do-you-know-they-are-killing-your-ranking-zombie-pages",
+      "destination": "/write-up/do-you-know-they-are-killing-your-ranking-zombie-pages/",
+      "permanent": true
+    },
+    {
+      "source": "/eot-sa-and-e-e-a-t",
+      "destination": "/write-up/eot-sa-and-e-e-a-t/",
+      "permanent": true
+    },
+    {
+      "source": "/evolution-of-backlinks",
+      "destination": "/write-up/evolution-of-backlinks/",
+      "permanent": true
+    },
+    {
+      "source": "/google-rolls-out-may-2026-broad-core-update",
+      "destination": "/write-up/google-rolls-out-may-2026-broad-core-update/",
+      "permanent": true
+    },
+    {
+      "source": "/google-trends-api-launches-with-powerful-seo-features",
+      "destination": "/write-up/google-trends-api-launches-with-powerful-seo-features/",
+      "permanent": true
+    },
+    {
+      "source": "/how-agentic-traffic-is-rewriting-analytics",
+      "destination": "/write-up/how-agentic-traffic-is-rewriting-analytics/",
+      "permanent": true
+    },
+    {
+      "source": "/lighthouse-agentic-browsing-scoring",
+      "destination": "/write-up/lighthouse-agentic-browsing-scoring/",
+      "permanent": true
+    },
+    {
+      "source": "/ocean-model-better-way-to-understand-team",
+      "destination": "/write-up/ocean-model-better-way-to-understand-team/",
+      "permanent": true
+    },
+    {
+      "source": "/seo-content-evolution-keyword-stuffing-to-ai",
+      "destination": "/write-up/seo-content-evolution-keyword-stuffing-to-ai/",
+      "permanent": true
+    },
+    {
+      "source": "/seo-is-not-dead-it-is-keep-evaluating",
+      "destination": "/write-up/seo-is-not-dead-it-is-keep-evaluating/",
+      "permanent": true
+    },
+    {
+      "source": "/seo-terminology-learn-the-seo-abcd",
+      "destination": "/write-up/seo-terminology-learn-the-seo-abcd/",
+      "permanent": true
+    },
+    {
+      "source": "/the-new-search-era-google-i-os-insights-for-website-owners-and-online-stores",
+      "destination": "/write-up/the-new-search-era-google-i-os-insights-for-website-owners-and-online-stores/",
+      "permanent": true
+    },
+    {
+      "source": "/track-ai-overview-traffic-gsc-adds-generative-ai-reports",
+      "destination": "/write-up/track-ai-overview-traffic-gsc-adds-generative-ai-reports/",
+      "permanent": true
+    },
+    {
+      "source": "/understanding-keywords-in-seo-definitions-and-importance",
+      "destination": "/write-up/understanding-keywords-in-seo-definitions-and-importance/",
+      "permanent": true
+    },
+    {
+      "source": "/what-if-ga4-suddenly-shows-zero-real-time-users",
+      "destination": "/write-up/what-if-ga4-suddenly-shows-zero-real-time-users/",
+      "permanent": true
+    },
+    {
+      "source": "/9-common-reasons-why-google-analytics-isnt-tracking-your-data/",
+      "destination": "/write-up/9-common-reasons-why-google-analytics-isnt-tracking-your-data/",
+      "permanent": true
+    },
+    {
+      "source": "/a-strategic-analysis-wordpress-vs-webflow-for-seo-in-nocode-era/",
+      "destination": "/write-up/a-strategic-analysis-wordpress-vs-webflow-for-seo-in-nocode-era/",
+      "permanent": true
+    },
+    {
+      "source": "/ai-is-reshaping-stage-of-the-saas-seo-funnel/",
+      "destination": "/write-up/ai-is-reshaping-stage-of-the-saas-seo-funnel/",
+      "permanent": true
+    },
+    {
+      "source": "/august-2025-spam-update-now-live-what-to-know/",
+      "destination": "/write-up/august-2025-spam-update-now-live-what-to-know/",
+      "permanent": true
+    },
+    {
+      "source": "/do-you-know-they-are-killing-your-ranking-zombie-pages/",
+      "destination": "/write-up/do-you-know-they-are-killing-your-ranking-zombie-pages/",
+      "permanent": true
+    },
+    {
+      "source": "/eot-sa-and-e-e-a-t/",
+      "destination": "/write-up/eot-sa-and-e-e-a-t/",
+      "permanent": true
+    },
+    {
+      "source": "/evolution-of-backlinks/",
+      "destination": "/write-up/evolution-of-backlinks/",
+      "permanent": true
+    },
+    {
+      "source": "/google-rolls-out-may-2026-broad-core-update/",
+      "destination": "/write-up/google-rolls-out-may-2026-broad-core-update/",
+      "permanent": true
+    },
+    {
+      "source": "/google-trends-api-launches-with-powerful-seo-features/",
+      "destination": "/write-up/google-trends-api-launches-with-powerful-seo-features/",
+      "permanent": true
+    },
+    {
+      "source": "/how-agentic-traffic-is-rewriting-analytics/",
+      "destination": "/write-up/how-agentic-traffic-is-rewriting-analytics/",
+      "permanent": true
+    },
+    {
+      "source": "/lighthouse-agentic-browsing-scoring/",
+      "destination": "/write-up/lighthouse-agentic-browsing-scoring/",
+      "permanent": true
+    },
+    {
+      "source": "/ocean-model-better-way-to-understand-team/",
+      "destination": "/write-up/ocean-model-better-way-to-understand-team/",
+      "permanent": true
+    },
+    {
+      "source": "/seo-content-evolution-keyword-stuffing-to-ai/",
+      "destination": "/write-up/seo-content-evolution-keyword-stuffing-to-ai/",
+      "permanent": true
+    },
+    {
+      "source": "/seo-is-not-dead-it-is-keep-evaluating/",
+      "destination": "/write-up/seo-is-not-dead-it-is-keep-evaluating/",
+      "permanent": true
+    },
+    {
+      "source": "/seo-terminology-learn-the-seo-abcd/",
+      "destination": "/write-up/seo-terminology-learn-the-seo-abcd/",
+      "permanent": true
+    },
+    {
+      "source": "/the-new-search-era-google-i-os-insights-for-website-owners-and-online-stores/",
+      "destination": "/write-up/the-new-search-era-google-i-os-insights-for-website-owners-and-online-stores/",
+      "permanent": true
+    },
+    {
+      "source": "/track-ai-overview-traffic-gsc-adds-generative-ai-reports/",
+      "destination": "/write-up/track-ai-overview-traffic-gsc-adds-generative-ai-reports/",
+      "permanent": true
+    },
+    {
+      "source": "/understanding-keywords-in-seo-definitions-and-importance/",
+      "destination": "/write-up/understanding-keywords-in-seo-definitions-and-importance/",
+      "permanent": true
+    },
+    {
+      "source": "/what-if-ga4-suddenly-shows-zero-real-time-users/",
+      "destination": "/write-up/what-if-ga4-suddenly-shows-zero-real-time-users/",
+      "permanent": true
+    },
+    {
       "source": "/category/:path*",
       "destination": "/write-up/",
       "permanent": true

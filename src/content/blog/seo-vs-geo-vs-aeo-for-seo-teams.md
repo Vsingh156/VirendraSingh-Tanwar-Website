@@ -4,6 +4,7 @@ description: "SEO, GEO and AEO explained for SEO managers: what each optimises f
 pubDate: 2026-12-06
 category: "AI Search"
 tags: ["GEO", "AEO", "SEO teams", "Training"]
+draft: true
 faq:
   - question: "Is GEO replacing SEO?"
     answer: "No. Generative engines still lean on crawlable, well-ranked, trustworthy pages. GEO adds new goals, such as being cited inside AI answers, on top of classic SEO fundamentals."
