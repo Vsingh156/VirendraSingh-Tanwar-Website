@@ -44,7 +44,7 @@ const schema = schemaItems.length
     </div>
     <div class="v-aside reveal">
       <p>Podcasts, talks and notes from <em>Mind &amp; Marketing</em>, where I think about search, people and AI in public.</p>
-      <a class="btn btn-ghost" href={SITE.socials.youtube} target="_blank" rel="noopener">Watch on YouTube <span class="arrow">↗</span></a>
+      <a class="btn btn-ghost" href={SITE.socials.youtube} target="_blank" rel="noopener">Watch on YouTube <span class="arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
     </div>
   </div>
 
@@ -58,9 +58,8 @@ const schema = schemaItems.length
         data-yt={v.id}
         data-speed={speeds[i % speeds.length]}
         data-cursor="Play"
-        aria-label={`Play video: ${v.title ?? v.label}`}
       >
-        <span class="v-cap mono">{String(i + 1).padStart(2, '0')} · {v.label}</span>
+        <span class="v-cap mono"><span aria-hidden="true">{String(i + 1).padStart(2, '0')} · </span>{v.label}</span>
         <span class="v-thumb">
           <img
             src={thumb(v.id, i === 0)}
@@ -76,6 +75,7 @@ const schema = schemaItems.length
           </span>
         </span>
         {v.title && <span class="v-title">{v.title}</span>}
+        <span class="sr-only">, play video</span>
       </a>
     ))}
   </div>
@@ -92,12 +92,17 @@ const schema = schemaItems.length
 </section>
 
 <style>
-  .videos { position: relative; padding-block: clamp(4rem, 9vw, 8rem) clamp(3rem, 6vw, 5rem); background: var(--ink); color: var(--paper); overflow: hidden; }
-  .videos :global(.eyebrow) { color: inherit; opacity: .6; }
+  /* --v-accent is gold on ink and turns to the darker readable gold as the section fades to paper */
+  .videos { --v-accent: var(--accent); --focus: var(--v-accent); position: relative; padding-block: clamp(4rem, 9vw, 8rem) clamp(3rem, 6vw, 5rem); background: var(--ink); color: var(--paper); overflow: hidden; }
+  .videos :global(.eyebrow) { color: inherit; opacity: .7; }
+  /* the section fades from ink to paper, so the outline button follows the text colour */
+  .videos .btn-ghost { color: inherit; border-color: currentColor; }
+  .videos .btn-ghost:hover { background: var(--accent); border-color: var(--accent); color: var(--ink); }
+  .v-tile:focus-visible { outline-color: var(--accent); box-shadow: 0 0 0 6px var(--ink); border-radius: 6px; }
   .v-head { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2rem 4rem; align-items: end; margin-bottom: clamp(3rem, 7vw, 6rem); }
   .v-head h2 { margin: .4rem 0 0; }
-  .v-aside p { font-family: var(--italic); font-style: italic; font-size: clamp(1.15rem, 1.6vw, 1.45rem); line-height: 1.35; margin: 0 0 1.4rem; max-width: 30ch; opacity: .85; }
-  .v-aside em { color: var(--accent); }
+  .v-aside p { font-family: var(--italic); font-style: italic; font-size: clamp(1.15rem, 1.6vw, 1.45rem); line-height: 1.35; margin: 0 0 1.4rem; max-width: 30ch; opacity: .95; }
+  .v-aside em, .videos h2 .accent { color: var(--v-accent); }
 
   /* scattered collage */
   .v-field { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: clamp(1rem, 2vw, 2rem); row-gap: clamp(2rem, 5vw, 5rem); align-items: start; }
@@ -109,7 +114,7 @@ const schema = schemaItems.length
   .t4 { grid-column: 7 / span 5; grid-row: 3; margin-top: 7rem; }
   .v-tile:nth-child(n+6) { grid-column: span 4; }
 
-  .v-cap { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; opacity: .6; }
+  .v-cap { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; opacity: .75; }
   .v-thumb { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 6px; background: #000; }
   .v-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(.85) contrast(1.05); transform: scale(1.02); transition: filter .8s, transform 1.2s cubic-bezier(.2,.8,.2,1); }
   .big .v-thumb img { filter: grayscale(0); }
@@ -119,10 +124,10 @@ const schema = schemaItems.length
   .big .v-play svg { width: 30px; height: 30px; }
   .v-tile:hover .v-play { transform: scale(1.15); }
   .v-title { font-weight: 500; line-height: 1.3; max-width: 40ch; }
-  .big .v-cap { color: var(--accent); opacity: 1; }
+  .big .v-cap { color: var(--v-accent); opacity: 1; }
 
   /* lightbox */
-  .v-box { position: fixed; inset: 0; z-index: 300; background: #000; display: grid; place-items: center; padding: 4.5rem clamp(1rem, 4vw, 4rem) 2rem; }
+  .v-box { --focus: var(--accent); position: fixed; inset: 0; z-index: 300; background: #000; display: grid; place-items: center; padding: 4.5rem clamp(1rem, 4vw, 4rem) 2rem; }
   .v-box[hidden] { display: none; }
   .v-frame { width: min(100%, calc((100svh - 7rem) * 16 / 9)); aspect-ratio: 16 / 9; background: #000; border-radius: 4px; overflow: hidden; }
   .v-frame :global(iframe) { width: 100%; height: 100%; border: 0; display: block; }
@@ -143,13 +148,16 @@ const schema = schemaItems.length
 <script>
   import gsap from 'gsap';
   import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import { prefersReducedMotion, setBackgroundInert } from '../scripts/a11y';
   gsap.registerPlugin(ScrollTrigger);
 
   const section = document.querySelector<HTMLElement>('.videos');
   const box = document.querySelector<HTMLElement>('#vbox');
   const frame = box?.querySelector<HTMLElement>('.v-frame');
   const closeBtn = box?.querySelector<HTMLButtonElement>('.v-close');
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce = prefersReducedMotion();
+  // the player lives at the end of <body> so the rest of the page can be made inert while it is open
+  if (box) document.body.append(box);
 
   // thumbnails: fall back to the always-present hq image if the HD one is missing
   document.querySelectorAll<HTMLImageElement>('.v-thumb img[data-fallback]').forEach((img) => {
@@ -164,8 +172,10 @@ const schema = schemaItems.length
     const css = getComputedStyle(document.documentElement);
     const ink = css.getPropertyValue('--ink').trim() || '#1a1a2e';
     const paper = css.getPropertyValue('--paper').trim() || '#f7f3ec';
-    gsap.fromTo(section, { backgroundColor: ink, color: paper }, {
-      backgroundColor: paper, color: ink, ease: 'none',
+    const gold = css.getPropertyValue('--accent').trim() || '#d4a843';
+    const goldInk = css.getPropertyValue('--accent-ink').trim() || '#7c6216';
+    gsap.fromTo(section, { backgroundColor: ink, color: paper, '--v-accent': gold }, {
+      backgroundColor: paper, color: ink, '--v-accent': goldInk, ease: 'none',
       scrollTrigger: { trigger: section.querySelector('.v-field'), start: 'top 55%', end: 'center 35%', scrub: true },
     });
     // each tile drifts at its own speed
@@ -188,8 +198,15 @@ const schema = schemaItems.length
     if (!box || !frame) return;
     lastTile = tile;
     const id = tile.dataset.yt!;
-    frame.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="YouTube video player" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    const name = (tile.querySelector('.v-title') ?? tile.querySelector('.v-cap'))?.textContent?.trim() ?? 'Video';
+    const iframe = document.createElement('iframe');
+    iframe.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
+    iframe.title = `YouTube video: ${name}`;
+    iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    iframe.allowFullscreen = true;
+    frame.replaceChildren(iframe);
     box.hidden = false;
+    setBackgroundInert(true, { header: true });
     document.documentElement.style.overflow = 'hidden';
     lenis()?.stop();
     closeBtn?.focus();
@@ -211,6 +228,7 @@ const schema = schemaItems.length
     const done = () => {
       frame.innerHTML = '';
       box.hidden = true;
+      setBackgroundInert(false, { header: true });
       gsap.set([box, frame, closeBtn], { clearProps: 'all' });
       document.documentElement.style.overflow = '';
       lenis()?.start();
@@ -233,6 +251,6 @@ const schema = schemaItems.length
   document.addEventListener('keydown', (e) => {
     if (box?.hidden) return;
     if (e.key === 'Escape') close();
-    if (e.key === 'Tab') { e.preventDefault(); closeBtn?.focus(); } // keep focus inside the player
+    // the rest of the page is inert while the player is open, so Tab moves between Close and the video
   });
 </script>

@@ -55,11 +55,10 @@ It marked the start of a lasting pattern: every attempt to exploit the system is
 
 The period spanning 2011 to 2019 marks the decisive end of [keyword stuffing](/write-up/understanding-keywords-in-seo-definitions-and-importance/) as a viable SEO strategy, as Google implemented major updates designed to understand content at a human level.
 
-#### Content-Focused Google Algorithm Timeline
+### Content-Focused Google Algorithm Timeline
 
-|  |  |  |  |
-| --- | --- | --- | --- |
 | **Update Name** | **Approx. Date** | **Primary Content Focus** | **Goal/Impact on Content** |
+| --- | --- | --- | --- |
 | Florida | 2003 | Keyword Stuffing, Spam | Initial penalty for manipulative tactics; focus on relevance |
 | Panda | 2011 | Low-quality, thin, duplicated content | Penalized "content farms," boosted original quality and comprehensiveness |
 | Hummingbird | 2013 | Semantic Meaning, Context | Understood user intent and conversational search; moved beyond exact keywords |
@@ -217,9 +216,8 @@ In the end, SEO success isn’t only about traffic numbers it’s about organic 
 
 #### The Evolution of SEO Content Strategy: Mindset Shift
 
-|  |  |  |
-| --- | --- | --- |
 | **Old Approach (Keyword Era)** | **Modern Approach (Intent & E-E-A-T)** | **Driving Metric** |
+| --- | --- | --- |
 | Focus on exact keyword density | Focus on comprehensive topic coverage (clusters) | Topical Authority |
 | Writing to fulfill a specific word count | Writing to thoroughly answer the user’s problem | User Satisfaction (Time on Page/Bounce Rate) |
 | Content created quickly for ranking (Search Engine-First) | Content created to demonstrate first-hand experience (People-First) | E-E-A-T Score |

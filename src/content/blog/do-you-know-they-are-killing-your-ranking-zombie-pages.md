@@ -89,8 +89,8 @@ Now, how can you find zombie pages using Screaming Frog? Let’s take a look at 
 
 In Screaming Frog, you can find thin content pages or orphan pages—these are likely to be zombie pages.
 
-![](https://lh7-rt.googleusercontent.com/docsz/AD_4nXeaZIDwklZBsJNp2NZykBNQWLf5ZV5qvbWX_jDFjovAan7B5rcwGLvZfljc8pybk8XTfVUj8WmDs-Uqg5wHkrtarab28jWFBPdURV-esrtziW7D0B1OpZmskFR36tq-RJa2XpsiTQ?key=0RZ1aeWg62vA6yYpA5Qw1A)
-![](https://lh7-rt.googleusercontent.com/docsz/AD_4nXfxI9gcerMFp__Ec4g1s3Gj6f6eVlzrhIH1e0Yi8THhyMGCwp-EZgkfr3nyUk0p7SKsriQonCkYcLRSZQK5jeEUmHEU5x4xKc3WtK9WdMktoU5ux5MGbgfn2xfo8wVN2NBAdBITDw?key=0RZ1aeWg62vA6yYpA5Qw1A)
+![Screaming Frog crawl showing thin content pages]https://lh7-rt.googleusercontent.com/docsz/AD_4nXeaZIDwklZBsJNp2NZykBNQWLf5ZV5qvbWX_jDFjovAan7B5rcwGLvZfljc8pybk8XTfVUj8WmDs-Uqg5wHkrtarab28jWFBPdURV-esrtziW7D0B1OpZmskFR36tq-RJa2XpsiTQ?key=0RZ1aeWg62vA6yYpA5Qw1A)
+![Screaming Frog crawl showing orphan pages]https://lh7-rt.googleusercontent.com/docsz/AD_4nXfxI9gcerMFp__Ec4g1s3Gj6f6eVlzrhIH1e0Yi8THhyMGCwp-EZgkfr3nyUk0p7SKsriQonCkYcLRSZQK5jeEUmHEU5x4xKc3WtK9WdMktoU5ux5MGbgfn2xfo8wVN2NBAdBITDw?key=0RZ1aeWg62vA6yYpA5Qw1A)
 
 #### What does "orphan pages" mean in SEO?
 

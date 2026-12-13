@@ -15,7 +15,7 @@ const tone = tones[index % tones.length];
     <div class="meta mono"><span>{post.data.category}</span><span>{fmtDate(post.data.pubDate)} · {readingTime(post.body)} min</span></div>
     <h3>{post.data.title}</h3>
     <p>{post.data.description}</p>
-    <span class="more mono">Read article <span class="arrow">→</span></span>
+    <span class="more mono" aria-hidden="true">Read article <span class="arrow">→</span></span>
   </a>
 </article>
 <style>

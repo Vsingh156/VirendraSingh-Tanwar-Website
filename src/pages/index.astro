@@ -63,7 +63,7 @@ const tones = ['#8fb7a0', '#d4a843', '#1a1a2e', '#3d6b54', '#b98f2c'];
       </h1>
       <p class="intro reveal">{SITE.intro}</p>
       <div class="hero-foot reveal">
-        <a class="btn btn-primary" href="/about/">Meet me <span class="arrow">→</span></a>
+        <a class="btn btn-primary" href="/about/">Meet me <span class="arrow" aria-hidden="true">→</span></a>
         <a class="btn btn-ghost" href="#work">See my work</a>
       </div>
     </div>
@@ -99,7 +99,7 @@ const tones = ['#8fb7a0', '#d4a843', '#1a1a2e', '#3d6b54', '#b98f2c'];
         <span class="word p2" data-slide="right" tabindex="0"><span class="ill ill-products" aria-hidden="true"><Products /></span><em class="accent txt">products</em></span>
         <span class="word p3" data-slide="left" tabindex="0"><span class="txt">Marketing</span><span class="ill ill-mega" aria-hidden="true"><Megaphone /></span></span>
       </h2>
-      <p class="mono hint reveal">Hover a word</p>
+      <p class="mono hint reveal" aria-hidden="true">Hover a word</p>
       <p class="trio-note reveal">Start with people: what they need, how they decide, what they actually say.</p>
       <div class="core">
         <div class="core-head">
@@ -143,7 +143,7 @@ const tones = ['#8fb7a0', '#d4a843', '#1a1a2e', '#3d6b54', '#b98f2c'];
     <div class="wrap">
       <div class="row-head">
         <h2 data-split="words">Four chapters, <em class="accent">one thread.</em></h2>
-        <a class="btn btn-ghost reveal" href="/about/">Full story <span class="arrow">→</span></a>
+        <a class="btn btn-ghost reveal" href="/about/">Full story <span class="arrow" aria-hidden="true">→</span></a>
       </div>
       <ol class="roles">
         {journey.map((j, i) => (
@@ -179,6 +179,7 @@ const tones = ['#8fb7a0', '#d4a843', '#1a1a2e', '#3d6b54', '#b98f2c'];
               <span class="mono stage">0{i + 1} · {w.stage}</span>
               <strong>{w.title}</strong>
               <span class="note">{w.kind} — {w.note}</span>
+              {w.ext && <span class="sr-only"> (opens in a new tab)</span>}
               <span class="go" aria-hidden="true">{w.ext ? '↗' : '→'}</span>
             </a>
           </li>
@@ -195,7 +196,7 @@ const tones = ['#8fb7a0', '#d4a843', '#1a1a2e', '#3d6b54', '#b98f2c'];
       <div class="wrap">
         <div class="row-head">
           <h2 data-split="words"><em class="accent">Fresh</em> writing</h2>
-          <a class="btn btn-ghost reveal" href="/write-up/">All articles <span class="arrow">→</span></a>
+          <a class="btn btn-ghost reveal" href="/write-up/">All articles <span class="arrow" aria-hidden="true">→</span></a>
         </div>
         <div class:list={["grid3", `n${latest.length}`]}>{latest.map((p, i) => <PostCard post={p} index={i} />)}</div>
       </div>
@@ -212,11 +213,12 @@ const tones = ['#8fb7a0', '#d4a843', '#1a1a2e', '#3d6b54', '#b98f2c'];
 </Base>
 
 <script>
+  import { prefersReducedMotion } from '../scripts/a11y';
   // Hover a word to show its illustration; on touch screens they take turns.
   const words = [...document.querySelectorAll<HTMLElement>('.trio .word')];
   const setActive = (w?: HTMLElement) => words.forEach((x) => x.classList.toggle('active', x === w));
   words.forEach((w) => w.addEventListener('click', () => setActive(w)));
-  if (window.matchMedia('(hover: none)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (window.matchMedia('(hover: none)').matches && !prefersReducedMotion()) {
     let i = 0;
     let timer = 0;
     const trio = document.querySelector('.trio');
@@ -292,7 +294,7 @@ const tones = ['#8fb7a0', '#d4a843', '#1a1a2e', '#3d6b54', '#b98f2c'];
   /* APPROACH */
   .center { display: flex; justify-content: center; }
   .trio { display: grid; justify-items: center; row-gap: .14em; font-size: clamp(3.2rem, 11vw, 10rem); line-height: .95; margin: 1.2rem 0 1rem; }
-  .word { position: relative; display: inline-flex; align-items: center; outline: none; cursor: default; }
+  .word { position: relative; display: inline-flex; align-items: center; cursor: default; }
   .p1 { transform: translateX(-12%); }
   .p2 .accent { font-size: 1.08em; line-height: .9; color: var(--ink); }
   .p3 { transform: translateX(-4%); }
@@ -335,7 +337,7 @@ const tones = ['#8fb7a0', '#d4a843', '#1a1a2e', '#3d6b54', '#b98f2c'];
   .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: rgba(247,243,236,.12); border: 1px solid rgba(247,243,236,.12); }
   .steps li { background: var(--ink); padding: 1.6rem 1.4rem 2.2rem; min-height: 260px; display: flex; flex-direction: column; transition: background .6s ease; }
   .steps li:hover { background: #24243c; }
-  .steps .mono { opacity: .55; }
+  .steps .mono { opacity: .7; }
   .steps h3 { font-family: var(--display); font-weight: 850; font-stretch: 68%; text-transform: uppercase; font-size: 2.6rem; margin: auto 0 .6rem; line-height: .9; transition: color .5s; }
   .steps li:hover h3 { color: var(--accent); }
   .steps p { margin: 0; opacity: .78; font-size: .96rem; }
@@ -348,7 +350,7 @@ const tones = ['#8fb7a0', '#d4a843', '#1a1a2e', '#3d6b54', '#b98f2c'];
   .roles li:hover { padding-left: .8rem; }
   /* company names: hovering a name lifts its logo card above it */
   .cos { display: flex; flex-direction: column; align-items: flex-start; gap: .35rem; }
-  .co { position: relative; display: inline-flex; align-items: center; gap: .5rem; font-family: var(--mono); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink); cursor: default; outline: none; }
+  .co { position: relative; display: inline-flex; align-items: center; min-height: 24px; gap: .5rem; font-family: var(--mono); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink); cursor: default; }
   .co::before { content: ''; width: .4rem; height: .4rem; border-radius: 50%; background: var(--accent); transition: transform .4s cubic-bezier(.2,.8,.2,1); }
   .co-name { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .5s cubic-bezier(.2,.8,.2,1); }
   .co:hover .co-name, .co:focus-visible .co-name { background-size: 100% 1px; }
@@ -375,7 +377,7 @@ const tones = ['#8fb7a0', '#d4a843', '#1a1a2e', '#3d6b54', '#b98f2c'];
   .rows a:hover { padding-left: 1rem; }
   .rows a:hover strong { letter-spacing: .02em; }
   .rows a:hover .go { transform: translate(4px, -4px); }
-  .rows:hover a:not(:hover) { color: rgba(26,26,46,.35); }
+  .rows:hover a:not(:hover) { color: rgba(26,26,46,.68); }
   .peek { position: fixed; left: 0; top: 0; z-index: 40; width: 260px; height: 170px; border-radius: 14px; padding: 1rem; pointer-events: none; display: flex; flex-direction: column; justify-content: space-between;
     background: linear-gradient(135deg, var(--tone, #8fb7a0), color-mix(in srgb, var(--tone, #8fb7a0) 55%, #1a1a2e)); color: #fff;
     box-shadow: 0 30px 60px -20px rgba(26,26,46,.45); opacity: 0; scale: .6; transition: opacity .35s ease, scale .5s cubic-bezier(.2,.8,.2,1); }

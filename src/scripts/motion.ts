@@ -3,19 +3,22 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
+import { prefersReducedMotion, focusTarget } from './a11y';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const root = document.documentElement;
-const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduce = prefersReducedMotion();
 const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 const EASE = 'expo.out';
 
 /* ---------- text splitting (keeps inner elements such as <em>) ---------- */
 function split(el: HTMLElement, mode: 'words' | 'chars') {
-  if (el.dataset.splitDone) return [];
+  // already split in the HTML (e.g. the footer's giant name): animate the existing pieces
+  if (el.dataset.splitDone) return [...el.querySelectorAll<HTMLElement>('.si')];
   el.dataset.splitDone = '1';
-  if (!el.getAttribute('aria-label')) el.setAttribute('aria-label', el.textContent?.replace(/\s+/g, ' ').trim() ?? '');
+  // Screen readers get the sentence once, from a hidden copy; the animated pieces are hidden from them.
+  const text = el.textContent?.replace(/\s+/g, ' ').trim() ?? '';
   const pieces: HTMLElement[] = [];
   const walk = (node: Node) => {
     [...node.childNodes].forEach((child) => {
@@ -54,6 +57,12 @@ function split(el: HTMLElement, mode: 'words' | 'chars') {
     });
   };
   walk(el);
+  if (!el.closest('[aria-hidden="true"]')) {
+    const copy = document.createElement('span');
+    copy.className = 'sr-only';
+    copy.textContent = text;
+    el.prepend(copy);
+  }
   return pieces;
 }
 
@@ -79,6 +88,9 @@ if (reduce) {
       if (target === null) return;
       e.preventDefault();
       lenis.scrollTo(target as any, { offset: -70, duration: 1.4 });
+      // keep keyboard focus in step with the scroll (skip link, "See my work", contents links)
+      if (target instanceof HTMLElement) focusTarget(target);
+      if (id !== '#top') history.replaceState(null, '', id);
     }),
   );
 
@@ -123,9 +135,10 @@ if (reduce) {
   /* ---------- big statements: words light up as you scroll ---------- */
   document.querySelectorAll<HTMLElement>('[data-scrub]').forEach((el) => {
     const words = split(el, 'words');
-    gsap.fromTo(words, { opacity: 0.14 }, {
+    // fully lit a little below the middle of the screen, so it is readable where people read it
+    gsap.fromTo(words, { opacity: 0.2 }, {
       opacity: 1, stagger: 0.08, ease: 'none',
-      scrollTrigger: { trigger: el, start: 'top 80%', end: 'bottom 45%', scrub: 0.6 },
+      scrollTrigger: { trigger: el, start: 'top 85%', end: 'bottom 60%', scrub: 0.6 },
     });
   });
 
@@ -159,7 +172,7 @@ if (reduce) {
   /* ---------- hero content drifts and fades as you leave ---------- */
   const heroInner = document.querySelector('.hero-inner');
   if (heroInner) {
-    gsap.to(heroInner, { yPercent: -6, opacity: 0.35, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+    gsap.to(heroInner, { yPercent: -6, opacity: 0.75, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   }
 
   /* ---------- hero portrait follows the mouse in 3D ---------- */

@@ -23,7 +23,7 @@ Backlinks are an important part of SEO because they pass **“link juice”** *[
 
 The value of a backlink depends on where it comes from. A link from a well-known, trusted website is far more powerful than one from a small or low-quality site. High-quality links act like strong recommendations and help your site build credibility, making it easier to rank well in search results.
 
-![](/images/blog/evolution-of-backlinks/evolution-of-backlinks-1.webp)
+![Diagram of an arrow labelled backlink pointing from an external site to your website, showing your website has a backlink from the external site](/images/blog/evolution-of-backlinks/evolution-of-backlinks-1.webp)
 
 *Source: [geeksforgeeks](https://www.geeksforgeeks.org/blogs/backlinks-in-seo/)*
 
@@ -152,9 +152,8 @@ The shift in link building becomes clear when you compare how old SEO tactics wo
 
 Table: Traditional Link Building vs. Modern Link Earning
 
-|  |  |  |
-| --- | --- | --- |
 | **Factor** | **Traditional SEO (Pre-Penguin Focus)** | **New Era SEO (Post-E-E-A-T & AI Focus)** |
+| --- | --- | --- |
 | **Primary Goal** | Quantity of links, achieving specific exact-match anchor text percentages. | Earning editorial authority; driving relevant referral traffic, establishing E-E-A-T. |
 | **Strategy Focus** | Link farms, PBNs, automated directory submissions, mass reciprocal linking. | Digital PR, original data/research creation, HARO, unlinked mention reclamation, personalized outreach. |
 | **Key Metric Used** | Raw link count; Toolbar PageRank; DA/DR (as standalone scores). | Relevance, Contextual Placement, Organic Traffic Potential, Referring Domain Diversity, Spam Score. |

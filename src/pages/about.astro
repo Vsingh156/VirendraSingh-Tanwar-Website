@@ -37,7 +37,7 @@ const schema = [{
         <p class="lede">I'm Virendra Singh Tanwar, a marketer based in {SITE.location}. Engineer by degree, psychology by choice. I connect people, products and marketing, and I learn by doing, share what I learn, and enjoy building with people.</p>
         <p>I've spent 7+ years in SEO and digital marketing across IT, news &amp; media, finance and business consulting, plus 3+ years designing training for SEO teams, content writers and marketers. Today I'm SEO Manager at {SITE.worksFor}, working with writers, developers and a team of SEO folks.</p>
         <p>I hold an M.A. in Industrial-Organisational Psychology, which shapes how I work: start with people, what they need, how they decide and what they actually say. What I enjoy most is the human side of marketing: communicating clearly and growing with a team.</p>
-        <p>I also share what I learn: the <a href={SITE.socials.youtube} target="_blank" rel="noopener">Mind &amp; Marketing</a> YouTube channel, the <a href={SITE.socials.udemy} target="_blank" rel="noopener">SEO ABCD</a> course for beginners (in Hindi), the Write Up, and SEO After Hours, a small, open monthly meetup.</p>
+        <p>I also share what I learn: the <a href={SITE.socials.youtube} target="_blank" rel="noopener">Mind &amp; Marketing<span class="sr-only"> (opens in a new tab)</span></a> YouTube channel, the <a href={SITE.socials.udemy} target="_blank" rel="noopener">SEO ABCD<span class="sr-only"> (opens in a new tab)</span></a> course for beginners (in Hindi), the Write Up, and SEO After Hours, a small, open monthly meetup.</p>
       </div>
     </div>
   </section>
@@ -73,7 +73,7 @@ const schema = [{
   <section class="section cta">
     <div class="wrap box reveal">
       <h2>Got a product or an idea? Let's talk.</h2>
-      <a class="btn btn-primary" href="/contact/">Get in touch <span class="arrow">→</span></a>
+      <a class="btn btn-primary" href="/contact/">Get in touch <span class="arrow" aria-hidden="true">→</span></a>
     </div>
   </section>
 </Base>
@@ -85,7 +85,7 @@ const schema = [{
   .list li { display: grid; grid-template-columns: 1.2fr 1fr auto; gap: 1rem; padding: 1.3rem 0; border-top: 1px solid rgba(245,240,230,.15); align-items: baseline; }
   .list strong { font-family: var(--serif); font-weight: 500; font-size: 1.3rem; }
   /* company name: hover (or tap) lifts the company's logo card */
-  .co { position: relative; justify-self: start; display: inline-flex; align-items: center; gap: .55rem; cursor: default; outline: none; }
+  .co { position: relative; justify-self: start; display: inline-flex; align-items: center; min-height: 24px; gap: .55rem; cursor: default; }
   .co::before { content: ''; width: .42rem; height: .42rem; border-radius: 50%; background: var(--accent); transition: transform .4s cubic-bezier(.2,.8,.2,1); }
   .co-name { opacity: .85; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .5s cubic-bezier(.2,.8,.2,1), opacity .3s; }
   .co:hover .co-name, .co:focus-visible .co-name { opacity: 1; background-size: 100% 1px; }

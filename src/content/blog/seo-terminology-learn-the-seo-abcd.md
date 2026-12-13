@@ -28,13 +28,13 @@ SEO Terminology is a group of specialized words of SEO with the meaning relating
 - Anchor text helps visitors with what they can expect after clicking on the text.
 - Anchor text increases the importance of selected text and passes the link juice from the current URL to the given URL on Anchor text.
 
-![](https://lh7-rt.googleusercontent.com/docsz/AD_4nXd19E9zmkTz9ZpEy0veqN2QK8fdz2qa8sA6DxUbZOyXtsjTalzD4mOxiGUdEpmmAUGAcc2YmC9ICDEa9Q0RI6AhZKg8KiKYJpyvDawkD6FmuVgvvqXJqxWLlhDZPpf-pmg32Gz4SIv7lxJft_fnmwixiN0?key=Crg0fPIALqhjg5sisCfdxA)
+![Example of anchor text: clickable linked words on a web page]https://lh7-rt.googleusercontent.com/docsz/AD_4nXd19E9zmkTz9ZpEy0veqN2QK8fdz2qa8sA6DxUbZOyXtsjTalzD4mOxiGUdEpmmAUGAcc2YmC9ICDEa9Q0RI6AhZKg8KiKYJpyvDawkD6FmuVgvvqXJqxWLlhDZPpf-pmg32Gz4SIv7lxJft_fnmwixiN0?key=Crg0fPIALqhjg5sisCfdxA)
 
 ## What is Ahrefs?
 
 [Ahrefs](https://ahrefs.com/) is an SEO tool that helps SEOs in Competitor analysis, keyword analysis, backlink analysis, site audit, link building and so on. It will help in creating an effective SEO strategy.
 
-![](https://lh7-rt.googleusercontent.com/docsz/AD_4nXexfPPD-LLvfsyMG5vVkvpIl89LL1P2MFw7o47cqbmDmrfgNtZivJ9OttVZMPHfrKhqTODE1LAM6E_Q0TY9lOcrVsDda3S3Stn6htVp8h2JYUPHPcynJxyvrOSK30XjXBgtr1eaQiPRrjYwn3IMq72Y_Q?key=Crg0fPIALqhjg5sisCfdxA)
+![Ahrefs SEO tool dashboard]https://lh7-rt.googleusercontent.com/docsz/AD_4nXexfPPD-LLvfsyMG5vVkvpIl89LL1P2MFw7o47cqbmDmrfgNtZivJ9OttVZMPHfrKhqTODE1LAM6E_Q0TY9lOcrVsDda3S3Stn6htVp8h2JYUPHPcynJxyvrOSK30XjXBgtr1eaQiPRrjYwn3IMq72Y_Q?key=Crg0fPIALqhjg5sisCfdxA)
 
 **B**
 
@@ -50,7 +50,7 @@ SEO Terminology is a group of specialized words of SEO with the meaning relating
 
 - Baba [Virendra Singh](http://virendrasingh.me/) says do not run behind the number of backlinks, Run behind the quality of backlinks.
 
-![](https://lh7-rt.googleusercontent.com/docsz/AD_4nXfoiJj89tqg8RvC4IqBzvClQbGunTTS23YwnC6IIr8Pjq_9c-dDTF6-EarwrWfzgUzFdid271Ou-nFBuFNbUvfkFuRRQCdc2eYmecM08TvILu_QseGyBnFb8uS4wk6Ono79TZYFHMd-veYdYY4WIu2zow?key=Crg0fPIALqhjg5sisCfdxA)
+![Illustration of backlinks from high-quality and low-quality websites]https://lh7-rt.googleusercontent.com/docsz/AD_4nXfoiJj89tqg8RvC4IqBzvClQbGunTTS23YwnC6IIr8Pjq_9c-dDTF6-EarwrWfzgUzFdid271Ou-nFBuFNbUvfkFuRRQCdc2eYmecM08TvILu_QseGyBnFb8uS4wk6Ono79TZYFHMd-veYdYY4WIu2zow?key=Crg0fPIALqhjg5sisCfdxA)
 
 ## What is Black hat SEO?
 
@@ -87,7 +87,7 @@ SEO Terminology is a group of specialized words of SEO with the meaning relating
 - Domain Authority is a number that defines the authority of your domain on the Web.
 - It was created by Moz.
 
-![](https://lh7-rt.googleusercontent.com/docsz/AD_4nXd2F4BLkOI0vnXD8y8gkYNWOmg9XPd6P50fNJc8pMq8wSIYzQDLNLcvOJtD9awZyIJSPbFqyUmwns6HjVGHkSzgO0ntOAkV4O-LSzhiJuqmN98r2JZC_dxXWiKDshloJ1k-ZozEwieE800T-4JzpTN7PLc?key=Crg0fPIALqhjg5sisCfdxA)
+![Moz Domain Authority score example]https://lh7-rt.googleusercontent.com/docsz/AD_4nXd2F4BLkOI0vnXD8y8gkYNWOmg9XPd6P50fNJc8pMq8wSIYzQDLNLcvOJtD9awZyIJSPbFqyUmwns6HjVGHkSzgO0ntOAkV4O-LSzhiJuqmN98r2JZC_dxXWiKDshloJ1k-ZozEwieE800T-4JzpTN7PLc?key=Crg0fPIALqhjg5sisCfdxA)
 
 ## What is a Do-Follow Link?
 
@@ -173,7 +173,7 @@ SEO Terminology is a group of specialized words of SEO with the meaning relating
 
 ## What is a Keyword?
 
-![](/images/blog/seo-terminology-learn-the-seo-abcd/seo-terminology-learn-the-seo-abcd-1.webp)
+![Mind map of keyword terms: volume, difficulty, density, stuffing, proximity, cannibalisation, stemming and prominence](/images/blog/seo-terminology-learn-the-seo-abcd/seo-terminology-learn-the-seo-abcd-1.webp)
 
 - A keyword is a word or phrase that a user searches on the search engines.
 

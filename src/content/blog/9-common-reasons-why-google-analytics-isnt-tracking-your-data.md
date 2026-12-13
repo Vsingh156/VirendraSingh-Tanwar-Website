@@ -48,9 +48,8 @@ Sometimes, browser extensions can block GA4 from collecting data. Some browsers 
 
 Below are the Privacy-Focused browsers that;s block the google analytics to track the data of your visitors:
 
-|  |  |
-| --- | --- |
 | Browsers | Default Tracking Protection |
+| --- | --- |
 | Brave | Blocks Google Analytics by default |
 | Firefox | Enhanced Tracking Protection may block GA |
 | Tor Browser | Strongly restricts all tracking scripts |
@@ -60,9 +59,8 @@ Below are the Privacy-Focused browsers that;s block the google analytics to trac
 
 We install ad blockers to stop ads or prevent random scripts from tracking data. These ad blockers can also prevent Google Analytics from tracking data. Below are the most common examples of ad blockers and extensions.
 
-|  |  |  |
-| --- | --- | --- |
 | Extension Name | Browser Compatibility | What it does |
+| --- | --- | --- |
 | uBlock Origin | Chrome, Firefox, Edge, Brave | Blocks requests to www.google-analytics.com and other trackers |
 | Ad block plus | Chrome, Firebox and Edge | Commonly blocks GA4 and other tracking scripts |
 | Ghostery | Chrome, Firefox and Edge | Blocks analytics, ads, and social tracking scripts |
@@ -118,7 +116,7 @@ If GTM Tags or manual tag firing together it may cause double counting or missin
 
 Make sure you are not in the DebugView of GA4. You must check the main reports to see the actual data collected by Google. If you are in DebugView, it may appear as if no data is being collected.
 
-![](https://lh7-rt.googleusercontent.com/docsz/AD_4nXeLUS9U293w0pLF2oKMo2PzqR3iRSQocdfgtLeeA312I837YOaMRKSwn5sd3mMH2nwIp9dbLVzxIyiN5LGBtxW4o9O4HKtfTJ7aIg9bl9Zkf4dFlSgypuWWF8prBdzgikJtsLB65g?key=I0xRvZDCX4KLBrpd0ugFHg)
+![GA4 DebugView screen, which shows test events rather than the main reports]https://lh7-rt.googleusercontent.com/docsz/AD_4nXeLUS9U293w0pLF2oKMo2PzqR3iRSQocdfgtLeeA312I837YOaMRKSwn5sd3mMH2nwIp9dbLVzxIyiN5LGBtxW4o9O4HKtfTJ7aIg9bl9Zkf4dFlSgypuWWF8prBdzgikJtsLB65g?key=I0xRvZDCX4KLBrpd0ugFHg)
 > - If you're using DebugView in GA4 and not checking the main reports, it may seem like no data is being collected
 
 Fix: Make sure you’re reviewing the actual live reports, not just debug sessions.
