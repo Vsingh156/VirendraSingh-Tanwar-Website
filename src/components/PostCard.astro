@@ -9,7 +9,7 @@ const tone = tones[index % tones.length];
   <a href={`/write-up/${post.id}/`} class="inner">
     <div class="art" style={`--tone:${tone}`} aria-hidden="true">
       {post.data.heroImage
-        ? <img src={post.data.heroImage} alt="" loading="lazy" width="800" height="500" />
+        ? <><span class="backdrop" style={`background-image:url('${post.data.heroImage}')`}></span><img src={post.data.heroImage} alt="" loading="lazy" width="800" height="450" /></>
         : <span class="glyph">{post.data.category.slice(0, 1)}</span>}
     </div>
     <div class="meta mono"><span>{post.data.category}</span><span>{fmtDate(post.data.pubDate)} · {readingTime(post.body)} min</span></div>
@@ -20,10 +20,12 @@ const tone = tones[index % tones.length];
 </article>
 <style>
   .inner { display: flex; flex-direction: column; gap: .9rem; text-decoration: none; height: 100%; }
-  .art { aspect-ratio: 4/3; border-radius: var(--radius); overflow: hidden; background: var(--tone); position: relative; display: grid; place-items: center; }
-  .art img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+  .art { aspect-ratio: 16/9; border-radius: var(--radius); overflow: hidden; background: var(--tone); position: relative; display: grid; place-items: center; }
+  /* whole image always visible: it is fitted inside the frame, and a soft blurred copy fills any spare edges */
+  .art img { position: relative; width: 100%; height: 100%; object-fit: contain; }
+  .backdrop { position: absolute; inset: -12%; background-size: cover; background-position: center; filter: blur(18px) saturate(1.1); opacity: .55; transition: transform .6s ease; }
   .glyph { font-family: var(--italic); font-style: italic; font-size: 9rem; line-height: 1; color: var(--paper); mix-blend-mode: difference; transition: transform .6s ease; }
-  .inner:hover img, .inner:hover .glyph { transform: scale(1.06) rotate(-2deg); }
+  .inner:hover .backdrop, .inner:hover .glyph { transform: scale(1.06) rotate(-2deg); }
   .meta { display: flex; justify-content: space-between; gap: .8rem; color: var(--muted); flex-wrap: wrap; border-bottom: 1px solid var(--line); padding-bottom: .6rem; }
   h3 { margin: 0; font-size: 1.45rem; letter-spacing: -.02em; }
   .inner:hover h3 { text-decoration: underline; text-decoration-color: var(--hot); text-decoration-thickness: 2px; text-underline-offset: 4px; }

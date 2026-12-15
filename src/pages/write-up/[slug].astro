@@ -2,7 +2,7 @@
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import PostCard from '../../components/PostCard.astro';
-import { getPosts, fmtDate, readingTime, type Post } from '../../lib';
+import { getPosts, fmtDate, readingTime, imageSize, type Post } from '../../lib';
 import { SITE } from '../../site.config';
 
 export async function getStaticPaths() {
@@ -13,6 +13,7 @@ interface Props { post: Post; all: Post[] }
 const { post, all } = Astro.props;
 const { Content, headings } = await render(post);
 const d = post.data;
+const hero = d.heroImage ? await imageSize(d.heroImage) : undefined;
 const url = `${SITE.url}/write-up/${post.id}/`;
 const toc = headings.filter((h) => h.depth === 2);
 const related = all
@@ -78,7 +79,7 @@ if (d.faq?.length) {
     </header>
 
     {d.heroImage
-      ? <figure class="cover wrap"><div class="cover-in"><img src={d.heroImage} alt={d.heroAlt ?? ''} width="1200" height="630" fetchpriority="high" data-parallax="-0.08" /></div></figure>
+      ? <figure class="cover wrap"><div class="cover-in"><img src={d.heroImage} alt={d.heroAlt ?? ''} width={hero?.width} height={hero?.height} fetchpriority="high" /></div></figure>
       : <div class="wrap"><span class="rule" data-line></span></div>}
 
     <!-- BODY: share rail + table of contents on the left, the article offset to the right -->
@@ -162,9 +163,9 @@ if (d.faq?.length) {
   .tags > * + *::before { content: ''; display: inline-block; vertical-align: middle; width: 4px; height: 4px; margin: -2px .8rem 0 0; border-radius: 50%; background: currentColor; opacity: .5; }
   .tags .cat { color: var(--ink); }
 
-  .cover { margin-bottom: clamp(3rem, 6vw, 5rem); }
-  .cover-in { overflow: hidden; border-radius: 10px; aspect-ratio: 1200 / 630; }
-  .cover-in img { width: 100%; height: 116%; object-fit: cover; display: block; }
+  .cover { width: min(100% - 2.5rem, 960px); margin-bottom: clamp(3rem, 6vw, 5rem); }
+  .cover-in { overflow: hidden; border-radius: 10px; }
+  .cover-in img { width: 100%; height: auto; display: block; }
   .rule { display: block; height: 1px; background: var(--line); margin-bottom: clamp(3rem, 6vw, 5rem); }
 
   /* layout */

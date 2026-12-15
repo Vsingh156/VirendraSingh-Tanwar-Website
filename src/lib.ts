@@ -16,3 +16,17 @@ export function readingTime(body = ''): number {
 
 export const slugify = (s: string) =>
   s.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+
+/** Real pixel size of an image in /public, so it can be shown at its own shape (no cropping). */
+export async function imageSize(src: string): Promise<{ width: number; height: number }> {
+  try {
+    const { readFile } = await import('node:fs/promises');
+    const { imageMetadata } = await import('astro/assets/utils');
+    const { join } = await import('node:path');
+    const data = await readFile(join(process.cwd(), 'public', decodeURI(src)));
+    const { width, height } = await imageMetadata(data, src);
+    return { width, height };
+  } catch {
+    return { width: 1200, height: 630 };
+  }
+}
