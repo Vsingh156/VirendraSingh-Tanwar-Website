@@ -32,7 +32,7 @@ const journey = [
   { t: 'Product & SaaS', d: 'Learned how a product gets found, explained and chosen.', logos: [{ src: '/images/logos/pragnakalp.webp', alt: 'Pragnakalp Techlabs' }, { src: '/images/logos/kaira.webp', alt: 'Kaira Software' }] },
   { t: 'Leads & campaigns', d: 'Worked with sales, ads and brands to reach real customers.', logos: [{ src: '/images/logos/capactix.webp', alt: 'CapActix' }, { src: '/images/logos/franchise-insiider.webp', alt: 'The Franchise Insiider' }] },
   { t: 'News & finance', d: 'Worked with writers, developers and a team of SEO folks.', logos: [{ src: '/images/logos/the-crypto-times.svg', alt: 'The Crypto Times' }] },
-  { t: 'Teaching & community', d: 'Started sharing it back: a course, a channel, a meetup.' },
+  { t: 'Teaching & community', d: 'Started sharing it back: a course, a channel, a meetup.', logos: [{ src: '', alt: 'Udemy' }, { src: '', alt: 'IT Vedant' }] },
 ];
 
 const work = [
@@ -172,7 +172,7 @@ const tones = ['#8fb7a0', '#d4a843', '#1a1a2e', '#3d6b54', '#b98f2c'];
               {(j.logos ?? []).map((l) => (
                 <span class="co" tabindex="0">
                   <span class="co-name">{l.alt}</span>
-                  <span class="logo" aria-hidden="true"><img src={l.src} alt="" loading="lazy" decoding="async" /></span>
+                  {l.src && <span class="logo" aria-hidden="true"><img src={l.src} alt="" loading="lazy" decoding="async" /></span>}
                 </span>
               ))}
             </span>
