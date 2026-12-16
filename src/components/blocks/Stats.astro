@@ -1,0 +1,26 @@
+---
+// Key numbers (editor block "Key numbers")
+type Item = { value?: string; label?: string };
+interface Props { items?: Item[]; source?: string; sourceUrl?: string }
+const { items = [], source, sourceUrl } = Astro.props;
+const list = items.filter((i) => i?.value);
+---
+{list.length > 0 && (
+  <figure class="blk-stats">
+    <dl style={`--n:${Math.min(list.length, 4)}`}>
+      {list.map((i) => (<div><dt>{i.value}</dt><dd>{i.label}</dd></div>))}
+    </dl>
+    {source && (
+      <figcaption>Source: {sourceUrl ? <a href={sourceUrl} target="_blank" rel="noopener">{source}</a> : source}</figcaption>
+    )}
+  </figure>
+)}
+<style>
+  .blk-stats { margin: 2.6em 0; }
+  .blk-stats dl { margin: 0; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); border-top: 1px solid var(--ink); }
+  .blk-stats dl > div { padding: 1.2rem 1rem 1.2rem 0; border-bottom: 1px solid var(--line); }
+  .blk-stats dt { font-family: var(--display); font-weight: 850; font-stretch: 68%; font-size: clamp(2.6rem, 5vw, 3.8rem); line-height: .95; color: var(--ink); }
+  .blk-stats dd { margin: .5rem 0 0; font-size: .95rem; line-height: 1.45; color: var(--ink-2); }
+  .blk-stats figcaption { margin-top: .8rem; font-family: var(--mono); font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  @media (max-width: 560px) { .blk-stats dl { grid-template-columns: 1fr 1fr; } }
+</style>

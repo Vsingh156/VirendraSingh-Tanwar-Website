@@ -1,0 +1,21 @@
+---
+// Button / call to action link (editor block "Button"). Reuses the site's .btn styles.
+interface Props { label?: string; href?: string; style?: string; align?: string; newTab?: boolean }
+const { label, href, style = 'primary', align = 'left', newTab = false } = Astro.props;
+const external = !!href && /^https?:\/\//i.test(href);
+---
+{label && href && (
+  <p class:list={['blk-btn', align === 'center' && 'is-center']}>
+    <a class:list={['btn', style === 'ghost' ? 'btn-ghost' : 'btn-primary']} href={href}
+      target={newTab ? '_blank' : undefined} rel={newTab || external ? 'noopener' : undefined}>
+      {label} <span class="arrow" aria-hidden="true">→</span>
+    </a>
+  </p>
+)}
+<style>
+  .blk-btn { margin: 2em 0; }
+  .blk-btn.is-center { text-align: center; }
+  .blk-btn a.btn { text-decoration: none; }
+  .blk-btn a.btn-primary { color: var(--paper); }
+  .blk-btn a.btn-primary:hover { color: var(--ink); }
+</style>
