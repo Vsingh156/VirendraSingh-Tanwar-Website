@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import PostCard from '../components/PostCard.astro';
 import { SITE } from '../site.config';
 import { getPosts } from '../lib';
+import { existsSync } from 'node:fs';
 import People from '../components/illus/People.astro';
 import Products from '../components/illus/Products.astro';
 import Megaphone from '../components/illus/Megaphone.astro';
@@ -31,7 +32,7 @@ const journey = [
   { t: 'Product & SaaS', d: 'Learned how a product gets found, explained and chosen.', logos: [{ src: '/images/logos/pragnakalp.webp', alt: 'Pragnakalp Techlabs' }, { src: '/images/logos/kaira.webp', alt: 'Kaira Software' }] },
   { t: 'Leads & campaigns', d: 'Worked with sales, ads and brands to reach real customers.', logos: [{ src: '/images/logos/capactix.webp', alt: 'CapActix' }, { src: '/images/logos/franchise-insiider.webp', alt: 'The Franchise Insiider' }] },
   { t: 'News & finance', d: 'Worked with writers, developers and a team of SEO folks.', logos: [{ src: '/images/logos/the-crypto-times.svg', alt: 'The Crypto Times' }] },
-  { t: 'Teaching & community', d: 'Started sharing it back: a course, a channel, a meetup.' },
+  { t: 'Teaching & community', d: 'Started sharing it back: a course, a channel, a meetup.', logos: [{ src: '', alt: 'Udemy' }, { src: '', alt: 'IT Vedant' }] },
 ];
 
 const work = [
@@ -39,6 +40,21 @@ const work = [
   { stage: 'Gather', kind: 'Community', title: 'SEO After Hours', note: 'Small, monthly, open', href: '/contact/' },
   { stage: 'Teach', kind: 'Course', title: 'SEO ABCD', note: 'For beginners, in Hindi', href: SITE.socials.udemy, ext: true },
 ];
+
+// Anura app showcase. Drop the logo at public/images/apps/anura.png and it replaces the placeholder mark.
+const anura = {
+  name: 'Anura',
+  tagline: 'Understand yourself. Understand each other. Grow together.',
+  href: 'https://play.google.com/store/apps/details?id=com.thetwinowl.anura',
+  site: 'https://anura.thetwinowl.com',
+  icon: existsSync(new URL('../../public/images/apps/anura.png', import.meta.url)) ? '/images/apps/anura.png' : null,
+  features: [
+    { t: 'Personal insights', d: 'Find your attachment style, what it means, and the blind spot to watch.' },
+    { t: 'Pair insights', d: 'Strengths and friction points, shared only once both partners choose to connect.' },
+    { t: 'Know your partner', d: 'Make quizzes about each other and see how well you really guess.' },
+    { t: 'Grow together', d: 'Weekly check-ins and a curated library of relationship reads.' },
+  ],
+};
 
 const exploring = ['Product positioning', 'Audience behaviour', 'AI in marketing', 'Community building'];
 const ticker = ['Search', 'Storytelling', 'Psychology', 'Teams', 'Learning', 'Content', 'Growth'];
@@ -156,7 +172,7 @@ const tones = ['#8fb7a0', '#d4a843', '#1a1a2e', '#3d6b54', '#b98f2c'];
               {(j.logos ?? []).map((l) => (
                 <span class="co" tabindex="0">
                   <span class="co-name">{l.alt}</span>
-                  <span class="logo" aria-hidden="true"><img src={l.src} alt="" loading="lazy" decoding="async" /></span>
+                  {l.src && <span class="logo" aria-hidden="true"><img src={l.src} alt="" loading="lazy" decoding="async" /></span>}
                 </span>
               ))}
             </span>
@@ -188,6 +204,34 @@ const tones = ['#8fb7a0', '#d4a843', '#1a1a2e', '#3d6b54', '#b98f2c'];
       </ul>
     </div>
     <div class="peek" aria-hidden="true"><span class="peek-kind mono"></span><span class="peek-title"></span></div>
+  </section>
+
+  <!-- BUILDING: ANURA -->
+  <section class="section dark anura" id="anura">
+    <div class="wrap an-grid">
+      <div class="an-copy">
+        <p class="eyebrow reveal">Something I'm building</p>
+        <h2 data-split="words">Building <em class="accent">Anura.</em></h2>
+        <p class="an-tag reveal">{anura.tagline}</p>
+        <p class="an-lede reveal">I've spent years studying how people think, feel and decide. Anura takes that back to the people closest to us: a relationship app for couples, built on attachment styles, that helps two people understand each other a little better every week.</p>
+        <div class="an-cta reveal">
+          <a class="btn btn-primary" href={anura.href} target="_blank" rel="noopener">Get it on Google Play <span class="arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+          <a class="btn btn-ghost" href={anura.site} target="_blank" rel="noopener">Visit the site <span class="arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+        </div>
+        <p class="an-note mono reveal">Android · Lifestyle · For adults 18+ · For self-reflection, not therapy</p>
+      </div>
+      <div class="an-card reveal">
+        <div class="an-head">
+          <span class="an-icon">{anura.icon ? <img src={anura.icon} alt="Anura app logo" width="72" height="72" loading="lazy" decoding="async" /> : <span aria-hidden="true">A</span>}</span>
+          <span><strong>{anura.name}</strong><span class="mono">Relationship growth app</span></span>
+        </div>
+        <ol class="an-feats">
+          {anura.features.map((f, i) => (
+            <li><span class="mono">0{i + 1}</span><span><strong>{f.t}</strong><span>{f.d}</span></span></li>
+          ))}
+        </ol>
+      </div>
+    </div>
   </section>
 
   <!-- WRITE UP -->
@@ -384,6 +428,29 @@ const tones = ['#8fb7a0', '#d4a843', '#1a1a2e', '#3d6b54', '#b98f2c'];
   .peek.on { opacity: 1; scale: 1; }
   .peek-title { font-family: var(--italic); font-style: italic; font-size: 1.9rem; line-height: 1.05; }
 
+  /* ANURA */
+  .anura { position: relative; overflow: hidden; isolation: isolate; }
+  .anura::before { content: ''; position: absolute; z-index: -1; width: 46vw; height: 46vw; right: -12vw; top: -14vw; border-radius: 50%; background: radial-gradient(circle, rgba(143,183,160,.35), transparent 65%); filter: blur(40px); }
+  .an-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+  .an-copy h2 { margin: .4rem 0 1.2rem; }
+  .an-tag { font-family: var(--italic); font-style: italic; font-size: clamp(1.4rem, 2.4vw, 2rem); line-height: 1.2; margin: 0 0 1.2rem; color: var(--paper); max-width: 24ch; }
+  .an-lede { margin: 0 0 1.8rem; max-width: 48ch; font-size: 1.05rem; line-height: 1.7; color: rgba(247,243,236,.78); }
+  .an-cta { display: flex; gap: .8rem; flex-wrap: wrap; margin-bottom: 1.4rem; }
+  .an-note { margin: 0; color: rgba(247,243,236,.55); line-height: 1.6; }
+  .an-card { background: rgba(247,243,236,.05); border: 1px solid rgba(247,243,236,.14); border-radius: 18px; padding: clamp(1.4rem, 3vw, 2.2rem); }
+  .an-head { display: flex; align-items: center; gap: 1rem; padding-bottom: 1.4rem; margin-bottom: .4rem; border-bottom: 1px solid rgba(247,243,236,.14); }
+  .an-head strong { display: block; font-size: 1.6rem; font-weight: 600; letter-spacing: -.02em; }
+  .an-head .mono { color: rgba(247,243,236,.6); }
+  .an-icon { flex: none; width: 72px; height: 72px; border-radius: 18px; overflow: hidden; display: grid; place-items: center; background: linear-gradient(135deg, var(--sage), #3d6b54); box-shadow: 0 18px 36px -14px rgba(0,0,0,.5); font-family: var(--italic); font-style: italic; font-size: 2.4rem; color: var(--paper); }
+  .an-icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .an-feats { list-style: none; margin: 0; padding: 0; }
+  .an-feats li { display: grid; grid-template-columns: 2.4rem 1fr; gap: .8rem; padding: 1rem 0; border-bottom: 1px solid rgba(247,243,236,.08); transition: padding .5s cubic-bezier(.2,.8,.2,1); }
+  .an-feats li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .an-feats li:hover { padding-left: .4rem; }
+  .an-feats .mono { color: var(--accent); padding-top: .2rem; }
+  .an-feats strong { display: block; font-weight: 600; font-size: 1.1rem; margin-bottom: .2rem; }
+  .an-feats li > span:last-child > span { color: rgba(247,243,236,.72); font-size: .96rem; }
+
   /* WRITE UP */
   .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
   /* fewer than three posts: fill the row instead of leaving it empty */
@@ -403,6 +470,7 @@ const tones = ['#8fb7a0', '#d4a843', '#1a1a2e', '#3d6b54', '#b98f2c'];
   .ex-list li:not(:last-child)::after { content: ' ✦'; font-style: normal; color: var(--accent-ink); font-size: .45em; vertical-align: middle; margin-left: 1rem; }
 
   @media (max-width: 1000px) {
+    .an-grid { grid-template-columns: 1fr; }
     .steps { grid-template-columns: 1fr 1fr; }
     .grid3 { grid-template-columns: 1fr 1fr; }
     .grid3.n1 :global(.inner) { display: flex; }
