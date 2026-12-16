@@ -1,6 +1,8 @@
 ---
 // Site assistant: a chat panel where visitors type or speak questions about this website.
-// Answers come from /api/chat (see api/chat.ts), which only uses the site's own content.
+// No AI and no API key: it searches the site's own text (assistant-index.json, built by
+// src/integrations/assistant-index.ts) in the browser and answers with the best-matching passage.
+// Voice uses the browser's built-in speech recognition and speech synthesis.
 const starters = ['Who is Virendra?', 'What does he write about?', 'How can I contact him?'];
 ---
 <div class="asst" data-assistant data-inert-with-overlay>
@@ -52,7 +54,7 @@ const starters = ['Who is Virendra?', 'What does he write about?', 'How can I co
         <span>Send</span>
       </button>
     </form>
-    <p class="asst-note">Answers come only from this website and may contain mistakes.</p>
+    <p class="asst-note">Answers are passages from this website, with a link to read more.</p>
   </section>
 
   <button type="button" class="asst-launch" data-asst-launch aria-expanded="false" aria-controls="asst-panel">
@@ -150,16 +152,32 @@ const starters = ['Who is Virendra?', 'What does he write about?', 'How can I co
 <script>
   import { prefersReducedMotion } from '../scripts/a11y';
 
+  import { SiteSearch, OFF_TOPIC, type Answer, type Chunk } from '../scripts/assistant-search';
+
   type Msg = { role: 'user' | 'assistant'; content: string };
-  const STORE = 'vs-assistant';
-  const OFF_TOPIC = "I'm here to answer regarding the website.";
-  const ERRORS: Record<string, string> = {
-    not_configured: "The assistant isn't switched on yet. Please try again later, or use the Contact page.",
-    rate_limited: "You've asked a lot of questions in a short time. Please wait a few minutes and try again.",
-    busy: 'The assistant is busy right now. Please try again in a moment.',
-    key_rejected: "The assistant isn't working right now (its access key was not accepted). Please try again later, or use the Contact page.",
-    account_problem: "The assistant isn't available right now. Please try again later, or use the Contact page.",
-  };
+  const STORE = 'vs-assistant-v2';
+
+  // The site's text is downloaded the first time someone asks something.
+  let searcher: Promise<SiteSearch> | null = null;
+  function getSearcher(): Promise<SiteSearch> {
+    searcher ??= fetch('/assistant-index.json')
+      .then((r) => {
+        if (!r.ok) throw new Error(String(r.status));
+        return r.json() as Promise<Chunk[]>;
+      })
+      .then((chunks) => new SiteSearch(chunks))
+      .catch((e) => {
+        searcher = null;
+        throw e;
+      });
+    return searcher;
+  }
+
+  /** Answer as stored text: the passage, then "Read more" links in Markdown. */
+  function toMarkdown(a: Answer): string {
+    if (!a.links.length) return a.text;
+    return `${a.text}\n\n${a.links.map((l, i) => `${i ? 'Also see' : 'Read more'}: [${l.label}](${l.url})`).join('\n')}`;
+  }
 
   const root = document.querySelector<HTMLElement>('[data-assistant]');
   if (root) init(root);
@@ -197,7 +215,13 @@ const starters = ['Who is Virendra?', 'What does he write about?', 'How can I co
     /** Safe, tiny Markdown: paragraphs, "- " lists and [links](url). Everything else is plain text. */
     function toHtml(text: string): string {
       const link = (s: string) =>
-        escapeHtml(s.replace(/\*\*(.+?)\*\*/g, '$1')).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_m, label: string, href: string) => {
+        escapeHtml(
+          s
+            .replace(/\*\*(.+?)\*\*/g, '$1')
+            // bare web addresses and emails become links too
+            .replace(/(^|[\s(])(https?:\/\/[^\s)]+)/g, (_m, pre: string, u: string) => `${pre}[${u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}](${u})`)
+            .replace(/(^|[\s(])([\w.+-]+@[\w-]+\.[\w.]+\w)/g, (_m, pre: string, e: string) => `${pre}[${e}](mailto:${e})`),
+        ).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_m, label: string, href: string) => {
           const raw = href.replace(/&amp;/g, '&');
           let url: URL;
           try { url = new URL(raw, location.origin); } catch { return label; }
@@ -286,7 +310,8 @@ const starters = ['Who is Virendra?', 'What does he write about?', 'How can I co
       stopSpeaking();
       const plain = text
         .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
-        .replace(/https?:\/\/\S+/g, '')
+        .replace(/\(?https?:\/\/[^\s)]+\)?/g, '')
+        .replace(/\s+([,.])/g, '$1')
         .replace(/[*_#`>]/g, '')
         .replace(/^\s*[-•]\s+/gm, '');
       const u = new SpeechSynthesisUtterance(plain);
@@ -386,27 +411,21 @@ const starters = ['Who is Virendra?', 'What does he write about?', 'How can I co
       save();
       addBubble('user', q);
       setBusy(true);
-      status.textContent = 'Thinking…';
-      const pending = addBubble('assistant', 'Thinking…', 'thinking');
+      status.textContent = 'Searching the site…';
+      const pending = addBubble('assistant', 'Searching…', 'thinking');
       pending.setAttribute('aria-hidden', 'true');
 
       let reply = '';
+      let spoken = '';
       let failed = false;
       try {
-        const res = await fetch('/api/chat', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ messages: history.slice(-12) }),
-        });
-        const data = await res.json().catch(() => ({}));
-        if (res.ok && typeof data.reply === 'string') reply = data.reply;
-        else {
-          failed = true;
-          reply = ERRORS[data.error] ?? 'Sorry, something went wrong. Please try again.';
-        }
+        const answer = (await getSearcher()).answer(q);
+        reply = toMarkdown(answer);
+        spoken = answer.text;
       } catch {
         failed = true;
-        reply = "Sorry, I couldn't connect. Check your internet connection and try again.";
+        reply = "Sorry, I couldn't load the site's content. Check your internet connection and try again.";
+        spoken = reply;
       }
 
       pending.remove();
@@ -416,7 +435,7 @@ const starters = ['Who is Virendra?', 'What does he write about?', 'How can I co
       save();
       status.textContent = '';
       setBusy(false);
-      if (speakIt) speak(reply);
+      if (speakIt) speak(spoken);
       if (reply === OFF_TOPIC) input.placeholder = 'Ask about Virendra, his work or his articles…';
     }
 
