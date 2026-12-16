@@ -223,9 +223,13 @@ export async function POST(request: Request): Promise<Response> {
     return json({ reply: reply || OFF_TOPIC });
   } catch (error) {
     if (error instanceof Anthropic.RateLimitError) return json({ error: 'busy' }, 503);
+    if (error instanceof Anthropic.PermissionDeniedError || (error instanceof Anthropic.BadRequestError && /credit|billing/i.test(error.message))) {
+      console.error('Site assistant: Anthropic account problem:', error.message);
+      return json({ error: 'account_problem' }, 503);
+    }
     if (error instanceof Anthropic.AuthenticationError) {
       console.error('Site assistant: ANTHROPIC_API_KEY was rejected');
-      return json({ error: 'not_configured' }, 503);
+      return json({ error: 'key_rejected' }, 503);
     }
     console.error('Site assistant error:', error);
     return json({ error: 'failed' }, 502);
