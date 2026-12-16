@@ -10,6 +10,7 @@
     "check": "astro check"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.22.0",
     "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.7",
     "@fontsource-variable/archivo": "^5.3.1",
