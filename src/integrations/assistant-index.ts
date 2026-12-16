@@ -106,7 +106,7 @@ export default function assistantIndex(): AstroIntegration {
             page: 'Contact',
             full: true,
             heading: `How to contact ${SITE.name}: email, LinkedIn, social media`,
-            text: `You can reach ${SITE.name} by email at ${SITE.email}, or on LinkedIn (${s.linkedin}), X (${s.x}) and YouTube (${s.youtube}). He is based in ${SITE.location}, ${SITE.region}, India.`,
+            text: `You can reach ${SITE.name} by email at ${SITE.email}, or on [LinkedIn](${s.linkedin}), [X](${s.x}) and [YouTube](${s.youtube}). He is based in ${SITE.location}, ${SITE.region}, India.`,
           },
           {
             url: '/contact/',
@@ -127,7 +127,7 @@ export default function assistantIndex(): AstroIntegration {
             page: 'About',
             full: true,
             heading: 'Course, YouTube channel and podcast',
-            text: `He teaches SEO ABCD, an SEO course for beginners in Hindi on Udemy (${s.udemy}), and shares videos on his YouTube channel Mind & Marketing with Virendra (${s.youtube}). He also appeared as a guest on a podcast (${SITE.podcast}).`,
+            text: `He teaches SEO ABCD, an SEO course for beginners in Hindi [on Udemy](${s.udemy}), and shares videos on his YouTube channel, [Mind & Marketing with Virendra](${s.youtube}). He also appeared as a guest on [a podcast](${SITE.podcast}).`,
           },
         ];
         // What he writes about: the newest Write Up titles, in the order the Write Up page lists them.

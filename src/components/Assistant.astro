@@ -102,15 +102,16 @@ const starters = ['Who is Virendra?', 'What does he write about?', 'How can I co
   .asst-mic.listening { animation: asst-pulse 1.4s ease-in-out infinite; }
   @keyframes asst-pulse { 50% { box-shadow: 0 0 0 7px rgba(212,168,67,.25); } }
 
-  .asst-log { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 1.1rem 1.3rem; display: flex; flex-direction: column; gap: .8rem; }
+  .asst-log { flex: 1; min-width: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; padding: 1.1rem 1.3rem; display: flex; flex-direction: column; gap: .8rem; }
   .asst-log:focus-visible { outline-offset: -3px; }
   /* Messages are added by the script, so their styles are global (scoped to .asst-log). */
-  .asst-log :global(.asst-msg) { max-width: 88%; padding: .75rem 1rem; border-radius: 16px; font-size: .98rem; line-height: 1.55; }
+  .asst-log :global(.asst-msg) { max-width: 88%; min-width: 0; overflow-wrap: anywhere; word-break: break-word; hyphens: auto; padding: .75rem 1rem; border-radius: 16px; font-size: .98rem; line-height: 1.55; }
   .asst-log :global(.asst-msg p) { margin: 0 0 .5em; }
   .asst-log :global(.asst-msg p:last-child) { margin: 0; }
   .asst-log :global(.asst-msg ul) { margin: .3em 0 .5em; padding-left: 1.2em; }
   .asst-log :global(.asst-msg.bot) { align-self: flex-start; background: rgba(247,243,236,.08); border-bottom-left-radius: 4px; }
   .asst-log :global(.asst-msg.user) { align-self: flex-end; background: var(--accent); color: var(--ink); border-bottom-right-radius: 4px; }
+  .asst-log :global(.asst-msg a) { overflow-wrap: anywhere; word-break: break-all; }
   .asst-log :global(.asst-msg.bot a) { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
   .asst-log :global(.asst-msg.bot a:hover) { color: var(--paper); }
   .asst-log :global(.asst-msg.thinking) { color: rgba(247,243,236,.75); font-style: italic; }
@@ -118,6 +119,7 @@ const starters = ['Who is Virendra?', 'What does he write about?', 'How can I co
   .asst-starters { list-style: none; margin: 0; padding: 0 1.3rem .6rem; display: flex; flex-wrap: wrap; gap: .45rem; }
   .asst-starters[hidden] { display: none; }
   .asst-chip {
+    max-width: 100%; overflow-wrap: anywhere;
     min-height: 36px; padding: .4rem .8rem; border-radius: 999px; border: 1px solid rgba(247,243,236,.35); background: transparent;
     color: var(--paper); font: inherit; font-size: .85rem; cursor: pointer; transition: background .2s, color .2s;
   }
@@ -219,7 +221,7 @@ const starters = ['Who is Virendra?', 'What does he write about?', 'How can I co
           s
             .replace(/\*\*(.+?)\*\*/g, '$1')
             // bare web addresses and emails become links too
-            .replace(/(^|[\s(])(https?:\/\/[^\s)]+)/g, (_m, pre: string, u: string) => `${pre}[${u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}](${u})`)
+            .replace(/(^|\s|(?<!\])\()(https?:\/\/[^\s)]+)/g, (_m, pre: string, u: string) => `${pre}[${u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}](${u})`)
             .replace(/(^|[\s(])([\w.+-]+@[\w-]+\.[\w.]+\w)/g, (_m, pre: string, e: string) => `${pre}[${e}](mailto:${e})`),
         ).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_m, label: string, href: string) => {
           const raw = href.replace(/&amp;/g, '&');
