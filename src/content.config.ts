@@ -3,7 +3,7 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 // Blog posts live in src/content/blog/<slug>.mdoc (Markdoc = Markdown + content blocks).
-// They are written either in the blog editor at /admin (keystatic.config.tsx) or by an AI agent (AGENTS.md).
+// They are written either in the blog editor at /virendrast_editor (keystatic.config.tsx) or by an AI agent (AGENTS.md).
 // Older plain .md posts still work. Keep this schema in sync with keystatic.config.tsx.
 const blog = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdoc}', base: './src/content/blog' }),

@@ -1,5 +1,5 @@
 // How blog content blocks render on the site.
-// Each tag here matches a block in keystatic.config.tsx (the /admin editor) and
+// Each tag here matches a block in keystatic.config.tsx (the /virendrast_editor editor) and
 // uses a component in src/components/blocks/ styled with the site's design tokens.
 import { defineMarkdocConfig, component } from '@astrojs/markdoc/config';
 

@@ -7,7 +7,7 @@ This is the personal website of **Virendra Singh Tanwar** (https://virendrasingh
 The site owner is not a developer. Your main job is to **publish and update blog posts** (called "Write Up" on the site)
 and **glossary terms** when he asks in plain language. The design is finished and approved. Your job is content, not redesign.
 
-Posts can also be written by hand in the **blog editor at `/admin`** (Keystatic, see section 10). The editor and you write
+Posts can also be written by hand in the **blog editor at `/virendrast_editor`** (Keystatic, see section 10). The editor and you write
 the **same files in the same format**, so follow this file exactly and the editor keeps working with your posts.
 
 ---
@@ -54,7 +54,7 @@ If a request seems to need a design or code change (for example "make the blog i
 |---|---|
 | Framework | [Astro](https://astro.build) 7, static output (`build.format: 'directory'`, `trailingSlash: 'always'`) |
 | Content | Astro content collections. Posts are [Markdoc](https://markdoc.dev) (`.mdoc` = Markdown + `{% block %}` tags), glossary terms are Markdown. Validated by a Zod schema in `src/content.config.ts` |
-| Blog editor (CMS) | [Keystatic](https://keystatic.com) at `/admin` (alias of `/keystatic`). Config: `keystatic.config.tsx`. Saves to local files in `npm run dev`; on the live site it signs in with GitHub and commits to `main`. |
+| Blog editor (CMS) | [Keystatic](https://keystatic.com) at `/virendrast_editor` (alias of `/keystatic`). Config: `keystatic.config.tsx`. Saves to local files in `npm run dev`; on the live site it signs in with GitHub and commits to `main`. |
 | Server code | `@astrojs/vercel` adapter. Every page is still prerendered static HTML; only `/keystatic/*` and `/api/keystatic/*` run as a Vercel function. |
 | Styling | Plain CSS: global tokens in `src/styles/global.css`, plus scoped `<style>` blocks inside each `.astro` component. No Tailwind. |
 | Fonts | Self-hosted via `@fontsource`: Archivo Variable (display), Space Grotesk Variable (body), Fraunces Variable italic (accent), JetBrains Mono (labels) |
@@ -71,7 +71,7 @@ If a request seems to need a design or code change (for example "make the blog i
 .
 ├── AGENTS.md              ← this file (rules for all AI agents)
 ├── CLAUDE.md, GEMINI.md   ← point to this file
-├── astro.config.mjs       ← site URL, sitemap, trailing slash, integrations, /admin redirect (protected)
+├── astro.config.mjs       ← site URL, sitemap, trailing slash, integrations, /virendrast_editor redirect (protected)
 ├── keystatic.config.tsx   ← blog editor: form fields + content blocks (protected)
 ├── markdoc.config.mjs     ← maps each content block to its component (protected)
 ├── vercel.json            ← keeps *.vercel.app previews out of Google (protected)
@@ -331,7 +331,7 @@ Then reply to him with:
 - Add or change `updatedDate: YYYY-MM-DD` to today (shown as "Updated …" on the post and used as `dateModified` in schema).
 - To unpublish, set `draft: true`. Do not delete files unless he clearly says "delete".
 - `src/content/blog/seo-vs-geo-vs-aeo-for-seo-teams.mdoc` is a sample post. Remove or replace it only when he asks.
-- Posts edited in `/admin` are saved by the editor in its own YAML style (unquoted strings, folded long lines, `tags:` as a list). That is normal; keep that style when you edit such a file.
+- Posts edited in `/virendrast_editor` are saved by the editor in its own YAML style (unquoted strings, folded long lines, `tags:` as a list). That is normal; keep that style when you edit such a file.
 
 ### Glossary terms
 
@@ -370,11 +370,11 @@ Existing glossary IDs at the time of writing: `aeo`, `geo`, `e-e-a-t`, `addie`, 
 
 ---
 
-## 10. The blog editor (`/admin`)
+## 10. The blog editor (`/virendrast_editor`)
 
 - **What it is:** [Keystatic](https://keystatic.com), a free, open-source, Git-based editor. Config in `keystatic.config.tsx`. Client guide: `docs/blog-editor-guide.md`. One-time setup: `docs/blog-editor-setup.md`.
-- **How publishing works:** the person signs in with GitHub at `https://virendrasingh.in/admin`, writes the post in a form, and clicks Save/Create. Keystatic commits the `.mdoc` file and images to `main`, and Vercel deploys in about a minute. Anyone who signs in needs **write access** to the GitHub repo.
+- **How publishing works:** the person signs in with GitHub at `https://virendrasingh.in/virendrast_editor`, writes the post in a form, and clicks Save/Create. Keystatic commits the `.mdoc` file and images to `main`, and Vercel deploys in about a minute. Anyone who signs in needs **write access** to the GitHub repo.
 - **Same files as you:** posts from the editor are ordinary files in `src/content/blog/` and `public/images/blog/<slug>/`. You can edit them, and the editor can edit yours, as long as you follow sections 6 and 8.
 - **Adding a new block or field** is a code change (ask first). It needs four edits that match: the field/block in `keystatic.config.tsx`, the tag in `markdoc.config.mjs`, a component in `src/components/blocks/`, and (for frontmatter fields) the Zod schema in `src/content.config.ts`. Run `npm run build` and open `/keystatic` in `npm run dev` to check.
-- **Locally:** `npm run dev`, then open `http://127.0.0.1:4321/admin`. It saves straight to your files (no GitHub sign-in).
+- **Locally:** `npm run dev`, then open `http://127.0.0.1:4321/virendrast_editor`. It saves straight to your files (no GitHub sign-in).
 

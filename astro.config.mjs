@@ -38,13 +38,13 @@ export default defineConfig({
   integrations: [
     sitemap({
       filter: (page) =>
-        !page.includes('/keystatic') && !page.includes('/admin') && !noindexPosts.some((p) => page.endsWith(p)),
+        !page.includes('/keystatic') && !page.includes('/virendrast_editor') && !noindexPosts.some((p) => page.endsWith(p)),
     }),
     react(),
     markdoc(),
     keystatic(),
   ],
-  // /admin is the easy-to-remember address for the blog editor
-  redirects: { ...legacyRedirects, '/admin': '/keystatic/' },
+  // /virendrast_editor is the address for the blog editor (/admin was removed so it's less guessable)
+  redirects: { ...legacyRedirects, '/virendrast_editor': '/keystatic/' },
   build: { format: 'directory' },
 });

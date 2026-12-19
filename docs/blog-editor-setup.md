@@ -1,6 +1,6 @@
 # Blog editor: one-time setup (for the developer)
 
-The editor at `/admin` is [Keystatic](https://keystatic.com) in **GitHub mode**: editors sign in with GitHub and every
+The editor at `/virendrast_editor` is [Keystatic](https://keystatic.com) in **GitHub mode**: editors sign in with GitHub and every
 save is a commit to `main`, which Vercel deploys. It is free (open source, no Keystatic Cloud account needed).
 This takes about 10 minutes and is done once.
 
@@ -51,13 +51,13 @@ Never commit `.env`.
 
 1. The client creates a free GitHub account.
 2. Repo → **Settings → Collaborators → Add people** → their username → role **Write**.
-3. They accept the email invite, open `https://www.virendrasingh.in/admin` and sign in.
+3. They accept the email invite, open `https://www.virendrasingh.in/virendrast_editor` and sign in.
 
 Send them `docs/blog-editor-guide.md`.
 
 ## 4. Check it works
 
-1. Open `https://www.virendrasingh.in/admin` → Sign in with GitHub.
+1. Open `https://www.virendrasingh.in/virendrast_editor` → Sign in with GitHub.
 2. Create a test post with **Draft** ticked → Create. A commit appears on `main` and Vercel deploys.
 3. Delete the test post in the editor.
 
@@ -67,5 +67,5 @@ If sign-in fails with `redirect_uri_mismatch`, the callback URL in the GitHub Ap
 
 - **Preview deployments** (`*.vercel.app`) can show the editor but GitHub sign-in only works on domains listed as callback URLs. Use the live domain.
 - **If the repo moves** to the client's GitHub account: add `PUBLIC_KEYSTATIC_REPO=<owner>/<repo>` in Vercel, create the GitHub App under the new owner, update the four variables, redeploy.
-- **Locally**, `npm run dev` → `http://127.0.0.1:4321/admin` saves straight to files on disk with no sign-in.
+- **Locally**, `npm run dev` → `http://127.0.0.1:4321/virendrast_editor` saves straight to files on disk with no sign-in.
 - **Cost:** Keystatic, GitHub and Vercel's Hobby plan are free. The editor runs as one small Vercel function; every page of the site is still static HTML.

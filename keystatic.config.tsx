@@ -1,5 +1,5 @@
 /**
- * Blog editor (Keystatic) — the visual editor at /admin (alias of /keystatic).
+ * Blog editor (Keystatic) — the visual editor at /virendrast_editor (alias of /keystatic).
  *
  * - Locally (`npm run dev`) it saves straight to the files on disk.
  * - On the live site it signs in with GitHub and commits to the repo, so Vercel redeploys.
