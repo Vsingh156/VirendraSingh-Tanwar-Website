@@ -1,0 +1,10 @@
+---
+// One column inside "Columns"
+---
+<div class="blk-col"><slot /></div>
+<style>
+  .blk-col { min-width: 0; }
+  .blk-col :global(> :first-child) { margin-top: 0; }
+  .blk-col :global(> :last-child) { margin-bottom: 0; }
+  .blk-col :global(h2), .blk-col :global(h3) { margin-top: 0; }
+</style>

@@ -1,0 +1,19 @@
+---
+// Image with caption (editor block "Image with caption")
+interface Props { src?: string; alt?: string; caption?: string; size?: string; link?: string }
+const { src, alt = '', caption, size = 'full', link } = Astro.props;
+---
+{src && (
+  <figure class:list={['blk-figure', size === 'small' && 'is-small']}>
+    {link
+      ? <a href={link}><img src={src} alt={alt} loading="lazy" decoding="async" /></a>
+      : <img src={src} alt={alt} loading="lazy" decoding="async" />}
+    {caption && <figcaption>{caption}</figcaption>}
+  </figure>
+)}
+<style>
+  .blk-figure { margin: 2.5em 0; }
+  .blk-figure.is-small { width: min(100%, 460px); margin-inline: auto; }
+  .blk-figure img { width: 100%; height: auto; border-radius: 10px; margin: 0; display: block; }
+  .blk-figure figcaption { margin-top: .8rem; font-family: var(--mono); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); line-height: 1.5; }
+</style>

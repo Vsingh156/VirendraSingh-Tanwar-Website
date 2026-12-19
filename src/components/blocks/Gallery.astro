@@ -1,0 +1,29 @@
+---
+// Image gallery (editor block "Image gallery")
+type Img = { src?: string; alt?: string; caption?: string };
+interface Props { images?: Img[]; columns?: string; caption?: string }
+const { images = [], columns = '2', caption } = Astro.props;
+const list = images.filter((i) => i?.src);
+---
+{list.length > 0 && (
+  <figure class="blk-gallery" style={`--cols:${columns === '3' ? 3 : 2}`}>
+    <ul>
+      {list.map((i) => (
+        <li>
+          <img src={i.src} alt={i.alt ?? ''} loading="lazy" decoding="async" />
+          {i.caption && <span class="cap">{i.caption}</span>}
+        </li>
+      ))}
+    </ul>
+    {caption && <figcaption>{caption}</figcaption>}
+  </figure>
+)}
+<style>
+  .blk-gallery { margin: 2.5em 0; }
+  .blk-gallery ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: .9rem; }
+  .blk-gallery li { margin: 0; display: grid; gap: .5rem; align-content: start; }
+  .blk-gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; margin: 0; display: block; }
+  .blk-gallery .cap, .blk-gallery figcaption { font-family: var(--mono); font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); line-height: 1.5; }
+  .blk-gallery figcaption { display: block; margin-top: .9rem; }
+  @media (max-width: 560px) { .blk-gallery ul { grid-template-columns: 1fr 1fr; } }
+</style>

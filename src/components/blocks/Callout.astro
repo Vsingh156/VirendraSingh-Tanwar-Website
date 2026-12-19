@@ -1,0 +1,26 @@
+---
+// Callout box (editor block "Callout box")
+interface Props { tone?: string; title?: string }
+const { tone = 'note', title } = Astro.props;
+const labels: Record<string, string> = { note: 'Note', tip: 'Tip', takeaway: 'Key takeaway', warning: 'Watch out' };
+const t = labels[tone] ? tone : 'note';
+---
+<aside class:list={['blk-callout', `is-${t}`]} role="note">
+  <p class="label">{labels[t]}</p>
+  {title && <p class="title">{title}</p>}
+  <div class="inner"><slot /></div>
+</aside>
+<style>
+  .blk-callout { margin: 2.2em 0; padding: 1.4rem 1.6rem; border-radius: var(--radius); border: 1px solid var(--line); border-left: 4px solid var(--sage); background: var(--card); }
+  .is-tip { background: var(--paper-2); border-left-color: var(--sage); }
+  .is-takeaway { background: var(--ink); color: var(--paper); border-color: var(--ink); border-left-color: var(--accent); }
+  .is-warning { border-left-color: var(--accent-ink); background: #f3e9cf; }
+  .blk-callout .label { margin: 0 0 .4rem; font-family: var(--mono); font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .is-takeaway .label { color: var(--accent); }
+  .blk-callout .title { margin: 0 0 .5rem; font-weight: 600; font-size: 1.15rem; color: var(--ink); line-height: 1.35; }
+  .is-takeaway .title { color: var(--paper); }
+  .blk-callout .inner :global(> :last-child) { margin-bottom: 0; }
+  .blk-callout .inner :global(p), .inner :global(li) { font-size: 1rem; line-height: 1.7; }
+  .blk-callout.is-takeaway .inner :global(*) { color: rgba(247, 243, 236, .88); }
+  .blk-callout.is-takeaway .inner :global(a) { color: var(--paper); }
+</style>
