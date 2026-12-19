@@ -6,6 +6,7 @@ import markdoc from '@astrojs/markdoc';
 import keystatic from '@keystatic/astro';
 import vercel from '@astrojs/vercel';
 import { readdirSync, readFileSync } from 'node:fs';
+import assistantIndex from './src/integrations/assistant-index.ts';
 
 // Old WordPress URLs live in vercel.json. They are copied into Astro's redirects too,
 // because with the Vercel adapter Astro writes the routing config itself, and this makes
@@ -43,6 +44,8 @@ export default defineConfig({
     react(),
     markdoc(),
     keystatic(),
+    // Site assistant: indexes every page's text into /assistant-index.json after the build
+    assistantIndex(),
   ],
   // /admin is the easy-to-remember address for the blog editor
   redirects: { ...legacyRedirects, '/admin': '/keystatic/' },

@@ -1,0 +1,454 @@
+---
+// Site assistant: a chat panel where visitors type or speak questions about this website.
+// No AI and no API key: it searches the site's own text (assistant-index.json, built by
+// src/integrations/assistant-index.ts) in the browser and answers with the best-matching passage.
+// Voice uses the browser's built-in speech recognition and speech synthesis.
+const starters = ['Who is Virendra?', 'What does he write about?', 'How can I contact him?'];
+---
+<div class="asst" data-assistant data-inert-with-overlay>
+  <section
+    class="asst-panel"
+    id="asst-panel"
+    role="dialog"
+    aria-modal="false"
+    aria-labelledby="asst-title"
+    hidden
+  >
+    <header class="asst-head">
+      <div>
+        <p class="asst-kicker mono">Site assistant</p>
+        <h2 class="asst-title" id="asst-title">Ask about this site</h2>
+      </div>
+      <div class="asst-tools">
+        <button type="button" class="asst-icon" data-asst-voice aria-pressed="false" title="Read answers aloud">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9H4z" /><path class="wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" /></svg>
+          <span class="sr-only">Read answers aloud</span>
+        </button>
+        <button type="button" class="asst-icon" data-asst-close title="Close">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" /></svg>
+          <span class="sr-only">Close assistant</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="asst-log" data-asst-log role="log" aria-live="polite" aria-relevant="additions" tabindex="0" aria-label="Conversation" data-lenis-prevent>
+      <div class="asst-msg bot">
+        <p>Hi! I can answer questions about Virendra and anything on this website: his work, his articles and the glossary. Type or tap the mic to talk.</p>
+      </div>
+    </div>
+
+    <ul class="asst-starters" data-asst-starters aria-label="Suggested questions">
+      {starters.map((q) => <li><button type="button" class="asst-chip" data-asst-starter>{q}</button></li>)}
+    </ul>
+
+    <p class="asst-status" data-asst-status role="status" aria-live="polite"></p>
+
+    <form class="asst-form" data-asst-form>
+      <label for="asst-input" class="sr-only">Your question about this website</label>
+      <input id="asst-input" data-asst-input type="text" autocomplete="off" maxlength="1000" placeholder="Ask about Virendra or his articles…" enterkeyhint="send" />
+      <button type="button" class="asst-icon asst-mic" data-asst-mic aria-pressed="false" title="Speak your question" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" /></svg>
+        <span class="sr-only" data-asst-mic-label>Speak your question</span>
+      </button>
+      <button type="submit" class="asst-send" data-asst-send>
+        <span>Send</span>
+      </button>
+    </form>
+    <p class="asst-note">Answers are passages from this website, with a link to read more.</p>
+  </section>
+
+  <button type="button" class="asst-launch" data-asst-launch aria-expanded="false" aria-controls="asst-panel">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v11H9l-5 4V5z" /><path d="M8 10h.01M12 10h.01M16 10h.01" /></svg>
+    <span class="asst-launch-label">Ask me</span>
+  </button>
+</div>
+
+<style>
+  .asst { --focus: var(--accent); position: fixed; right: clamp(.75rem, 2vw, 1.5rem); bottom: clamp(.75rem, 2vw, 1.5rem); z-index: 100; display: flex; flex-direction: column; align-items: flex-end; gap: .75rem; pointer-events: none; }
+  .asst > * { pointer-events: auto; }
+
+  .asst-launch {
+    display: inline-flex; align-items: center; gap: .55rem; min-height: 48px; padding: .75rem 1.15rem .75rem 1rem;
+    border-radius: 999px; border: 1.5px solid var(--accent); background: var(--ink); color: var(--paper);
+    font-family: var(--mono); font-size: .8rem; letter-spacing: .05em; text-transform: uppercase;
+    box-shadow: 0 18px 40px -18px rgba(26,26,46,.7); cursor: pointer; transition: transform .2s ease, background .2s ease, color .2s ease;
+  }
+  .asst-launch:hover { transform: translateY(-2px); background: var(--accent); color: var(--ink); }
+  .asst-launch svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .asst-launch[aria-expanded='true'] { background: var(--accent); color: var(--ink); }
+
+  .asst-panel {
+    width: min(400px, calc(100vw - 1.5rem)); height: min(600px, calc(100dvh - 11rem)); display: flex; flex-direction: column;
+    background: var(--ink); color: var(--paper); border: 1px solid rgba(247,243,236,.14); border-radius: 22px;
+    box-shadow: 0 30px 70px -25px rgba(26,26,46,.75); overflow: hidden;
+    animation: asst-in .35s cubic-bezier(.2,.8,.2,1);
+  }
+  .asst-panel[hidden] { display: none; }
+  @keyframes asst-in { from { opacity: 0; transform: translateY(12px) scale(.98); } }
+
+  .asst-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; padding: 1.1rem 1.1rem .9rem 1.3rem; border-bottom: 1px solid rgba(247,243,236,.12); }
+  .asst-kicker { margin: 0 0 .3rem; color: rgba(247,243,236,.7); }
+  .asst-title { margin: 0; font-size: 1.7rem; color: var(--paper); }
+  .asst-tools { display: flex; gap: .35rem; }
+
+  .asst-icon {
+    display: inline-grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 50%;
+    border: 1px solid rgba(247,243,236,.3); background: transparent; color: var(--paper); cursor: pointer; transition: background .2s, color .2s, border-color .2s;
+  }
+  .asst-icon svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .asst-icon:hover { border-color: var(--accent); color: var(--accent); }
+  .asst-icon[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: var(--ink); }
+  .asst-icon[aria-pressed='false'] .wave { opacity: .35; }
+  .asst-mic.listening { animation: asst-pulse 1.4s ease-in-out infinite; }
+  @keyframes asst-pulse { 50% { box-shadow: 0 0 0 7px rgba(212,168,67,.25); } }
+
+  .asst-log { flex: 1; min-width: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; padding: 1.1rem 1.3rem; display: flex; flex-direction: column; gap: .8rem; }
+  .asst-log:focus-visible { outline-offset: -3px; }
+  /* Messages are added by the script, so their styles are global (scoped to .asst-log). */
+  .asst-log :global(.asst-msg) { max-width: 88%; min-width: 0; overflow-wrap: anywhere; word-break: break-word; hyphens: auto; padding: .75rem 1rem; border-radius: 16px; font-size: .98rem; line-height: 1.55; }
+  .asst-log :global(.asst-msg p) { margin: 0 0 .5em; }
+  .asst-log :global(.asst-msg p:last-child) { margin: 0; }
+  .asst-log :global(.asst-msg ul) { margin: .3em 0 .5em; padding-left: 1.2em; }
+  .asst-log :global(.asst-msg.bot) { align-self: flex-start; background: rgba(247,243,236,.08); border-bottom-left-radius: 4px; }
+  .asst-log :global(.asst-msg.user) { align-self: flex-end; background: var(--accent); color: var(--ink); border-bottom-right-radius: 4px; }
+  .asst-log :global(.asst-msg a) { overflow-wrap: anywhere; word-break: break-all; }
+  .asst-log :global(.asst-msg.bot a) { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .asst-log :global(.asst-msg.bot a:hover) { color: var(--paper); }
+  .asst-log :global(.asst-msg.thinking) { color: rgba(247,243,236,.75); font-style: italic; }
+
+  .asst-starters { list-style: none; margin: 0; padding: 0 1.3rem .6rem; display: flex; flex-wrap: wrap; gap: .45rem; }
+  .asst-starters[hidden] { display: none; }
+  .asst-chip {
+    max-width: 100%; overflow-wrap: anywhere;
+    min-height: 36px; padding: .4rem .8rem; border-radius: 999px; border: 1px solid rgba(247,243,236,.35); background: transparent;
+    color: var(--paper); font: inherit; font-size: .85rem; cursor: pointer; transition: background .2s, color .2s;
+  }
+  .asst-chip:hover { background: var(--paper); color: var(--ink); }
+
+  .asst-status { margin: 0; padding: 0 1.3rem; min-height: 0; font-family: var(--mono); font-size: .74rem; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); }
+  .asst-status:not(:empty) { padding-bottom: .5rem; }
+
+  .asst-form { display: flex; gap: .45rem; padding: .8rem 1rem .4rem; border-top: 1px solid rgba(247,243,236,.12); }
+  .asst-form input {
+    flex: 1; min-width: 0; min-height: 44px; padding: .6rem .95rem; border-radius: 999px; border: 1px solid rgba(247,243,236,.35);
+    background: rgba(247,243,236,.06); color: var(--paper); font: inherit; font-size: 1rem;
+  }
+  .asst-form input::placeholder { color: rgba(247,243,236,.62); }
+  .asst-form input:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+  .asst-send {
+    min-height: 44px; padding: 0 1.05rem; border-radius: 999px; border: 1.5px solid var(--accent); background: var(--accent); color: var(--ink);
+    font-family: var(--mono); font-size: .76rem; letter-spacing: .05em; text-transform: uppercase; cursor: pointer;
+  }
+  .asst-send:hover { background: var(--paper); border-color: var(--paper); }
+  .asst-send:disabled, .asst-chip:disabled { opacity: .55; cursor: wait; }
+  .asst-note { margin: 0; padding: .2rem 1.3rem .9rem; font-size: .74rem; color: rgba(247,243,236,.66); }
+
+  @media (max-width: 560px) {
+    .asst-panel { width: calc(100vw - 1.5rem); height: calc(100dvh - 10.5rem); }
+    .asst-launch-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .asst-launch { padding: .75rem; min-width: 52px; justify-content: center; }
+  }
+  @media print { .asst { display: none; } }
+</style>
+
+<script>
+  import { prefersReducedMotion } from '../scripts/a11y';
+
+  import { SiteSearch, OFF_TOPIC, type Answer, type Chunk } from '../scripts/assistant-search';
+
+  type Msg = { role: 'user' | 'assistant'; content: string };
+  const STORE = 'vs-assistant-v2';
+
+  // The site's text is downloaded the first time someone asks something.
+  let searcher: Promise<SiteSearch> | null = null;
+  function getSearcher(): Promise<SiteSearch> {
+    searcher ??= fetch('/assistant-index.json')
+      .then((r) => {
+        if (!r.ok) throw new Error(String(r.status));
+        return r.json() as Promise<Chunk[]>;
+      })
+      .then((chunks) => new SiteSearch(chunks))
+      .catch((e) => {
+        searcher = null;
+        throw e;
+      });
+    return searcher;
+  }
+
+  /** Answer as stored text: the passage, then "Read more" links in Markdown. */
+  function toMarkdown(a: Answer): string {
+    if (!a.links.length) return a.text;
+    return `${a.text}\n\n${a.links.map((l, i) => `${i ? 'Also see' : 'Read more'}: [${l.label}](${l.url})`).join('\n')}`;
+  }
+
+  const root = document.querySelector<HTMLElement>('[data-assistant]');
+  if (root) init(root);
+
+  function init(root: HTMLElement) {
+    const $ = <T extends HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
+    const panel = $<HTMLElement>('.asst-panel');
+    const launch = $<HTMLButtonElement>('[data-asst-launch]');
+    const closeBtn = $<HTMLButtonElement>('[data-asst-close]');
+    const log = $<HTMLElement>('[data-asst-log]');
+    const form = $<HTMLFormElement>('[data-asst-form]');
+    const input = $<HTMLInputElement>('[data-asst-input]');
+    const send = $<HTMLButtonElement>('[data-asst-send]');
+    const mic = $<HTMLButtonElement>('[data-asst-mic]');
+    const micLabel = $<HTMLElement>('[data-asst-mic-label]');
+    const voiceBtn = $<HTMLButtonElement>('[data-asst-voice]');
+    const status = $<HTMLElement>('[data-asst-status]');
+    const starters = $<HTMLElement>('[data-asst-starters]');
+
+    let history: Msg[] = [];
+    let busy = false;
+    let voiceOn = false;
+    try {
+      history = JSON.parse(sessionStorage.getItem(STORE) || '[]');
+      voiceOn = localStorage.getItem(STORE + '-voice') === 'on';
+    } catch {}
+    const save = () => {
+      try { sessionStorage.setItem(STORE, JSON.stringify(history.slice(-20))); } catch {}
+    };
+
+    // ----- Rendering -----
+
+    const escapeHtml = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+
+    /** Safe, tiny Markdown: paragraphs, "- " lists and [links](url). Everything else is plain text. */
+    function toHtml(text: string): string {
+      const link = (s: string) =>
+        escapeHtml(
+          s
+            .replace(/\*\*(.+?)\*\*/g, '$1')
+            // bare web addresses and emails become links too
+            .replace(/(^|\s|(?<!\])\()(https?:\/\/[^\s)]+)/g, (_m, pre: string, u: string) => `${pre}[${u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}](${u})`)
+            .replace(/(^|[\s(])([\w.+-]+@[\w-]+\.[\w.]+\w)/g, (_m, pre: string, e: string) => `${pre}[${e}](mailto:${e})`),
+        ).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_m, label: string, href: string) => {
+          const raw = href.replace(/&amp;/g, '&');
+          let url: URL;
+          try { url = new URL(raw, location.origin); } catch { return label; }
+          if (!['https:', 'http:', 'mailto:'].includes(url.protocol)) return label;
+          // Links to this site open in place (also on preview and local domains).
+          const internal = url.hostname === 'virendrasingh.in' || url.hostname === 'www.virendrasingh.in' || url.origin === location.origin;
+          if (internal && url.protocol !== 'mailto:') return `<a href="${escapeHtml(url.pathname + url.hash)}">${label}</a>`;
+          if (url.protocol === 'mailto:') return `<a href="${escapeHtml(url.href)}">${label}</a>`;
+          return `<a href="${escapeHtml(url.href)}" target="_blank" rel="noopener">${label}<span class="sr-only"> (opens in a new tab)</span></a>`;
+        });
+      return text
+        .trim()
+        .split(/\n{2,}/)
+        .map((block) => {
+          const lines = block.split('\n');
+          if (lines.every((l) => /^\s*[-*•]\s+/.test(l))) {
+            return '<ul>' + lines.map((l) => `<li>${link(l.replace(/^\s*[-*•]\s+/, ''))}</li>`).join('') + '</ul>';
+          }
+          return `<p>${lines.map(link).join('<br>')}</p>`;
+        })
+        .join('');
+    }
+
+    function addBubble(role: Msg['role'], content: string, extra = ''): HTMLElement {
+      const el = document.createElement('div');
+      el.className = `asst-msg ${role === 'user' ? 'user' : 'bot'} ${extra}`.trim();
+      if (role === 'user') {
+        const p = document.createElement('p');
+        p.textContent = content;
+        el.append(p);
+      } else {
+        el.innerHTML = toHtml(content);
+      }
+      log.append(el);
+      log.scrollTo({ top: log.scrollHeight, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+      return el;
+    }
+
+    history.forEach((m) => addBubble(m.role, m.content));
+    if (history.length) starters.hidden = true;
+
+    // ----- Open / close -----
+
+    function open() {
+      panel.hidden = false;
+      launch.setAttribute('aria-expanded', 'true');
+      log.scrollTop = log.scrollHeight;
+      input.focus();
+    }
+    function close() {
+      stopListening();
+      stopSpeaking();
+      panel.hidden = true;
+      launch.setAttribute('aria-expanded', 'false');
+      launch.focus();
+    }
+    launch.addEventListener('click', () => (panel.hidden ? open() : close()));
+    closeBtn.addEventListener('click', close);
+    root.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !panel.hidden) {
+        e.stopPropagation();
+        close();
+      }
+    });
+
+    // ----- Spoken replies (speech synthesis) -----
+
+    const synth = 'speechSynthesis' in window ? window.speechSynthesis : null;
+    if (!synth) voiceBtn.hidden = true;
+    const syncVoice = () => voiceBtn.setAttribute('aria-pressed', String(voiceOn));
+    syncVoice();
+    voiceBtn.addEventListener('click', () => {
+      voiceOn = !voiceOn;
+      syncVoice();
+      if (!voiceOn) stopSpeaking();
+      try { localStorage.setItem(STORE + '-voice', voiceOn ? 'on' : 'off'); } catch {}
+      status.textContent = voiceOn ? 'Answers will be read aloud' : 'Answers will not be read aloud';
+    });
+
+    function pickVoice(): SpeechSynthesisVoice | undefined {
+      const voices = synth?.getVoices() ?? [];
+      return voices.find((v) => v.lang === 'en-IN') ?? voices.find((v) => v.lang.startsWith('en') && v.localService) ?? voices.find((v) => v.lang.startsWith('en'));
+    }
+    function speak(text: string) {
+      if (!synth) return;
+      stopSpeaking();
+      const plain = text
+        .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+        .replace(/\(?https?:\/\/[^\s)]+\)?/g, '')
+        .replace(/\s+([,.])/g, '$1')
+        .replace(/[*_#`>]/g, '')
+        .replace(/^\s*[-•]\s+/gm, '');
+      const u = new SpeechSynthesisUtterance(plain);
+      const v = pickVoice();
+      if (v) u.voice = v;
+      u.lang = v?.lang ?? 'en-IN';
+      synth.speak(u);
+    }
+    function stopSpeaking() {
+      synth?.cancel();
+    }
+
+    // ----- Spoken questions (speech recognition) -----
+
+    const SR: any = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+    let recognition: any = null;
+    let listening = false;
+    let spokenQuestion = false;
+
+    if (SR) {
+      mic.hidden = false;
+      recognition = new SR();
+      recognition.lang = 'en-IN';
+      recognition.interimResults = true;
+      recognition.maxAlternatives = 1;
+      recognition.continuous = false;
+
+      recognition.onresult = (e: any) => {
+        let text = '';
+        for (let i = 0; i < e.results.length; i++) text += e.results[i][0].transcript;
+        input.value = text;
+        const last = e.results[e.results.length - 1];
+        if (last.isFinal && text.trim()) {
+          spokenQuestion = true;
+          stopListening();
+          ask(text);
+        }
+      };
+      recognition.onerror = (e: any) => {
+        const msg: Record<string, string> = {
+          'not-allowed': 'Microphone access was blocked. Allow it in your browser, or type your question.',
+          'service-not-allowed': 'Voice input is not available in this browser. Please type your question.',
+          'no-speech': "I didn't hear anything. Tap the mic and try again.",
+          'audio-capture': 'No microphone was found. Please type your question.',
+        };
+        status.textContent = msg[e.error] ?? 'Voice input stopped. Please try again or type your question.';
+        setListening(false);
+      };
+      recognition.onend = () => {
+        if (listening) setListening(false);
+        if (status.textContent === 'Listening… speak now') status.textContent = '';
+      };
+      mic.addEventListener('click', () => (listening ? stopListening() : startListening()));
+    }
+
+    function setListening(on: boolean) {
+      listening = on;
+      mic.setAttribute('aria-pressed', String(on));
+      mic.classList.toggle('listening', on);
+      micLabel.textContent = on ? 'Stop listening' : 'Speak your question';
+      mic.title = micLabel.textContent;
+    }
+    function startListening() {
+      if (!recognition || busy) return;
+      stopSpeaking();
+      try {
+        recognition.start();
+        setListening(true);
+        status.textContent = 'Listening… speak now';
+      } catch {
+        setListening(false);
+      }
+    }
+    function stopListening() {
+      if (!recognition || !listening) return;
+      setListening(false);
+      try { recognition.stop(); } catch {}
+    }
+
+    // ----- Asking -----
+
+    function setBusy(on: boolean) {
+      busy = on;
+      send.disabled = on;
+      starters.querySelectorAll('button').forEach((b) => (b.disabled = on));
+      log.setAttribute('aria-busy', String(on));
+    }
+
+    async function ask(question: string) {
+      const q = question.trim().slice(0, 1000);
+      if (!q || busy) return;
+      const speakIt = voiceOn || spokenQuestion;
+      spokenQuestion = false;
+      input.value = '';
+      starters.hidden = true;
+      history.push({ role: 'user', content: q });
+      save();
+      addBubble('user', q);
+      setBusy(true);
+      status.textContent = 'Searching the site…';
+      const pending = addBubble('assistant', 'Searching…', 'thinking');
+      pending.setAttribute('aria-hidden', 'true');
+
+      let reply = '';
+      let spoken = '';
+      let failed = false;
+      try {
+        const answer = (await getSearcher()).answer(q);
+        reply = toMarkdown(answer);
+        spoken = answer.text;
+      } catch {
+        failed = true;
+        reply = "Sorry, I couldn't load the site's content. Check your internet connection and try again.";
+        spoken = reply;
+      }
+
+      pending.remove();
+      addBubble('assistant', reply);
+      if (failed) history.pop();
+      else history.push({ role: 'assistant', content: reply });
+      save();
+      status.textContent = '';
+      setBusy(false);
+      if (speakIt) speak(spoken);
+      if (reply === OFF_TOPIC) input.placeholder = 'Ask about Virendra, his work or his articles…';
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      stopListening();
+      ask(input.value);
+    });
+    starters.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-asst-starter]');
+      if (btn) ask(btn.textContent || '');
+    });
+  }
+</script>
