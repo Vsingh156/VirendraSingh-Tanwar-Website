@@ -19,7 +19,7 @@ Part 1 is for you (the person). Part 2 is for the AI assistant.
 |---|---|---|---|
 | **Effort** | Easiest | Hands-off | Manual backup |
 | **AI needed** | Any free chatbot | An agent that can open pull requests | Any free chatbot (optional) |
-| **Where you publish** | `www.virendrasingh.in/admin` | You click **Merge** on GitHub | You click **Commit** on GitHub |
+| **Where you publish** | `www.virendrasingh.in/virendrast_editor` | You click **Merge** on GitHub | You click **Commit** on GitHub |
 | **Needs** | GitHub account with Write access | Same + connect the agent to GitHub | GitHub account with Write access |
 
 **Before any of these (one time):** you need a free GitHub account, and the site owner (`Vsingh156`) must invite you: repo → **Settings → Collaborators → Add people** → your username → **Write**. Accept the invitation email. You do **not** need a Vercel account: Vercel publishes automatically whenever GitHub changes.
@@ -28,7 +28,7 @@ Part 1 is for you (the person). Part 2 is for the AI assistant.
 
 1. In any chatbot, attach this file and ask for a post, e.g. *“Write a blog post about X following this file. Give me the fields for the editor.”*
 2. The assistant replies with **Title, URL slug, Meta description, Category, Tags, Cover image alt text, FAQ** and the **Article**.
-3. Open **https://www.virendrasingh.in/admin** → **Sign in with GitHub** → **Blog posts (Write Up)** → **Add**.
+3. Open **https://www.virendrasingh.in/virendrast_editor** → **Sign in with GitHub** → **Blog posts (Write Up)** → **Add**.
 4. Copy the **Article** (the chatbot's Copy button is fine) and paste it into the big writing area. Headings, bold, lists, links and tables keep their formatting.
 5. Copy each field into the matching box on the right. Upload a cover image if you have one.
 6. Add extras with the **+** button if you like (images, YouTube, buttons, callouts…). See [blog-editor-guide.md](blog-editor-guide.md).
@@ -76,7 +76,7 @@ Be patient, use plain words, give one step at a time, and never assume they know
 - Astro 7 static site. Code on GitHub: `Vsingh156/VirendraSingh-Tanwar-Website`, branch `main`. Hosted on Vercel; every commit to `main` deploys in ~1 minute. Pull requests get a Vercel preview link.
 - Blog posts ("Write Up") are files at `src/content/blog/<slug>.mdoc` → URL `https://www.virendrasingh.in/write-up/<slug>/`.
 - Images for a post go in `public/images/blog/<slug>/` and are referenced as `/images/blog/<slug>/<file>`.
-- Blog editor (Keystatic) at `/admin` writes exactly the same files.
+- Blog editor (Keystatic) at `/virendrast_editor` writes exactly the same files.
 - The full rulebook is `AGENTS.md` in the repo root. If you can read the repo, read it; it wins over this summary.
 
 ## Rules (must follow)

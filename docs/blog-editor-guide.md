@@ -12,7 +12,7 @@ You don't need to know any code, and you can't break the design: the editor only
 
 ## 1. Open the editor and sign in
 
-1. Go to **https://www.virendrasingh.in/admin**
+1. Go to **https://www.virendrasingh.in/virendrast_editor**
 2. Click **Sign in with GitHub** and allow access the first time.
 3. You'll see two lists on the left: **Blog posts (Write Up)** and **Glossary terms**.
 

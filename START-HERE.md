@@ -11,7 +11,7 @@ This repository is the website **https://www.virendrasingh.in** (Virendra Singh 
 
 | Way | Best for | What you need | Guide |
 |---|---|---|---|
-| **1. Blog editor at `/admin`** (recommended) | Writing and publishing yourself, no code | A GitHub account with Write access to the repo | [docs/blog-editor-guide.md](docs/blog-editor-guide.md) |
+| **1. Blog editor at `/virendrast_editor`** (recommended) | Writing and publishing yourself, no code | A GitHub account with Write access to the repo | [docs/blog-editor-guide.md](docs/blog-editor-guide.md) |
 | **2. An AI assistant** | “Write and publish a post about X for me” | A free chatbot (any), or an AI agent connected to GitHub | [docs/publish-with-any-ai.md](docs/publish-with-any-ai.md) |
 | **3. GitHub website** | Backup when the editor is unavailable | A GitHub account with Write access | [docs/publish-with-any-ai.md](docs/publish-with-any-ai.md#way-c-add-the-post-on-the-github-website-no-editor-no-agent) |
 
@@ -29,7 +29,7 @@ All three create the same thing: one file in `src/content/blog/` and, if there a
 |---|---|
 | [AGENTS.md](AGENTS.md) | **The rulebook.** Tech stack, what may and may not be changed, the exact post format, content blocks, images, build and publish steps. Read it fully before changing anything. |
 | [docs/publish-with-any-ai.md](docs/publish-with-any-ai.md) | Self-contained brief to paste into any chatbot, plus how to guide a non-technical person through GitHub and Vercel. |
-| [docs/blog-editor-guide.md](docs/blog-editor-guide.md) | Plain-English guide to the `/admin` editor. |
+| [docs/blog-editor-guide.md](docs/blog-editor-guide.md) | Plain-English guide to the `/virendrast_editor` editor. |
 | [docs/blog-editor-setup.md](docs/blog-editor-setup.md) | One-time GitHub App and Vercel setup for the editor. |
 | [CLAUDE.md](CLAUDE.md), [GEMINI.md](GEMINI.md), [.github/copilot-instructions.md](.github/copilot-instructions.md) | Short pointers to AGENTS.md for those tools. |
 
