@@ -10,6 +10,8 @@ interface Props {
   publishedTime?: Date;
   modifiedTime?: Date;
   schema?: Record<string, unknown>[];
+  /** Only when the page was first published elsewhere. Defaults to this page's own URL. */
+  canonical?: string;
 }
 const {
   title,
@@ -20,10 +22,11 @@ const {
   publishedTime,
   modifiedTime,
   schema = [],
+  canonical: canonicalOverride,
 } = Astro.props;
 
 const fullTitle = title ? `${title} | ${SITE.name}` : SITE.title;
-const canonical = new URL(Astro.url.pathname, SITE.url).href;
+const canonical = canonicalOverride || new URL(Astro.url.pathname, SITE.url).href;
 const ogImage = new URL(image, SITE.url).href;
 
 const person = {

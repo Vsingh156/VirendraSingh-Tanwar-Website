@@ -1,0 +1,21 @@
+---
+// Expandable section (editor block "Expandable section"), same look as the FAQ accordion
+interface Props { title?: string }
+const { title = 'More' } = Astro.props;
+---
+<details class="blk-acc">
+  <summary><span>{title}</span><span class="plus" aria-hidden="true"></span></summary>
+  <div class="inner"><slot /></div>
+</details>
+<style>
+  .blk-acc { margin: 2em 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .blk-acc summary { list-style: none; display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: center; padding: 1.1rem 0; cursor: pointer; font-weight: 500; font-size: 1.1rem; color: var(--ink); transition: padding .5s cubic-bezier(.2,.8,.2,1); }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover { padding-left: .6rem; }
+  .plus { position: relative; width: 14px; height: 14px; }
+  .plus::before, .plus::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1.5px; background: currentColor; transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+  .plus::after { transform: rotate(90deg); }
+  .blk-acc[open] .plus::after { transform: rotate(0); }
+  .blk-acc .inner { padding-bottom: 1.2rem; }
+  .blk-acc .inner :global(> :last-child) { margin-bottom: 0; }
+</style>

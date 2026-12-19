@@ -98,7 +98,7 @@ export default function assistantIndex(): AstroIntegration {
     hooks: {
       'astro:build:done': async ({ dir, logger }) => {
         const distDir = fileURLToPath(dir);
-        const files = (await htmlFiles(distDir)).filter((f) => !/(^|[\\/])404(\.html|[\\/])/.test(relative(distDir, f))).sort();
+        const files = (await htmlFiles(distDir)).filter((f) => !/(^|[\\/])(404|keystatic|admin)(\.html|[\\/])/.test(relative(distDir, f))).sort();
         const s = SITE.socials;
         const chunks: Chunk[] = [
           {

@@ -1,0 +1,22 @@
+---
+// Call-to-action banner (editor block "Call-to-action banner")
+interface Props { heading?: string; buttonLabel?: string; buttonHref?: string }
+const { heading, buttonLabel, buttonHref } = Astro.props;
+const external = !!buttonHref && /^https?:\/\//i.test(buttonHref);
+---
+<aside class="blk-cta dark">
+  {heading && <p class="h">{heading}</p>}
+  <div class="inner"><slot /></div>
+  {buttonLabel && buttonHref && (
+    <a class="btn btn-primary" href={buttonHref} rel={external ? 'noopener' : undefined}>{buttonLabel} <span class="arrow" aria-hidden="true">→</span></a>
+  )}
+</aside>
+<style>
+  .blk-cta { margin: 3em 0; padding: clamp(1.6rem, 4vw, 2.6rem); border-radius: 10px; }
+  .blk-cta .h { margin: 0 0 .7rem; font-family: var(--sans); font-weight: 600; font-size: clamp(1.4rem, 2.4vw, 1.9rem); letter-spacing: -.02em; line-height: 1.15; color: var(--paper); }
+  .blk-cta .inner :global(*) { color: rgba(247, 243, 236, .82); }
+  .blk-cta .inner :global(p) { font-size: 1.02rem; line-height: 1.7; }
+  .blk-cta .inner :global(a) { color: var(--paper); }
+  .blk-cta .inner :global(> :last-child) { margin-bottom: 0; }
+  .blk-cta .btn { margin-top: 1.4rem; text-decoration: none; }
+</style>

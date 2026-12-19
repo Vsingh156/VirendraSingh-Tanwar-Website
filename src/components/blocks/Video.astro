@@ -1,0 +1,20 @@
+---
+// Uploaded or linked video file (editor block "Video file")
+interface Props { file?: string; url?: string; poster?: string; caption?: string; loop?: boolean }
+const { file, url, poster, caption, loop = false } = Astro.props;
+const src = file || url;
+const type = src?.toLowerCase().endsWith('.webm') ? 'video/webm' : 'video/mp4';
+---
+{src && (
+  <figure class="blk-video">
+    {loop
+      ? <video autoplay muted loop playsinline preload="metadata" poster={poster || undefined}><source src={src} type={type} /></video>
+      : <video controls playsinline preload="metadata" poster={poster || undefined}><source src={src} type={type} /></video>}
+    {caption && <figcaption>{caption}</figcaption>}
+  </figure>
+)}
+<style>
+  .blk-video { margin: 2.5em 0; }
+  video { width: 100%; height: auto; display: block; border-radius: 10px; background: var(--ink); }
+  .blk-video figcaption { margin-top: .8rem; font-family: var(--mono); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+</style>

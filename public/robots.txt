@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /keystatic/
+Disallow: /api/
 
 Sitemap: https://virendrasingh.in/sitemap-index.xml
